@@ -1,0 +1,3181 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/qyq7x0",
+    "id": "qyq7x0",
+    "slide": 4,
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 2048,
+      "height": 1000
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light",
+        "eastAsianTypeface": "Calibri Light",
+        "complexScriptTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri",
+        "eastAsianTypeface": "Calibri",
+        "complexScriptTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Microsoft YaHei",
+      "Times New Roman"
+    ]
+  },
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8valwjyt",
+      "id": "1",
+      "name": "mlp-master-title",
+      "bbox": [
+        56,
+        30,
+        1400,
+        48
+      ],
+      "geometry": "rect",
+      "text": "论文 Figure 4 的 MLP 单元母版",
+      "textPreview": "论文 Figure 4 的 MLP 单元母版",
+      "resolvedFontSize": 34,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 34,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "论文 Figure 4 的 MLP 单元母版"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "论文 Figure 4 的 MLP 单元母版",
+          "resolvedTextStyle": {
+            "fontSize": 34,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "论文 Figure 4 的 MLP 单元母版",
+              "fontSize": 34,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7u1k3eh8",
+      "id": "2",
+      "name": "mlp-master-subtitle",
+      "bbox": [
+        58,
+        82,
+        1700,
+        34
+      ],
+      "geometry": "rect",
+      "text": "按你给的截图重建。复制时框选一个单元，所有圆、斜线、括号、点线和文字都可单独编辑。",
+      "textPreview": "按你给的截图重建。复制时框选一个单元，所有圆、斜线、括号、点线和文字都可单独编辑。",
+      "resolvedFontSize": 17,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 17,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "按你给的截图重建。复制时框选一个单元，所有圆、斜线、括号、点线和文字都可单独编辑。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "按你给的截图重建。复制时框选一个单元，所有圆、斜线、括号、点线和文字都可单独编辑。",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "按你给的截图重建。复制时框选一个单元，所有圆、斜线、括号、点线和文字都可单独编辑。",
+              "fontSize": 17,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mts3u9gn",
+      "id": "3",
+      "name": "mlp-master-flow-card",
+      "bbox": [
+        56,
+        134,
+        934,
+        730
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#D8DDE3",
+      "lineWidth": 1.2
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/h03m9oza",
+      "id": "4",
+      "name": "mlp-master-interface-card",
+      "bbox": [
+        1058,
+        134,
+        934,
+        730
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#D8DDE3",
+      "lineWidth": 1.2
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gzul03yp",
+      "id": "5",
+      "name": "mlp-master-flow-unit-layer-label",
+      "bbox": [
+        252.94,
+        189.64,
+        544.11,
+        29.5
+      ],
+      "geometry": "rect",
+      "text": "10 Hidden Layers(fully connected)",
+      "textPreview": "10 Hidden Layers(fully connected)",
+      "resolvedFontSize": 16.39,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 16.39,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "10 Hidden Layers(fully connected)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "10 Hidden Layers(fully connected)",
+          "resolvedTextStyle": {
+            "fontSize": 16.39,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "10 Hidden Layers(fully connected)",
+              "fontSize": 16.39,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vy1k7yh4",
+      "id": "6",
+      "name": "mlp-master-flow-unit-bracket-top",
+      "bbox": [
+        282.44,
+        224.06,
+        485.11,
+        0
+      ],
+      "geometry": "line",
+      "lineColor": "#4C5157",
+      "lineWidth": 1.88
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/uxs3ytgz",
+      "id": "7",
+      "name": "mlp-master-flow-unit-bracket-left",
+      "bbox": [
+        282.44,
+        224.06,
+        0,
+        39.33
+      ],
+      "geometry": "line",
+      "lineColor": "#4C5157",
+      "lineWidth": 1.88
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5o3md8zm",
+      "id": "8",
+      "name": "mlp-master-flow-unit-bracket-right",
+      "bbox": [
+        767.56,
+        224.06,
+        0,
+        39.33
+      ],
+      "geometry": "line",
+      "lineColor": "#4C5157",
+      "lineWidth": 1.88
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4nul43y1",
+      "id": "9",
+      "name": "mlp-master-flow-unit-bracket-center",
+      "bbox": [
+        525,
+        206.03,
+        0,
+        18.03
+      ],
+      "geometry": "line",
+      "lineColor": "#4C5157",
+      "lineWidth": 1.88
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/uhgj25sr",
+      "id": "10",
+      "name": "mlp-master-flow-unit-node-0-0-stub--20",
+      "bbox": [
+        182.47,
+        250.28,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/v2p0vatc",
+      "id": "11",
+      "name": "mlp-master-flow-unit-node-0-0-stub--7",
+      "bbox": [
+        182.47,
+        271.58,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/w3y14fax",
+      "id": "12",
+      "name": "mlp-master-flow-unit-node-0-0-stub-7",
+      "bbox": [
+        182.47,
+        283.06,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/h472xkb2",
+      "id": "13",
+      "name": "mlp-master-flow-unit-node-0-0-stub-20",
+      "bbox": [
+        182.47,
+        283.06,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/i5gj6psn",
+      "id": "14",
+      "name": "mlp-master-flow-unit-node-0-0",
+      "bbox": [
+        265.24,
+        262.57,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/j6pkzut8",
+      "id": "15",
+      "name": "mlp-master-flow-unit-node-0-1-stub--20",
+      "bbox": [
+        182.47,
+        335.5,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/47i18fat",
+      "id": "16",
+      "name": "mlp-master-flow-unit-node-0-1-stub--7",
+      "bbox": [
+        182.47,
+        356.81,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/58r21kbe",
+      "id": "17",
+      "name": "mlp-master-flow-unit-node-0-1-stub-7",
+      "bbox": [
+        182.47,
+        368.28,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y9wjulsj",
+      "id": "18",
+      "name": "mlp-master-flow-unit-node-0-1-stub-20",
+      "bbox": [
+        182.47,
+        368.28,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/za50nqt4",
+      "id": "19",
+      "name": "mlp-master-flow-unit-node-0-1",
+      "bbox": [
+        265.24,
+        347.79,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/32hof25k",
+      "id": "20",
+      "name": "mlp-master-flow-unit-node-0-2-stub--20",
+      "bbox": [
+        182.47,
+        479.72,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 21,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/21876x4z",
+      "id": "21",
+      "name": "mlp-master-flow-unit-node-0-2-stub--7",
+      "bbox": [
+        182.47,
+        501.03,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 22,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/p4jqhsnq",
+      "id": "22",
+      "name": "mlp-master-flow-unit-node-0-2-stub-7",
+      "bbox": [
+        182.47,
+        512.5,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 23,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/43ap8nm5",
+      "id": "23",
+      "name": "mlp-master-flow-unit-node-0-2-stub-20",
+      "bbox": [
+        182.47,
+        512.5,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 24,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/fehobi5o",
+      "id": "24",
+      "name": "mlp-master-flow-unit-node-0-2",
+      "bbox": [
+        265.24,
+        492.01,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 25,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ud872d43",
+      "id": "25",
+      "name": "mlp-master-flow-unit-node-0-3-stub--20",
+      "bbox": [
+        182.47,
+        564.94,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 26,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/hgz6dsne",
+      "id": "26",
+      "name": "mlp-master-flow-unit-node-0-3-stub--7",
+      "bbox": [
+        182.47,
+        586.25,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 27,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gfqp4nm9",
+      "id": "27",
+      "name": "mlp-master-flow-unit-node-0-3-stub-7",
+      "bbox": [
+        182.47,
+        597.72,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 28,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zal8nm5s",
+      "id": "28",
+      "name": "mlp-master-flow-unit-node-0-3-stub-20",
+      "bbox": [
+        182.47,
+        597.72,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 29,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y9s7eh47",
+      "id": "29",
+      "name": "mlp-master-flow-unit-node-0-3",
+      "bbox": [
+        265.24,
+        577.24,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 30,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wfml8j2p",
+      "id": "30",
+      "name": "mlp-master-flow-unit-node-1-0-stub--20",
+      "bbox": [
+        783.94,
+        250.28,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 31,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xgvm143a",
+      "id": "31",
+      "name": "mlp-master-flow-unit-node-1-0-stub--7",
+      "bbox": [
+        783.94,
+        271.58,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 32,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ad4369kj",
+      "id": "32",
+      "name": "mlp-master-flow-unit-node-1-0-stub-7",
+      "bbox": [
+        783.94,
+        283.06,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 33,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ved4zel4",
+      "id": "33",
+      "name": "mlp-master-flow-unit-node-1-0-stub-20",
+      "bbox": [
+        783.94,
+        283.06,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 34,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kjm5cj21",
+      "id": "34",
+      "name": "mlp-master-flow-unit-node-1-0",
+      "bbox": [
+        743.79,
+        262.57,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 35,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5kfm5o36",
+      "id": "35",
+      "name": "mlp-master-flow-unit-node-1-1-stub--20",
+      "bbox": [
+        783.94,
+        335.5,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 36,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ih4na9kv",
+      "id": "36",
+      "name": "mlp-master-flow-unit-node-1-1-stub--7",
+      "bbox": [
+        783.94,
+        356.81,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 37,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jid43elg",
+      "id": "37",
+      "name": "mlp-master-flow-unit-node-1-1-stub-7",
+      "bbox": [
+        783.94,
+        368.28,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 38,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/s765g32x",
+      "id": "38",
+      "name": "mlp-master-flow-unit-node-1-1-stub-20",
+      "bbox": [
+        783.94,
+        368.28,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 39,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t8fm9o3i",
+      "id": "39",
+      "name": "mlp-master-flow-unit-node-1-1",
+      "bbox": [
+        743.79,
+        347.79,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 40,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dg7mpo7i",
+      "id": "40",
+      "name": "mlp-master-flow-unit-node-1-2-stub--20",
+      "bbox": [
+        783.94,
+        479.72,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 41,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sfy5wj6x",
+      "id": "41",
+      "name": "mlp-master-flow-unit-node-1-2-stub--7",
+      "bbox": [
+        783.94,
+        501.03,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 42,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rup4neps",
+      "id": "42",
+      "name": "mlp-master-flow-unit-node-1-2-stub-7",
+      "bbox": [
+        783.94,
+        512.5,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 43,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qtwnu9o7",
+      "id": "43",
+      "name": "mlp-master-flow-unit-node-1-2-stub-20",
+      "bbox": [
+        783.94,
+        512.5,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 44,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5snml47m",
+      "id": "44",
+      "name": "mlp-master-flow-unit-node-1-2",
+      "bbox": [
+        743.79,
+        492.01,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 45,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4re5sz61",
+      "id": "45",
+      "name": "mlp-master-flow-unit-node-1-3-stub--20",
+      "bbox": [
+        783.94,
+        564.94,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 46,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3q54jepg",
+      "id": "46",
+      "name": "mlp-master-flow-unit-node-1-3-stub--7",
+      "bbox": [
+        783.94,
+        586.25,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 47,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ipwnq98v",
+      "id": "47",
+      "name": "mlp-master-flow-unit-node-1-3-stub-7",
+      "bbox": [
+        783.94,
+        597.72,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 48,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/por6x87q",
+      "id": "48",
+      "name": "mlp-master-flow-unit-node-1-3-stub-20",
+      "bbox": [
+        783.94,
+        597.72,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 49,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/oni54365",
+      "id": "49",
+      "name": "mlp-master-flow-unit-node-1-3",
+      "bbox": [
+        743.79,
+        577.24,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 50,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mhsb210b",
+      "id": "50",
+      "name": "mlp-master-flow-unit-vertical-dot-0-0",
+      "bbox": [
+        277.69,
+        419.25,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 51,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7i1sb61w",
+      "id": "51",
+      "name": "mlp-master-flow-unit-vertical-dot-1-0",
+      "bbox": [
+        769.36,
+        419.25,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 52,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8jat4bih",
+      "id": "52",
+      "name": "mlp-master-flow-unit-vertical-dot-0-1",
+      "bbox": [
+        277.69,
+        438.91,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 53,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9kjadgj2",
+      "id": "53",
+      "name": "mlp-master-flow-unit-vertical-dot-1-1",
+      "bbox": [
+        769.36,
+        438.91,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 54,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yt8by1kf",
+      "id": "54",
+      "name": "mlp-master-flow-unit-vertical-dot-0-2",
+      "bbox": [
+        277.69,
+        458.58,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 55,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zehs7610",
+      "id": "55",
+      "name": "mlp-master-flow-unit-vertical-dot-1-2",
+      "bbox": [
+        769.36,
+        458.58,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 56,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kfqt0bil",
+      "id": "56",
+      "name": "mlp-master-flow-unit-vertical-dot-0-3",
+      "bbox": [
+        277.69,
+        478.25,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 57,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lgza9wj6",
+      "id": "57",
+      "name": "mlp-master-flow-unit-vertical-dot-1-3",
+      "bbox": [
+        769.36,
+        478.25,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 58,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/i9cbal0j",
+      "id": "58",
+      "name": "mlp-master-flow-unit-neuron-label",
+      "bbox": [
+        334.89,
+        397.78,
+        380.22,
+        32.78
+      ],
+      "geometry": "rect",
+      "text": "32 neurons  in each hidden layer",
+      "textPreview": "32 neurons  in each hidden layer",
+      "resolvedFontSize": 15.57,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 15.57,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "32 neurons  in each hidden layer"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "32 neurons  in each hidden layer",
+          "resolvedTextStyle": {
+            "fontSize": 15.57,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "32 neurons  in each hidden layer",
+              "fontSize": 15.57,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 59,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jalcjq14",
+      "id": "59",
+      "name": "mlp-master-flow-unit-horizontal-dot-0",
+      "bbox": [
+        377.66,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 60,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/fud8bihg",
+      "id": "60",
+      "name": "mlp-master-flow-unit-horizontal-dot-1",
+      "bbox": [
+        395.69,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 61,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/et472d0b",
+      "id": "61",
+      "name": "mlp-master-flow-unit-horizontal-dot-2",
+      "bbox": [
+        413.72,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 62,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1wvqdszm",
+      "id": "62",
+      "name": "mlp-master-flow-unit-horizontal-dot-3",
+      "bbox": [
+        431.75,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 63,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gvmp4ni1",
+      "id": "63",
+      "name": "mlp-master-flow-unit-horizontal-dot-4",
+      "bbox": [
+        449.78,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 64,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3yx8f2hs",
+      "id": "64",
+      "name": "mlp-master-flow-unit-horizontal-dot-5",
+      "bbox": [
+        467.8,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 65,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2x476xg7",
+      "id": "65",
+      "name": "mlp-master-flow-unit-horizontal-dot-6",
+      "bbox": [
+        485.83,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 66,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pkfqhszy",
+      "id": "66",
+      "name": "mlp-master-flow-unit-horizontal-dot-7",
+      "bbox": [
+        503.86,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 67,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/oz6p87yd",
+      "id": "67",
+      "name": "mlp-master-flow-unit-horizontal-dot-8",
+      "bbox": [
+        521.89,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 68,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bmx8j2ho",
+      "id": "68",
+      "name": "mlp-master-flow-unit-horizontal-dot-9",
+      "bbox": [
+        539.91,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 69,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/aloraxg3",
+      "id": "69",
+      "name": "mlp-master-flow-unit-horizontal-dot-10",
+      "bbox": [
+        557.94,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 70,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8rqp07eh",
+      "id": "70",
+      "name": "mlp-master-flow-unit-horizontal-dot-11",
+      "bbox": [
+        575.97,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 71,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9sz6tcf2",
+      "id": "71",
+      "name": "mlp-master-flow-unit-horizontal-dot-12",
+      "bbox": [
+        594,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 72,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mp87yhwb",
+      "id": "72",
+      "name": "mlp-master-flow-unit-horizontal-dot-13",
+      "bbox": [
+        612.02,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 73,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7qhor2xw",
+      "id": "73",
+      "name": "mlp-master-flow-unit-horizontal-dot-14",
+      "bbox": [
+        630.05,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 74,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kn6pw7el",
+      "id": "74",
+      "name": "mlp-master-flow-unit-horizontal-dot-15",
+      "bbox": [
+        648.08,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 75,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lof6pcfq",
+      "id": "75",
+      "name": "mlp-master-flow-unit-horizontal-dot-16",
+      "bbox": [
+        666.11,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 76,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y1o7uxwf",
+      "id": "76",
+      "name": "mlp-master-interface-unit-layer-label",
+      "bbox": [
+        1252.94,
+        189.64,
+        544.11,
+        29.5
+      ],
+      "geometry": "rect",
+      "text": "5 Hidden Layers(fully connected)",
+      "textPreview": "5 Hidden Layers(fully connected)",
+      "resolvedFontSize": 16.39,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 16.39,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "5 Hidden Layers(fully connected)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "5 Hidden Layers(fully connected)",
+          "resolvedTextStyle": {
+            "fontSize": 16.39,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "5 Hidden Layers(fully connected)",
+              "fontSize": 16.39,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 77,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zmxon2x0",
+      "id": "77",
+      "name": "mlp-master-interface-unit-bracket-top",
+      "bbox": [
+        1282.44,
+        224.06,
+        485.11,
+        0
+      ],
+      "geometry": "line",
+      "lineColor": "#4C5157",
+      "lineWidth": 1.88
+    },
+    {
+      "order": 78,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/cz6psne9",
+      "id": "78",
+      "name": "mlp-master-interface-unit-bracket-left",
+      "bbox": [
+        1282.44,
+        224.06,
+        0,
+        39.33
+      ],
+      "geometry": "line",
+      "lineColor": "#4C5157",
+      "lineWidth": 1.88
+    },
+    {
+      "order": 79,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/x0f6lsfu",
+      "id": "79",
+      "name": "mlp-master-interface-unit-bracket-right",
+      "bbox": [
+        1767.56,
+        224.06,
+        0,
+        39.33
+      ],
+      "geometry": "line",
+      "lineColor": "#4C5157",
+      "lineWidth": 1.88
+    },
+    {
+      "order": 80,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5wje5kfi",
+      "id": "80",
+      "name": "mlp-master-interface-unit-bracket-center",
+      "bbox": [
+        1525,
+        206.03,
+        0,
+        18.03
+      ],
+      "geometry": "line",
+      "lineColor": "#4C5157",
+      "lineWidth": 1.88
+    },
+    {
+      "order": 81,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4vqxcfyx",
+      "id": "81",
+      "name": "mlp-master-interface-unit-node-0-0-stub--20",
+      "bbox": [
+        1182.47,
+        250.28,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 82,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3uhw3axc",
+      "id": "82",
+      "name": "mlp-master-interface-unit-node-0-0-stub--7",
+      "bbox": [
+        1182.47,
+        271.58,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 83,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/it8fa5gr",
+      "id": "83",
+      "name": "mlp-master-interface-unit-node-0-0-stub-7",
+      "bbox": [
+        1182.47,
+        283.06,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 84,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/d0je9kfe",
+      "id": "84",
+      "name": "mlp-master-interface-unit-node-0-0-stub-20",
+      "bbox": [
+        1182.47,
+        283.06,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 85,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/szax0zyt",
+      "id": "85",
+      "name": "mlp-master-interface-unit-node-0-0",
+      "bbox": [
+        1265.24,
+        262.57,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 86,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ry1w7uxo",
+      "id": "86",
+      "name": "mlp-master-interface-unit-node-0-1-stub--20",
+      "bbox": [
+        1182.47,
+        335.5,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 87,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qxsfypg3",
+      "id": "87",
+      "name": "mlp-master-interface-unit-node-0-1-stub--7",
+      "bbox": [
+        1182.47,
+        356.81,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 88,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1o3ed4fq",
+      "id": "88",
+      "name": "mlp-master-interface-unit-node-0-1-stub-7",
+      "bbox": [
+        1182.47,
+        368.28,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 89,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0nux4zy5",
+      "id": "89",
+      "name": "mlp-master-interface-unit-node-0-1-stub-20",
+      "bbox": [
+        1182.47,
+        368.28,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 90,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y94by1wn",
+      "id": "90",
+      "name": "mlp-master-interface-unit-node-0-1",
+      "bbox": [
+        1265.24,
+        347.79,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 91,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jadc76d8",
+      "id": "91",
+      "name": "mlp-master-interface-unit-node-0-2-stub--20",
+      "bbox": [
+        1182.47,
+        479.72,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 92,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kbmt0bet",
+      "id": "92",
+      "name": "mlp-master-interface-unit-node-0-2-stub--7",
+      "bbox": [
+        1182.47,
+        501.03,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 93,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lwvu9gvy",
+      "id": "93",
+      "name": "mlp-master-interface-unit-node-0-2-stub-7",
+      "bbox": [
+        1182.47,
+        512.5,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 94,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6xob21wj",
+      "id": "94",
+      "name": "mlp-master-interface-unit-node-0-2-stub-20",
+      "bbox": [
+        1182.47,
+        512.5,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 95,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7yxcb6d4",
+      "id": "95",
+      "name": "mlp-master-interface-unit-node-0-2",
+      "bbox": [
+        1265.24,
+        492.01,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 96,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8z6t4bep",
+      "id": "96",
+      "name": "mlp-master-interface-unit-node-0-3-stub--20",
+      "bbox": [
+        1182.47,
+        564.94,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 97,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t0fudgva",
+      "id": "97",
+      "name": "mlp-master-interface-unit-node-0-3-stub--7",
+      "bbox": [
+        1182.47,
+        586.25,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 98,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/u1ob6lwv",
+      "id": "98",
+      "name": "mlp-master-interface-unit-node-0-3-stub-7",
+      "bbox": [
+        1182.47,
+        597.72,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 99,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/v2xcfqdg",
+      "id": "99",
+      "name": "mlp-master-interface-unit-node-0-3-stub-20",
+      "bbox": [
+        1182.47,
+        597.72,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 100,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4vyhc3qd",
+      "id": "100",
+      "name": "mlp-master-interface-unit-node-0-3",
+      "bbox": [
+        1265.24,
+        577.24,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 101,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5w7yl87y",
+      "id": "101",
+      "name": "mlp-master-interface-unit-node-1-0-stub--20",
+      "bbox": [
+        1783.94,
+        250.28,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 102,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/itgzad87",
+      "id": "102",
+      "name": "mlp-master-interface-unit-node-1-0-stub--7",
+      "bbox": [
+        1783.94,
+        271.58,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 103,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3upgjyps",
+      "id": "103",
+      "name": "mlp-master-interface-unit-node-1-0-stub-7",
+      "bbox": [
+        1783.94,
+        283.06,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 104,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sjihgnq9",
+      "id": "104",
+      "name": "mlp-master-interface-unit-node-1-0-stub-20",
+      "bbox": [
+        1783.94,
+        283.06,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 105,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dkryps7u",
+      "id": "105",
+      "name": "mlp-master-interface-unit-node-1-0",
+      "bbox": [
+        1743.79,
+        262.57,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 106,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qxgzed83",
+      "id": "106",
+      "name": "mlp-master-interface-unit-node-1-1-stub--20",
+      "bbox": [
+        1783.94,
+        335.5,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 107,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ri9gnipo",
+      "id": "107",
+      "name": "mlp-master-interface-unit-node-1-1-stub--7",
+      "bbox": [
+        1783.94,
+        356.81,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 108,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8nex4jq5",
+      "id": "108",
+      "name": "mlp-master-interface-unit-node-1-1-stub-7",
+      "bbox": [
+        1783.94,
+        368.28,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 109,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tonydo7q",
+      "id": "109",
+      "name": "mlp-master-interface-unit-node-1-1-stub-20",
+      "bbox": [
+        1783.94,
+        368.28,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 110,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/budszqdk",
+      "id": "110",
+      "name": "mlp-master-interface-unit-node-1-1",
+      "bbox": [
+        1743.79,
+        347.79,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 111,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/at4b6lwz",
+      "id": "111",
+      "name": "mlp-master-interface-unit-node-1-2-stub--20",
+      "bbox": [
+        1783.94,
+        479.72,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 112,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xwfa10va",
+      "id": "112",
+      "name": "mlp-master-interface-unit-node-1-2-stub--7",
+      "bbox": [
+        1783.94,
+        501.03,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 113,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wv6t8vep",
+      "id": "113",
+      "name": "mlp-master-interface-unit-node-1-2-stub-7",
+      "bbox": [
+        1783.94,
+        512.5,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 114,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nqdsv6d8",
+      "id": "114",
+      "name": "mlp-master-interface-unit-node-1-2-stub-20",
+      "bbox": [
+        1783.94,
+        512.5,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 115,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mp4r2lwn",
+      "id": "115",
+      "name": "mlp-master-interface-unit-node-1-2",
+      "bbox": [
+        1743.79,
+        492.01,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 116,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9svaxgve",
+      "id": "116",
+      "name": "mlp-master-interface-unit-node-1-3-stub--20",
+      "bbox": [
+        1783.94,
+        564.94,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 117,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/orm94bet",
+      "id": "117",
+      "name": "mlp-master-interface-unit-node-1-3-stub--7",
+      "bbox": [
+        1783.94,
+        586.25,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 118,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z2tsr6dc",
+      "id": "118",
+      "name": "mlp-master-interface-unit-node-1-3-stub-7",
+      "bbox": [
+        1783.94,
+        597.72,
+        83.58,
+        11.47
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 119,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/e1kry1wr",
+      "id": "119",
+      "name": "mlp-master-interface-unit-node-1-3-stub-20",
+      "bbox": [
+        1783.94,
+        597.72,
+        83.58,
+        32.78
+      ],
+      "geometry": "line",
+      "lineColor": "#A4A4A4",
+      "lineWidth": 1.07
+    },
+    {
+      "order": 120,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2xkba1gj",
+      "id": "120",
+      "name": "mlp-master-interface-unit-node-1-3",
+      "bbox": [
+        1743.79,
+        577.24,
+        40.97,
+        40.97
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 121,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3ytsj6h4",
+      "id": "121",
+      "name": "mlp-master-interface-unit-vertical-dot-0-0",
+      "bbox": [
+        1277.69,
+        419.25,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 122,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4z2tcbyp",
+      "id": "122",
+      "name": "mlp-master-interface-unit-vertical-dot-1-0",
+      "bbox": [
+        1769.36,
+        419.25,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 123,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/p0bulgza",
+      "id": "123",
+      "name": "mlp-master-interface-unit-vertical-dot-0-1",
+      "bbox": [
+        1277.69,
+        438.91,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 124,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/q1kbe1gf",
+      "id": "124",
+      "name": "mlp-master-interface-unit-vertical-dot-1-1",
+      "bbox": [
+        1769.36,
+        438.91,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 125,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rmtcn6h0",
+      "id": "125",
+      "name": "mlp-master-interface-unit-vertical-dot-0-2",
+      "bbox": [
+        1277.69,
+        458.58,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 126,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/cn2tgbyl",
+      "id": "126",
+      "name": "mlp-master-interface-unit-vertical-dot-1-2",
+      "bbox": [
+        1769.36,
+        458.58,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 127,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dovupgz6",
+      "id": "127",
+      "name": "mlp-master-interface-unit-vertical-dot-0-3",
+      "bbox": [
+        1277.69,
+        478.25,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 128,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ep4bilgr",
+      "id": "128",
+      "name": "mlp-master-interface-unit-vertical-dot-1-3",
+      "bbox": [
+        1769.36,
+        478.25,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 129,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zqdcrqhc",
+      "id": "129",
+      "name": "mlp-master-interface-unit-neuron-label",
+      "bbox": [
+        1334.89,
+        397.78,
+        380.22,
+        32.78
+      ],
+      "geometry": "rect",
+      "text": "50 neurons  in each hidden layer",
+      "textPreview": "50 neurons  in each hidden layer",
+      "resolvedFontSize": 15.57,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 15.57,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "50 neurons  in each hidden layer"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "50 neurons  in each hidden layer",
+          "resolvedTextStyle": {
+            "fontSize": 15.57,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "50 neurons  in each hidden layer",
+              "fontSize": 15.57,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 130,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9kfehkje",
+      "id": "130",
+      "name": "mlp-master-interface-unit-horizontal-dot-0",
+      "bbox": [
+        1377.66,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 131,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8j6d8fit",
+      "id": "131",
+      "name": "mlp-master-interface-unit-horizontal-dot-1",
+      "bbox": [
+        1395.69,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 132,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nixwfa18",
+      "id": "132",
+      "name": "mlp-master-interface-unit-horizontal-dot-2",
+      "bbox": [
+        1413.72,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 133,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mhov650n",
+      "id": "133",
+      "name": "mlp-master-interface-unit-horizontal-dot-3",
+      "bbox": [
+        1431.75,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 134,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xozelkja",
+      "id": "134",
+      "name": "mlp-master-interface-unit-horizontal-dot-4",
+      "bbox": [
+        1449.78,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 135,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wnqxczi5",
+      "id": "135",
+      "name": "mlp-master-interface-unit-horizontal-dot-5",
+      "bbox": [
+        1467.8,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 136,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vmxwju1k",
+      "id": "136",
+      "name": "mlp-master-interface-unit-horizontal-dot-6",
+      "bbox": [
+        1485.83,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 137,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/alovap0z",
+      "id": "137",
+      "name": "mlp-master-interface-unit-horizontal-dot-7",
+      "bbox": [
+        1503.86,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 138,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5czep4jm",
+      "id": "138",
+      "name": "mlp-master-interface-unit-horizontal-dot-8",
+      "bbox": [
+        1521.89,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 139,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kbqxgzi1",
+      "id": "139",
+      "name": "mlp-master-interface-unit-horizontal-dot-9",
+      "bbox": [
+        1539.91,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 140,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/g7uh8329",
+      "id": "140",
+      "name": "mlp-master-interface-unit-horizontal-dot-10",
+      "bbox": [
+        1557.94,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 141,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/h83yh83u",
+      "id": "141",
+      "name": "mlp-master-interface-unit-horizontal-dot-11",
+      "bbox": [
+        1575.97,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 142,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/u5sz6tk3",
+      "id": "142",
+      "name": "mlp-master-interface-unit-horizontal-dot-12",
+      "bbox": [
+        1594,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 143,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/f6lgfylo",
+      "id": "143",
+      "name": "mlp-master-interface-unit-horizontal-dot-13",
+      "bbox": [
+        1612.02,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 144,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sjah4j2d",
+      "id": "144",
+      "name": "mlp-master-interface-unit-horizontal-dot-14",
+      "bbox": [
+        1630.05,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 145,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tkjydo3i",
+      "id": "145",
+      "name": "mlp-master-interface-unit-horizontal-dot-15",
+      "bbox": [
+        1648.08,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 146,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6hsz2tk7",
+      "id": "146",
+      "name": "mlp-master-interface-unit-horizontal-dot-16",
+      "bbox": [
+        1666.11,
+        445.47,
+        2.95,
+        2.95
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#111111",
+      "lineColor": "#111111",
+      "lineWidth": 0
+    },
+    {
+      "order": 147,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7i1gbyls",
+      "id": "147",
+      "name": "mlp-master-flow-caption",
+      "bbox": [
+        90,
+        694,
+        866,
+        54
+      ],
+      "geometry": "rect",
+      "text": "Flow field network 单元\n10 个隐藏层 · 每层 32 个神经元",
+      "textPreview": "Flow field network 单元 | 10 个隐藏层 · 每层 32 个神经元",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 19,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Flow field network 单元"
+          },
+          {
+            "index": 2,
+            "text": "10 个隐藏层 · 每层 32 个神经元"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Flow field network 单元",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Flow field network 单元",
+              "fontSize": 19,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "10 个隐藏层 · 每层 32 个神经元",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "10 个隐藏层 · 每层 32 个神经元",
+              "fontSize": 19,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 148,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/cfehgn2h",
+      "id": "148",
+      "name": "mlp-master-interface-caption",
+      "bbox": [
+        1092,
+        694,
+        866,
+        54
+      ],
+      "geometry": "rect",
+      "text": "Interface network 单元\n5 个隐藏层 · 每层 50 个神经元",
+      "textPreview": "Interface network 单元 | 5 个隐藏层 · 每层 50 个神经元",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 19,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Interface network 单元"
+          },
+          {
+            "index": 2,
+            "text": "5 个隐藏层 · 每层 50 个神经元"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Interface network 单元",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Interface network 单元",
+              "fontSize": 19,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "5 个隐藏层 · 每层 50 个神经元",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "5 个隐藏层 · 每层 50 个神经元",
+              "fontSize": 19,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 149,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dgnipsj2",
+      "id": "149",
+      "name": "mlp-master-divider",
+      "bbox": [
+        1024,
+        170,
+        1,
+        650
+      ],
+      "geometry": "line",
+      "lineColor": "#E1E5EA",
+      "lineWidth": 1
+    },
+    {
+      "order": 150,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/napkfml4",
+      "id": "150",
+      "name": "mlp-master-guidance",
+      "bbox": [
+        56,
+        902,
+        1936,
+        52
+      ],
+      "geometry": "rect",
+      "text": "这个单元用于替换第 1 页上下两条网络中间的旧 MLP。需要别的层数或神经元数时，直接改括号上方和中间的两个文本。",
+      "textPreview": "这个单元用于替换第 1 页上下两条网络中间的旧 MLP。需要别的层数或神经元数时，直接改括号上方和中间的两个文本。",
+      "resolvedFontSize": 17,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 17,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "这个单元用于替换第 1 页上下两条网络中间的旧 MLP。需要别的层数或神经元数时，直接改括号上方和中间的两个文本。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "这个单元用于替换第 1 页上下两条网络中间的旧 MLP。需要别的层数或神经元数时，直接改括号上方和中间的两个文本。",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "这个单元用于替换第 1 页上下两条网络中间的旧 MLP。需要别的层数或神经元数时，直接改括号上方和中间的两个文本。",
+              "fontSize": 17,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

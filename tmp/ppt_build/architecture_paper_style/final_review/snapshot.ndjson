@@ -1,0 +1,179 @@
+{"kind":"deck","id":"pr/83wg77","name":"Deck"}
+{"kind":"slide","id":"sl/y90nupkv","slide":1,"title":"三网络 PINN 网络架构","textShapes":24}
+{"kind":"textbox","id":"sh/cbuxcn6d","slide":1,"name":"main-title","text":"三网络 PINN 网络架构","textPreview":"三网络 PINN 网络架构","textChars":13,"textLines":1,"bbox":[42,20,1150,46]}
+{"kind":"textbox","id":"sh/547294r6","slide":1,"name":"subtitle","text":"参考气液界面论文 Figure 4：时间/几何输入 → 网络 → 物理预测量 → 损失","textPreview":"参考气液界面论文 Figure 4：时间/几何输入 → 网络 → 物理预测量 → 损失","textChars":43,"textLines":1,"bbox":[42,66,1260,28]}
+{"kind":"textbox","id":"sh/k3yl0zql","slide":1,"name":"air-title","text":"AirNet｜空气流场网络","textPreview":"AirNet｜空气流场网络","textChars":13,"textLines":1,"bbox":[42,106,920,34]}
+{"kind":"textbox","id":"sh/7qp4be9c","slide":1,"name":"air-input","text":"输入\n\nζ = (r − Rc)/(Rs − Rc)\n\nτ(t)","textPreview":"输入 |  | ζ = (r − Rc)/(Rs − Rc) |  | τ(t)","textChars":32,"textLines":5,"bbox":[42,150,235,180]}
+{"kind":"shape","id":"sh/65g3298r","slide":1,"name":"air-mlp-container","bbox":[315,140,485,205]}
+{"kind":"textbox","id":"sh/ts7md4r2","slide":1,"name":"air-mlp-label","text":"10 个隐藏层 × 64 神经元，tanh","textPreview":"10 个隐藏层 × 64 神经元，tanh","textChars":21,"textLines":1,"bbox":[325,145,465,28]}
+{"kind":"shape","id":"sh/sryl4zqx","slide":1,"name":"air-mlp-n0-0","bbox":[359,178,20,20]}
+{"kind":"shape","id":"sh/fu94fe98","slide":1,"name":"air-mlp-n0-1","bbox":[359,222.33,20,20]}
+{"kind":"shape","id":"sh/utg3698n","slide":1,"name":"air-mlp-n0-2","bbox":[359,266.67,20,20]}
+{"kind":"shape","id":"sh/wn6dc7eh","slide":1,"name":"air-mlp-n0-3","bbox":[359,311,20,20]}
+{"kind":"shape","id":"sh/hofulsf2","slide":1,"name":"air-mlp-n1-0","bbox":[547.5,178,20,20]}
+{"kind":"shape","id":"sh/ul4vaxgb","slide":1,"name":"air-mlp-n1-1","bbox":[547.5,222.33,20,20]}
+{"kind":"shape","id":"sh/vmdcj2xw","slide":1,"name":"air-mlp-n1-2","bbox":[547.5,266.67,20,20]}
+{"kind":"shape","id":"sh/4r6dg7et","slide":1,"name":"air-mlp-n1-3","bbox":[547.5,311,20,20]}
+{"kind":"shape","id":"sh/5sfepcfe","slide":1,"name":"air-mlp-n2-0","bbox":[736,178,20,20]}
+{"kind":"shape","id":"sh/ipovexwn","slide":1,"name":"air-mlp-n2-1","bbox":[736,222.33,20,20]}
+{"kind":"shape","id":"sh/3qxwn2x8","slide":1,"name":"air-mlp-n2-2","bbox":[736,266.67,20,20]}
+{"kind":"shape","id":"sh/sfqdkrep","slide":1,"name":"air-mlp-n2-3","bbox":[736,311,20,20]}
+{"kind":"shape","id":"sh/0byl4fm9","slide":1,"bbox":[379,188,168.5,0]}
+{"kind":"shape","id":"sh/fapkvalo","slide":1,"bbox":[379,188,168.5,44.33]}
+{"kind":"shape","id":"sh/e9g32543","slide":1,"bbox":[379,188,168.5,88.67]}
+{"kind":"shape","id":"sh/p0rm1k3q","slide":1,"bbox":[379,188,168.5,133]}
+{"kind":"shape","id":"sh/ofil8fm5","slide":1,"bbox":[379,188,168.5,44.33]}
+{"kind":"shape","id":"sh/pgnqdgn6","slide":1,"bbox":[379,232.33,168.5,0]}
+{"kind":"shape","id":"sh/ofepkb6l","slide":1,"bbox":[379,232.33,168.5,44.33]}
+{"kind":"shape","id":"sh/3el8b650","slide":1,"bbox":[379,232.33,168.5,88.67]}
+{"kind":"shape","id":"sh/2tc7i1of","slide":1,"bbox":[379,188,168.5,88.67]}
+{"kind":"shape","id":"sh/dknqhgn2","slide":1,"bbox":[379,232.33,168.5,44.33]}
+{"kind":"shape","id":"sh/cjepob6x","slide":1,"bbox":[379,276.67,168.5,0]}
+{"kind":"shape","id":"sh/bi58f65c","slide":1,"bbox":[379,276.67,168.5,44.33]}
+{"kind":"shape","id":"sh/qhw7mlor","slide":1,"bbox":[379,188,168.5,133]}
+{"kind":"shape","id":"sh/lo7ql0ne","slide":1,"bbox":[379,232.33,168.5,88.67]}
+{"kind":"shape","id":"sh/0nypsv6t","slide":1,"bbox":[379,276.67,168.5,44.33]}
+{"kind":"shape","id":"sh/it8nmx4b","slide":1,"bbox":[379,321,168.5,0]}
+{"kind":"shape","id":"sh/juh4f2lw","slide":1,"bbox":[567.5,188,168.5,0]}
+{"kind":"shape","id":"sh/kva5onmh","slide":1,"bbox":[567.5,188,168.5,44.33]}
+{"kind":"shape","id":"sh/5wjmhs32","slide":1,"bbox":[567.5,188,168.5,88.67]}
+{"kind":"shape","id":"sh/6xsnqx47","slide":1,"bbox":[567.5,188,168.5,133]}
+{"kind":"shape","id":"sh/7y14j2ls","slide":1,"bbox":[567.5,188,168.5,44.33]}
+{"kind":"shape","id":"sh/sza5s7md","slide":1,"bbox":[567.5,232.33,168.5,0]}
+{"kind":"shape","id":"sh/tkjmlc3y","slide":1,"bbox":[567.5,232.33,168.5,44.33]}
+{"kind":"shape","id":"sh/ulsnuh4j","slide":1,"bbox":[567.5,232.33,168.5,88.67]}
+{"kind":"shape","id":"sh/fm14nml4","slide":1,"bbox":[567.5,188,168.5,88.67]}
+{"kind":"shape","id":"sh/bql4bm1w","slide":1,"bbox":[567.5,232.33,168.5,44.33]}
+{"kind":"shape","id":"sh/qpc3ihkr","slide":1,"bbox":[567.5,276.67,168.5,0]}
+{"kind":"shape","id":"sh/ds3mdcj2","slide":1,"bbox":[567.5,276.67,168.5,44.33]}
+{"kind":"shape","id":"sh/crulkr2h","slide":1,"bbox":[567.5,188,168.5,133]}
+{"kind":"shape","id":"sh/3m147210","slide":1,"bbox":[567.5,232.33,168.5,88.67]}
+{"kind":"shape","id":"sh/21s3exkf","slide":1,"bbox":[567.5,276.67,168.5,44.33]}
+{"kind":"shape","id":"sh/po3m9cj6","slide":1,"bbox":[567.5,321,168.5,0]}
+{"kind":"textbox","id":"sh/t0jyd0ru","slide":1,"name":"air-output","text":"预测\n\nρ\n\nu\n\np","textPreview":"预测 |  | ρ |  | u |  | p","textChars":11,"textLines":7,"bbox":[860,165,205,150]}
+{"kind":"textbox","id":"sh/6x8f2583","slide":1,"name":"air-physics","text":"自动微分\n\n∂/∂t，∂/∂ζ","textPreview":"自动微分 |  | ∂/∂t，∂/∂ζ","textChars":15,"textLines":3,"bbox":[1110,155,185,170]}
+{"kind":"textbox","id":"sh/7yhgbq9o","slide":1,"name":"air-loss","text":"L_air\n\nλd L_data + λp L_PDE\n+ L_interface + L_RH","textPreview":"L_air |  | λd L_data + λp L_PDE | + L_interface + L_RH","textChars":48,"textLines":4,"bbox":[1340,138,220,210]}
+{"kind":"textbox","id":"sh/kvqx0vqd","slide":1,"name":"air-data","text":"ALE 空气数据  ρ, u, p","textPreview":"ALE 空气数据  ρ, u, p","textChars":17,"textLines":1,"bbox":[1340,76,220,45]}
+{"kind":"shape","id":"sh/lsfax4vq","slide":1,"bbox":[277,240,38,2.5]}
+{"kind":"shape","id":"sh/yp4rmpwz","slide":1,"bbox":[800,240,60,2.5]}
+{"kind":"shape","id":"sh/jqxsvudk","slide":1,"bbox":[1065,240,45,0]}
+{"kind":"shape","id":"sh/8v69sju1","slide":1,"bbox":[1295,240,45,3]}
+{"kind":"shape","id":"sh/twfa1ovm","slide":1,"bbox":[1450,121,0,17]}
+{"kind":"textbox","id":"sh/dc7md8fe","slide":1,"name":"boundary-input","text":"边界网络输入\n\nτ(t)\n\n\nR0 仅作为\n半径输出尺度\n不是网络输入","textPreview":"边界网络输入 |  | τ(t) |  |  | R0 仅作为 | 半径输出尺度 | 不是网络输入","textChars":35,"textLines":8,"bbox":[42,465,205,300]}
+{"kind":"textbox","id":"sh/cby5k3yt","slide":1,"name":"boundary-title","text":"边界网络｜ContactNet 与 ShockNet 同构，参数和损失独立","textPreview":"边界网络｜ContactNet 与 ShockNet 同构，参数和损失独立","textChars":37,"textLines":1,"bbox":[310,385,860,32]}
+{"kind":"shape","id":"sh/ra54bix8","slide":1,"name":"contact-mlp-container","bbox":[310,425,485,175]}
+{"kind":"textbox","id":"sh/q9wnidgn","slide":1,"name":"contact-mlp-label","text":"5 个隐藏层 × 50 神经元 + 线性残差","textPreview":"5 个隐藏层 × 50 神经元 + 线性残差","textChars":22,"textLines":1,"bbox":[320,430,465,28]}
+{"kind":"shape","id":"sh/5onm98f2","slide":1,"name":"contact-mlp-n0-0","bbox":[354,463,20,20]}
+{"kind":"shape","id":"sh/4ne5g3yh","slide":1,"name":"contact-mlp-n0-1","bbox":[354,497.33,20,20]}
+{"kind":"shape","id":"sh/3m547yxw","slide":1,"name":"contact-mlp-n0-2","bbox":[354,531.67,20,20]}
+{"kind":"shape","id":"sh/ilw3etgr","slide":1,"name":"contact-mlp-n0-3","bbox":[354,566,20,20]}
+{"kind":"shape","id":"sh/9kr6lsfm","slide":1,"name":"contact-mlp-n1-0","bbox":[542.5,463,20,20]}
+{"kind":"shape","id":"sh/oji5sne1","slide":1,"name":"contact-mlp-n1-1","bbox":[542.5,497.33,20,20]}
+{"kind":"shape","id":"sh/6psjmpwj","slide":1,"name":"contact-mlp-n1-2","bbox":[542.5,531.67,20,20]}
+{"kind":"shape","id":"sh/7q1kfudo","slide":1,"name":"contact-mlp-n1-3","bbox":[542.5,566,20,20]}
+{"kind":"shape","id":"sh/8ra1oze9","slide":1,"name":"contact-mlp-n2-0","bbox":[731,463,20,20]}
+{"kind":"shape","id":"sh/ts32h4vu","slide":1,"name":"contact-mlp-n2-1","bbox":[731,497.33,20,20]}
+{"kind":"shape","id":"sh/ylsjipw7","slide":1,"name":"contact-mlp-n2-2","bbox":[731,531.67,20,20]}
+{"kind":"shape","id":"sh/jm1kbuds","slide":1,"name":"contact-mlp-n2-3","bbox":[731,566,20,20]}
+{"kind":"shape","id":"sh/w7upgvy9","slide":1,"bbox":[374,473,168.5,0]}
+{"kind":"shape","id":"sh/h8nq90fe","slide":1,"bbox":[374,473,168.5,34.33]}
+{"kind":"shape","id":"sh/m1c7algr","slide":1,"bbox":[374,473,168.5,68.67]}
+{"kind":"shape","id":"sh/72l83qxc","slide":1,"bbox":[374,473,168.5,103]}
+{"kind":"shape","id":"sh/83upcvyx","slide":1,"bbox":[374,473,168.5,34.33]}
+{"kind":"shape","id":"sh/943q50fi","slide":1,"bbox":[374,507.33,168.5,0]}
+{"kind":"shape","id":"sh/yds761gv","slide":1,"bbox":[374,507.33,168.5,34.33]}
+{"kind":"shape","id":"sh/ze1oz6xg","slide":1,"bbox":[374,507.33,168.5,68.67]}
+{"kind":"shape","id":"sh/36xwri9w","slide":1,"bbox":[374,473,168.5,68.67]}
+{"kind":"shape","id":"sh/25ovidsb","slide":1,"bbox":[374,507.33,168.5,34.33]}
+{"kind":"shape","id":"sh/p8fetsr2","slide":1,"bbox":[374,541.67,168.5,0]}
+{"kind":"shape","id":"sh/476dknah","slide":1,"bbox":[374,541.67,168.5,34.33]}
+{"kind":"shape","id":"sh/ruxwvi9s","slide":1,"bbox":[374,473,168.5,103]}
+{"kind":"shape","id":"sh/qtovmdsn","slide":1,"bbox":[374,507.33,168.5,68.67]}
+{"kind":"shape","id":"sh/dwzexsry","slide":1,"bbox":[374,541.67,168.5,34.33]}
+{"kind":"shape","id":"sh/cv6donad","slide":1,"bbox":[374,576,168.5,0]}
+{"kind":"shape","id":"sh/7ydcjy9o","slide":1,"bbox":[562.5,473,168.5,0]}
+{"kind":"shape","id":"sh/6d4vats3","slide":1,"bbox":[562.5,473,168.5,34.33]}
+{"kind":"shape","id":"sh/wjitkzq1","slide":1,"bbox":[562.5,473,168.5,68.67]}
+{"kind":"shape","id":"sh/x4rat47m","slide":1,"bbox":[562.5,473,168.5,103]}
+{"kind":"shape","id":"sh/ah0bip8v","slide":1,"bbox":[562.5,473,168.5,34.33]}
+{"kind":"shape","id":"sh/vi9srupg","slide":1,"bbox":[562.5,507.33,168.5,0]}
+{"kind":"shape","id":"sh/8fitgfq5","slide":1,"bbox":[562.5,507.33,168.5,34.33]}
+{"kind":"shape","id":"sh/9grapk7a","slide":1,"bbox":[562.5,507.33,168.5,68.67]}
+{"kind":"shape","id":"sh/mdgre58z","slide":1,"bbox":[562.5,473,168.5,68.67]}
+{"kind":"shape","id":"sh/ne9snapk","slide":1,"bbox":[562.5,507.33,168.5,34.33]}
+{"kind":"shape","id":"sh/sb2tsjq9","slide":1,"bbox":[562.5,541.67,168.5,0]}
+{"kind":"shape","id":"sh/tcba1o7u","slide":1,"bbox":[562.5,541.67,168.5,34.33]}
+{"kind":"shape","id":"sh/1cf6lgzy","slide":1,"bbox":[562.5,473,168.5,103]}
+{"kind":"shape","id":"sh/0bm5svyd","slide":1,"bbox":[562.5,507.33,168.5,68.67]}
+{"kind":"shape","id":"sh/fadojqh8","slide":1,"bbox":[562.5,541.67,168.5,34.33]}
+{"kind":"shape","id":"sh/e94nqlgn","slide":1,"bbox":[562.5,576,168.5,0]}
+{"kind":"textbox","id":"sh/m90f2hwn","slide":1,"name":"contact-output","text":"Rc = R0 · MLP_c(τ)","textPreview":"Rc = R0 · MLP_c(τ)","textChars":18,"textLines":1,"bbox":[845,461,215,105]}
+{"kind":"textbox","id":"sh/na9gvmd8","slide":1,"name":"contact-derivative","text":"自动微分\n\nRc_dot = dRc/dt","textPreview":"自动微分 |  | Rc_dot = dRc/dt","textChars":21,"textLines":3,"bbox":[1105,461,145,105]}
+{"kind":"textbox","id":"sh/pgzax4jm","slide":1,"name":"contact-loss","text":"L_contact\n\nλp L_PDE + L_interface\n+ L_interval + L_IC\n+ ws L_PCHIP","textPreview":"L_contact |  | λp L_PDE + L_interface | + L_interval + L_IC | + ws L_PCHIP","textChars":66,"textLines":5,"bbox":[1295,425,265,175]}
+{"kind":"textbox","id":"sh/ofqtoj2h","slide":1,"name":"contact-data","text":"ALE 接触区间 [Rc_low, Rc_up]","textPreview":"ALE 接触区间 [Rc_low, Rc_up]","textChars":24,"textLines":1,"bbox":[1295,391,265,30]}
+{"kind":"shape","id":"sh/5kv6dwzq","slide":1,"bbox":[247,512.5,63,102.5]}
+{"kind":"shape","id":"sh/4j25kbil","slide":1,"bbox":[795,512.5,50,1]}
+{"kind":"shape","id":"sh/up03uxw3","slide":1,"bbox":[1060,513.5,45,0]}
+{"kind":"shape","id":"sh/vq94n2xo","slide":1,"bbox":[1250,512.5,45,1]}
+{"kind":"shape","id":"sh/wrilw7e9","slide":1,"bbox":[1427.5,421,0,4]}
+{"kind":"shape","id":"sh/qhsbq9k7","slide":1,"name":"shock-mlp-container","bbox":[310,700,485,175]}
+{"kind":"textbox","id":"sh/tofapkju","slide":1,"name":"shock-mlp-label","text":"5 个隐藏层 × 50 神经元 + 线性残差","textPreview":"5 个隐藏层 × 50 神经元 + 线性残差","textChars":22,"textLines":1,"bbox":[320,705,465,28]}
+{"kind":"shape","id":"sh/sn69gf29","slide":1,"name":"shock-mlp-n0-0","bbox":[354,738,20,20]}
+{"kind":"shape","id":"sh/kratwza5","slide":1,"name":"shock-mlp-n0-1","bbox":[354,772.33,20,20]}
+{"kind":"shape","id":"sh/lsja54ra","slide":1,"name":"shock-mlp-n0-2","bbox":[354,806.67,20,20]}
+{"kind":"shape","id":"sh/ypsbupsz","slide":1,"name":"shock-mlp-n0-3","bbox":[354,841,20,20]}
+{"kind":"shape","id":"sh/jq1s3u9k","slide":1,"name":"shock-mlp-n1-0","bbox":[542.5,738,20,20]}
+{"kind":"shape","id":"sh/svut0za1","slide":1,"name":"shock-mlp-n1-1","bbox":[542.5,772.33,20,20]}
+{"kind":"shape","id":"sh/tw3a94rm","slide":1,"name":"shock-mlp-n1-2","bbox":[542.5,806.67,20,20]}
+{"kind":"shape","id":"sh/6tsbypsv","slide":1,"name":"shock-mlp-n1-3","bbox":[542.5,841,20,20]}
+{"kind":"shape","id":"sh/7u1s7u9g","slide":1,"name":"shock-mlp-n2-0","bbox":[731,738,20,20]}
+{"kind":"shape","id":"sh/gzut4jax","slide":1,"name":"shock-mlp-n2-1","bbox":[731,772.33,20,20]}
+{"kind":"shape","id":"sh/hk3adori","slide":1,"name":"shock-mlp-n2-2","bbox":[731,806.67,20,20]}
+{"kind":"shape","id":"sh/repw3it0","slide":1,"name":"shock-mlp-n2-3","bbox":[731,841,20,20]}
+{"kind":"shape","id":"sh/r6h8zed8","slide":1,"bbox":[374,748,168.5,0]}
+{"kind":"shape","id":"sh/8b6pwfup","slide":1,"bbox":[374,748,168.5,34.33]}
+{"kind":"shape","id":"sh/9wfqpkva","slide":1,"bbox":[374,748,168.5,68.67]}
+{"kind":"shape","id":"sh/bqlsbixs","slide":1,"bbox":[374,748,168.5,103]}
+{"kind":"shape","id":"sh/qpcb2dw7","slide":1,"bbox":[374,748,168.5,34.33]}
+{"kind":"shape","id":"sh/dsnadsfy","slide":1,"bbox":[374,782.33,168.5,0]}
+{"kind":"shape","id":"sh/crut4ned","slide":1,"bbox":[374,782.33,168.5,34.33]}
+{"kind":"shape","id":"sh/3mls7ixg","slide":1,"bbox":[374,782.33,168.5,68.67]}
+{"kind":"shape","id":"sh/2lcbydwb","slide":1,"bbox":[374,748,168.5,68.67]}
+{"kind":"shape","id":"sh/po3a9sfm","slide":1,"bbox":[374,782.33,168.5,34.33]}
+{"kind":"shape","id":"sh/onut0ne1","slide":1,"bbox":[374,816.67,168.5,0]}
+{"kind":"shape","id":"sh/fy1s3yxk","slide":1,"bbox":[374,816.67,168.5,34.33]}
+{"kind":"shape","id":"sh/exsrutwz","slide":1,"bbox":[374,748,168.5,103]}
+{"kind":"shape","id":"sh/itsb6t0r","slide":1,"bbox":[374,782.33,168.5,68.67]}
+{"kind":"shape","id":"sh/ju1cfyhc","slide":1,"bbox":[374,816.67,168.5,34.33]}
+{"kind":"shape","id":"sh/4vat83ix","slide":1,"bbox":[374,851,168.5,0]}
+{"kind":"shape","id":"sh/5wjuh8zi","slide":1,"bbox":[562.5,748,168.5,0]}
+{"kind":"shape","id":"sh/6xsbad03","slide":1,"bbox":[562.5,748,168.5,34.33]}
+{"kind":"shape","id":"sh/ry1cjiho","slide":1,"bbox":[562.5,748,168.5,68.67]}
+{"kind":"shape","id":"sh/szatcni9","slide":1,"bbox":[562.5,748,168.5,103]}
+{"kind":"shape","id":"sh/tk3ul8ze","slide":1,"bbox":[562.5,748,168.5,34.33]}
+{"kind":"shape","id":"sh/elcbed0z","slide":1,"bbox":[562.5,782.33,168.5,0]}
+{"kind":"shape","id":"sh/fmlcnihk","slide":1,"bbox":[562.5,782.33,168.5,34.33]}
+{"kind":"shape","id":"sh/ps76tgny","slide":1,"bbox":[562.5,782.33,168.5,68.67]}
+{"kind":"shape","id":"sh/ory50b6d","slide":1,"bbox":[562.5,748,168.5,68.67]}
+{"kind":"shape","id":"sh/nqpor65s","slide":1,"bbox":[562.5,782.33,168.5,34.33]}
+{"kind":"shape","id":"sh/2pgny1on","slide":1,"bbox":[562.5,816.67,168.5,0]}
+{"kind":"shape","id":"sh/xw76xgna","slide":1,"bbox":[562.5,816.67,168.5,34.33]}
+{"kind":"shape","id":"sh/cvy54b6p","slide":1,"bbox":[562.5,748,168.5,103]}
+{"kind":"shape","id":"sh/bupovq54","slide":1,"bbox":[562.5,782.33,168.5,68.67]}
+{"kind":"shape","id":"sh/atgn2loj","slide":1,"bbox":[562.5,816.67,168.5,34.33]}
+{"kind":"shape","id":"sh/l0r610n6","slide":1,"bbox":[562.5,851,168.5,0]}
+{"kind":"textbox","id":"sh/v25wv2lc","slide":1,"name":"shock-output","text":"Rs = R0 · MLP_s(τ)","textPreview":"Rs = R0 · MLP_s(τ)","textChars":18,"textLines":1,"bbox":[845,736,215,105]}
+{"kind":"textbox","id":"sh/8zudknml","slide":1,"name":"shock-derivative","text":"自动微分\n\nDs = dRs/dt","textPreview":"自动微分 |  | Ds = dRs/dt","textChars":17,"textLines":3,"bbox":[1105,736,145,105]}
+{"kind":"textbox","id":"sh/90nuts36","slide":1,"name":"shock-loss","text":"L_shock\n\nwdλd L_data + L_IC + L_RH\n+ λp L_PDE\n+ wv L_speed + wm L_mono","textPreview":"L_shock |  | wdλd L_data + L_IC + L_RH | + λp L_PDE | + wv L_speed + wm L_mono","textChars":70,"textLines":5,"bbox":[1295,700,265,175]}
+{"kind":"textbox","id":"sh/mdcvid4f","slide":1,"name":"shock-data","text":"ALE 激波轨迹 Rs(t)","textPreview":"ALE 激波轨迹 Rs(t)","textChars":14,"textLines":1,"bbox":[1295,666,265,30]}
+{"kind":"shape","id":"sh/vet8rup8","slide":1,"bbox":[247,615,63,172.5]}
+{"kind":"shape","id":"sh/8r2pwfqx","slide":1,"bbox":[795,787.5,50,1]}
+{"kind":"shape","id":"sh/tsbqpk7i","slide":1,"bbox":[1060,788.5,45,0]}
+{"kind":"shape","id":"sh/6pk7up8r","slide":1,"bbox":[1250,787.5,45,1]}
+{"kind":"shape","id":"sh/7qt8nupc","slide":1,"bbox":[1427.5,696,0,4]}
+{"kind":"textbox","id":"sh/p8je18n2","slide":1,"name":"geometry-coupling","text":"ζ = (r − Rc)/(Rs − Rc)；Rc、Rs、Ds 跨网络 detach","textPreview":"ζ = (r − Rc)/(Rs − Rc)；Rc、Rs、Ds 跨网络 detach","textChars":42,"textLines":1,"bbox":[845,640,405,48]}
+{"kind":"shape","id":"sh/dofq1o7m","slide":1,"bbox":[821,566,131.5,98]}
+{"kind":"shape","id":"sh/nihc7i9o","slide":1,"bbox":[821,664,131.5,72]}
+{"kind":"textbox","id":"sh/q9cfadon","slide":1,"name":"gradient-contract","text":"总目标：L = L_air + L_contact + L_shock。跨网络边界值 detach，三个常驻 Adam 分别更新所属网络。","textPreview":"总目标：L = L_air + L_contact + L_shock。跨网络边界值 detach，三个常驻 Adam 分别更新所属网络。","textChars":69,"textLines":1,"bbox":[42,905,1500,30]}
+{"kind":"textbox","id":"sh/dc3e5sny","slide":1,"name":"architecture-contract","text":"θ_air ← L_air      θ_contact ← L_contact      θ_shock ← L_shock      R0 不作为任何网络的输入特征","textPreview":"θ_air ← L_air      θ_contact ← L_contact      θ_shock ← L_shock      R0 不作为任何网络的输入特征","textChars":84,"textLines":1,"bbox":[42,940,1500,30]}
+{"kind":"notes","id":"nt/y90nupkv","slide":1,"text":"版式参考：Fulin Xing et al., Modeling Dynamic Gas-Liquid Interfaces in Underwater Explosions Using Interval-Constrained Physics-Informed Neural Networks, Figure 4.\n网络结构和输入输出以当前正式配置和代码为准。\nAirNet 输入为 (ζ, τ)，不输入 R0。ContactNet 与 ShockNet 均只输入 τ，R0 只作为物理半径输出尺度。\nRc 和 Rs 由各自 MLP 直接预测，速度由自动微分得到。\n跨网络边界值在损失中 detach，三个常驻 Adam 分别更新 AirNet、ContactNet 和 ShockNet。"}

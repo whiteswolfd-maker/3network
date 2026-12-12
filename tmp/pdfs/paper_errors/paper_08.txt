@@ -1,0 +1,842 @@
+
+
+===== PAGE 1 =====
+UnderconsiderationforpublicationinJ.FluidMech.
+Bannerappropriatetoarticletypewillappearhereintypesetarticle
+Modeling Dynamic Gas–Liquid Interfaces in
+Underwater Explosions Using Interval-Constrained
+Physics-Informed Neural Networks
+FulinXing1†,JunjieLi1†,ZeTao1†,FujunLiu1‡YongTan2
+1NanophotonicsandBiophotonicsKeyLaboratoryofJilinProvince,SchoolofPhysics,Changchun
+UniversityofScienceandTechnology,Changchun,130022,PRChina;
+2ProvinceKeyLaboratoryofSpectralExplorationScienceandTechnology,SchoolofPhysics,Changchun
+UniversityofScienceandTechnology,Changchun,130022,PRChina
+(Receivedxx;revisedxx;acceptedxx)
+Underwaterexplosionmodelingfacesacriticalchallengeofsimultaneouslyresolvingshock
+waves and gas-liquid interfaces, as traditional methods struggle to balance accuracy and
+computational efficiency. To address this, we develop a physics-informed neural network
+(PINN) framework featuring a dual-network architecture, that one network learns flow-
+field variables (pressure, density, velocity) from simulation data, while another network
+tracks the gas-liquid interface despite lacking direct numerical solutions. Crucially, we
+introduceaninterval-constrainttrainingstrategythatpenalizesinterfacedeviationsbeyond
+gridspacinglimits,pairedwithaphysics-preservinglinearmappingof1DsphericalEuler
+equationstoensureconsistency.Ourresultsshowthatthisapproachaccuratelyreconstructs
+spatiotemporal fields from coarse-grid data, achieving superior computational efficiency
+over conventional CFD—enabling rapid, mesh-free blast-load analysis for near/far-field
+scenariosandextensibilitytohigher-dimensionalproblems.
+Keywords:Bubbledynamics,Shockwaves
+1. Introduction
+Underwater explosions (UNDEX) exhibit significantly greater destructive power and
+damage radius compared to air explosions, primarily due to water’s efficient shock wave
+transmission(Cranz1925;Hopkinson1915).Thesephenomenainvolvecomplexgas-liquid
+interactions characterized by highly nonlinear pressure propagation (Jia et al. 2022) and
+intricate interface dynamics (Zhang et al. 2023). Beyond military applications like ship
+damage assessment (He et al. 2023) and torpedo design (ZHANG et al. 2023), UNDEX
+†Theseauthorscontributedequally
+‡Emailaddressforcorrespondence:fjliu@cust.edu.cn
+Abstractmustnotspillontop.2 0X0-1
+5202
+guA
+11
+]nyd-ulf.scisyhp[
+1v33670.8052:viXra
+
+===== PAGE 2 =====
+F.Xingetal.
+research holds substantial value for hydraulic engineering (Yang et al. 2023; Wang et al.
+2020; Huang 2024; Zhou et al. 2024). The field primarily focuses on two interdependent
+aspects: shockwave propagation and subsequent bubble dynamics. Accurate modeling
+requiresintegratingbothcomponents-wherehigh-pressuregasdrivesinitialperturbations
+inwater,whilebubblemotionisconstrainedbyfluidboundaries.Thisintegrationpresents
+afundamentalchallenge:simultaneouslysolvingEulerconservationequationsforthefull
+flow field while precisely tracking the evolving gas-liquid interface to determine domain
+stateequations.
+Numericalapproachestothischallengemustsatisfystringentrobustnessrequirements.
+The Arbitrary Lagrangian-Eulerian (ALE) method (Barras et al. 2012; Wu et al. 2024)
+balances Eulerian stability and Lagrangian efficiency through controlled mesh stiffness
+andparticle-basedinterfacetracking.WhileLöhneretal.(2023)improvedstabilityusing
+hyperbolic tangent interface capturing, ALE methods still struggle with mesh distortion
+duringbubblepulsationandjetformation.Alternatively,theCoupledEulerian-Lagrangian
+(CEL) method (Meng et al. 2019; Nguyen 2020) employs Eulerian grids for fluids and
+Lagrangian grids for structures, enabling effective damage assessment (Bardiani et al.
+2025) but sacrificing interface precision through diffuse Eulerian volume fraction (EVF)
+techniques. These mature methods, widely implemented in commercial software (Tran
+et al. 2021), are complemented by research-focused approaches: Eulerian Finite Element
+Methods (EFEM) (He et al. 2020; Liu et al. 2024) using computationally expensive
+Volume-of-Fluid (VOF) interface tracking, and Ghost Fluid Methods (GFM) (Jin et al.
+2025)thatsufferfromboundaryoscillations.Althoughsubsequentimprovementslikethe
+Practical GFM (Xu et al. 2016) and Modified GFM (Feng et al. 2020) have reduced
+numericalerrors,andSi&Brown(2021)minimizedinterpolationerrors,simultaneously
+resolving sharp interfaces and shock fronts remains challenging (Shu-shan et al. 2023).
+Collectively, these traditional methods face persistent accuracy-efficiency tradeoffs in
+UNDEXmodeling.
+Physics-informedneuralnetworks(PINNs)(Raissietal.2020)offeraparadigmshiftby
+embeddingphysicallawsdirectlyintoneuralnetworkarchitecturesthroughPDE-basedloss
+functions.UnlikeconventionalCFD,PINNseliminateexplicitmeshingandtime-marching
+schemes through their black-box training approach. Demonstrating particular promise in
+fluiddynamics,PINNshavesuccessfullymodeledarterialbloodflowandcylinderwakes
+(Raissietal.2020),withMishra&Molinaro(2022)enhancingreliabilitythroughL2-error
+norms and Cai et al. (2021) scaling the framework to high-dimensional problems. These
+advancessuggestsignificantpotentialforUNDEXapplications.
+Buildingonthesedevelopments,weproposeanovelinterval-constrainedPINNmethod
+that integrates weak supervision signals with physical conservation laws for moving
+boundary modeling. Our key innovation lies in constraining the interface network using
+coarseCFDmeshintervals-penalizingpredictionsoutsidetheseboundswhileexplicitly
+incorporating interface positions into the Euler equation training. The approach features
+threecorecomponents:(1)adual-networkarchitectureseparatingflow-fieldandinterface
+predictions to prevent unconverged interfaces from corrupting flow solutions; (2) a
+geometricmappingthattransformsdynamicdomainsintofixedreferencecoordinateswhile
+preserving spherical source terms; and (3) rigorous enforcement of interface continuity
+conditions through pressure-balance and kinematic constraints. Numerical validation
+demonstrates simultaneous prediction of flow fields and interface positions, offering a
+newparadigmforblast-loadevaluationthatcapturesbothnear-fieldnonlinearitiesandfar-
+field shock propagation with superior computational efficiency compared to traditional
+CFD. The paper is organized as follows: Section 2 derives the governing equations
+and interface conditions, Section 3 details the interval-constrained PINN methodology,
+0X0-2
+
+===== PAGE 3 =====
+DynamicInterfaceModelingviaConstrainedPINNs
+Figure1.Sphericalexplosionmodel.(Upper)Schematicshowingmaterialdistributionandinterfacepositions.
+(Bottom)Geometricrelationshipofafixedspatialvolumeelement(𝑑𝑉):attime𝑡,waterparticlesoccupythe
+lowersurface;duringatimeinterval 𝑑𝑡,particlesflowintotheelementwhileothersexitthroughtheupper
+surface.
+Section4presentsTrainingresults,Section5validatesassessmentcapabilityforUNDEX,
+andSection6concludeswithfutureresearchdirections.
+2. Theory
+In this study, we investigates the fluid dynamics of an UNDEX. We consider a spherical
+TNT charge detonating in an unbounded fluid domain, neglecting external boundaries to
+isolate the fundamental physics of the explosion. To focus on the dominant mechanisms,
+wemakethreekeysimplifyingassumptions:
+a)gravityisneglected,eliminatingbubblebuoyancyeffects;
+b)viscosityisignored,removingshearstressesbetweenmaterials;
+c)heatconductionisomitted,justifiedbytheadiabaticnatureofthetransientevent.
+Theseassumptionsreducetheproblemtoaone-dimensionalsphericallysymmetricsystem,
+whereallflowquantities(pressure,density,velocity)dependsolelyontheradialdistance
+𝑟 from the charge center and time 𝑡. Consequently, the governing equations simplify
+to the one-dimensional spherically symmetric Euler equations, capturing the essential
+compressibleflowdynamicswhilemaintainingcomputationaltractability.
+2.1. SphericallySymmetricOne-DimensionalEulerEquations
+We derive the continuity equation for mass conservation by analyzing a fixed control
+volumeinasphericalcoordinatesystem.Thefundamentalprinciplerequiresthattherate
+of mass change within the control volume must balance the net mass flux through its
+boundaries.
+Consider a differential volume element in spherical coordinates (figure 1), where the
+containedmass𝑑𝑚 isgivenby:
+𝑑𝑚 = 𝜌𝑟2sin𝜃,𝑑𝑟,𝑑𝜃,𝑑𝜑 (2.1)
+0X0-3
+
+===== PAGE 4 =====
+F.Xingetal.
+with 𝜌representingthelocaldensityfield.Forthisfixedspatiallocation,thetemporalrate
+ofmasschangebecomes:
+𝜕 𝜕𝜌
+(𝑑𝑚) = 𝑟2sin𝜃,𝑑𝑟,𝑑𝜃,𝑑𝜑 (2.2)
+𝜕𝑡 𝜕𝑡
+The mass flux analysis simplifies due to purely radial particle velocity. The incoming
+fluxthroughthelowersurfaceatradius𝑟 is:
+𝑄 𝑚(𝑟) = 𝜌𝑢𝑟2sin𝜃,𝑑𝜃,𝑑𝜑 (2.3)
+where 𝑢 denotes the radial velocity component. Applying a first-order Taylor expansion
+givesthenetfluxdifferenceacrossthedifferentialelement:
+(cid:18)𝜕(𝜌𝑢) 2𝜌𝑢(cid:19)
+𝑄 𝑚(𝑟 +𝑑𝑟)−𝑄 𝑚(𝑟) =
+𝜕𝑟
++
+𝑟
+𝑟2sin𝜃,𝑑𝑟,𝑑𝜃,𝑑𝜑 (2.4)
+Enforcingmassconservationbyequating(2.2)and(2.4)yieldsthesphericalcontinuity
+equation:
+𝜕𝜌 𝜕(𝜌𝑢) 2𝑢
++ =− 𝜌 (2.5)
+𝜕𝑡 𝜕𝑟 𝑟
+The pressure differential across the volume element generates a net force that drives
+fluidmotion.ApplyingNewton’ssecondlawtothedifferentialelementyields:
+𝜕𝑝 𝑑𝑢
+[𝑝(𝑟 +𝑑𝑟)− 𝑝(𝑟)]𝑑𝑆 = 𝑑𝑟,𝑑𝑆 =−𝜌 𝑑𝑉 (2.6)
+𝜕𝑟 𝑑𝑡
+where 𝑝(𝑟)and 𝑝(𝑟+𝑑𝑟)representpressuresattheloweranduppersurfacesrespectively,
+with 𝑑𝑆 and 𝑑𝑉 denotingdifferentialsurfaceareaandvolume.Thematerialderivativeof
+velocityexpandsto:
+𝑑𝑢 𝜕𝑢 𝜕𝑢
+𝜌 = 𝜌 +𝜌𝑢 (2.7)
+𝑑𝑡 𝜕𝑡 𝜕𝑟
+Combiningthecontinuityequation(2.5)withmomentumrelations(2.6)-(2.7)produces
+thesphericalmomentumconservationequation:
+𝜕(𝜌𝑢) 𝜕(𝜌𝑢2+ 𝑝) 2
++ =− 𝜌𝑢2 (2.8)
+𝜕𝑡 𝜕𝑟 𝑟
+Energy conservation follows analogous considerations, balancing a) temporal energy
+change within the volume, energy flux through boundaries and pressure work performed
+onthefluid
+Thisyieldstheenergyequation:
+𝜕𝐸 𝜕𝑢(𝐸 + 𝑝) 2𝑢
++ =− (𝐸 + 𝑝) (2.9)
+𝜕𝑡 𝜕𝑟 𝑟
+where 𝐸 ≡ 𝜌𝑒 + 1𝜌𝑢2 represents the total energy density, combining specific internal
+2
+energy𝑒 andkineticenergycomponents.
+The complete set of conservation equations for the flow field has been derived, and a
+critical distinction from their Cartesian counterparts is the presence of geometric source
+terms 𝑆 in the spherical formulation. These terms take the form 2𝑢 multiplied by the
+𝑟
+respectivefieldvariable,representingthephysicaleffectofgeometricspreadingasparticles
+moveradiallyoutward.Thisphenomenonbecomesparticularlysignificantinthenear-field
+region,whereradialdistancesaresmallandthe 1 dependenceleadstoastrongerinfluence.
+𝑟
+0X0-4 FocusonFluidsarticlesmustnotexceedthispagelength
+
+===== PAGE 5 =====
+DynamicInterfaceModelingviaConstrainedPINNs
+2.2. LinearMappingofEulerEquations
+The system of equations is closed through three region-specific equations of state, as
+illustratedinfigure1:
+
+𝑝
+𝑔
+, gasphase (𝑟 < 𝑅)
+
+𝑝(𝑟,𝑡) =  𝑝 𝑙 , liquidphase (𝑅 ≦ 𝑟 ≦ 𝑅𝑠) (2.10)
+ 0, ambientwater (𝑅𝑠 < 𝑟)
+
+Thegas-phasepressure 𝑝 forTNTproductsfollowstheJWLequationofstate:
+𝑔
+(cid:18) 𝑅3(cid:19) (cid:18) 𝑅3(cid:19) (cid:18) 𝑅 (cid:19)−3(𝜔+1)
+𝑝 𝑔 = 𝐴exp −𝑅 1 𝑅3 +𝐵exp −𝑅 2 𝑅3 +𝐶 𝑅 (2.11)
+𝑐 𝑐 𝑐
+where𝑅representstheevolvinggas-liquidinterfaceposition(thesoleunknown),andother
+parametersareknownconstants(Zhang&Xu2008).Fortheliquidphase,weemploythe
+Taitequationofstate(Liuetal.2018):
+𝑝 𝑙 = 𝜌𝑒(𝛾−1)−𝛾𝑃 𝑤 (2.12)
+with𝛾and𝑃 asmaterialconstants.Theshockfront𝑅𝑠demarcatesshockedandambient
+𝑤
+waterregions.
+Tofocuscomputationaleffortsonthephysicallysignificantdomainbetweeninterfaces
+𝑅 and 𝑅𝑠,weintroduceadimensionlesscoordinatetransformation:
+𝜁 = (𝑟 −𝑅)/𝐿, 𝐿 = 𝑅𝑠−𝑅 (2.13)
+ThismappingyieldsthetransformedEulerequations:
+ 𝜕ˆ𝜌 + 𝜕 (𝑢ˆ𝜌) = 𝜌 (cid:16) −2𝑢 − 1 𝜕ˆ𝐿 (cid:17)
+  𝜕ˆ𝑡 𝜕𝜁 𝜁𝐿+𝑅 𝐿 𝜕ˆ𝑡
+  𝜕ˆ (𝜌𝑢) + 𝜕 (cid:0)𝑢ˆ𝜌𝑢+ 𝑝(cid:1) = 𝜌𝑢 (cid:16) −2𝑢 − 1 𝜕ˆ𝐿 (cid:17) (2.14)
+𝜕ˆ𝑡 𝜕𝜁 𝐿 𝜁𝐿+𝑅 𝐿 𝜕ˆ𝑡
+
+    𝜕 𝜕 ˆ ˆ 𝐸 𝑡 + 𝜕 𝜕 𝜁 (cid:0)𝑢ˆ𝐸 + 𝑢 𝐿 𝑝(cid:1) =− 2𝑢 𝜁 ( 𝐿 𝐸 + + 𝑅 𝑃) − 𝐸 𝐿 𝜕 𝜕 ˆ ˆ 𝐿 𝑡
+where𝑢ˆ denotesvelocityin𝜁-coordinatesand
+𝜕ˆ
+indicatestimederivativesatfixed𝜁.See
+𝜕ˆ𝑡
+AppendixAfordetailedderivation.
+Theinterfaceposition𝑅(𝑡)playsadualrole:itappearsexplicitlyinboththeconservation
+equationsandequationsofstate,ensuringphysicalconsistency,whilealsoservingasthe
+primarydisturbancesourcefromtheexplosive.Incontrast,theshockfront𝑅𝑠(𝑡)primarily
+definesthecomputationalboundary,whoseexactpositionhasnegligibleimpactonsolution
+accuracy when sufficiently large. Consequently, our analysis treats 𝑅𝑠 as predetermined
+whilefocusingcomputationalresolutiononaccuratelycapturing 𝑅(𝑡) dynamics.
+FollowingtheframeworkestablishedbyZhangetal.(2023),wedefinetheinitialtimeas
+𝜖 (asmallfinitetimeaftershockwaveemergence).Theinitialflowfieldconditionsderive
+fromshockjumprelations:
+     𝜌 initial = ( 𝜌 𝛾 ∞ − (𝛾 1) + 𝑀 1) 2 𝑀 + 2 2 (2.15)
+2𝐶 𝑀2−1
+    𝑢 initial = 𝛾+ ∞ 1 𝑀
+
+0X0-5
+
+===== PAGE 6 =====
+F.Xingetal.
+parameter 𝑃 𝑤 𝛾 𝜌 0 𝑐 ∞ 𝐴 𝐵 𝐶 𝑅 1 𝑅 2 𝜔 𝑅 𝑐
+Water 330.9 7.15 1000 1450 – – – – – – –
+TNTproductions – – 1630 – 373.77 3.7471 0.74 4.15 0.9 0.35 0.5478
+𝑃 : water pressure constant [MPa]; 𝛾: adiabatic index; 𝜌 : density at rest [kg/m3]; 𝑐 : ambient sound
+𝑤 0 ∞
+speedinwater[m/s].Parameters 𝐴, 𝐵,and𝐶 areconstantsintheJWLequationofstate[GPa]; 𝑅 , 𝑅 :
+1 2
+dimensionlessexponentsintheJWLequation;𝜔:Grüneisencoefficient;𝑅 :chargeradius[cm].
+𝑐
+Table1.PhysicalparametersforwaterandTNTproductions
+where𝑀 representstheshockMachnumber,and𝐶 ,𝜌 denoteambientsoundspeedand
+∞ ∞
+densityrespectively.Interfacepositionsinitializeas:
+(cid:26)𝑅 initial = 𝑅 𝑐 +𝜖𝑢 initial (2.16)
+𝑅𝑠 initial = 𝑅 𝑐 +𝑀𝐶 ∞ 𝜖
+Boundaryconditionsenforcephysicalconstraints:
+(cid:26)𝑝 left = 𝑝 𝑔 , (cid:26)𝜌 right = 𝜌 ∞ (2.17)
+𝑢 left = 𝑅(cid:164) 𝑢 right =0
+These conditions maintain conservation law compliance, requiring smooth continuity
+of 𝑢, 𝜌, and 𝑝 throughout the domain. The velocity boundary condition 𝑢 left = 𝑅(cid:164)
+particularly ensures kinematic consistency at the gas-liquid interface. Our subsequent
+PINN implementation will simultaneously solve for both the global flow field and the
+continuouslyevolvinginterface 𝑅(𝑡).
+3. Methods
+To address the computational complexity of underwater explosion (UNDEX) modeling,
+westrategicallydecomposetheproblemintotwodistinctregimes:
+a) Far-field analysis: Simulates shock wave propagation through the water medium,
+wherenonlineareffectsaremoderatebutlong-rangeaccuracyiscrucial
+b) Initial phase analysis: Focuses on the highly transient evolution immediately fol-
+lowingdetonation,includingshockwaveformation,early-timepropagation,andgas-liquid
+interfacemotionwithinaconfineddomain;
+This dual-approach methodology enables targeted treatment of each regime’s unique
+physicalcharacteristicswhilemaintainingcomputationaltractability.
+3.1. ConfigurationsandParametersinSimulation
+All simulation data for this study were generated using the ANSYS Autodyn module.
+The computational setup was designed to capture both the explosive dynamics and fluid
+responsewithappropriateresolutionasshowninfigure2.
+Case 1 Configuration: We implemented a three-dimensional quarter-spherical domain
+usinganArbitraryLagrangian-Eulerian(ALE)solver,discretizedintoa40×40×40uniform
+grid with 1 cm cubic cells to achieve balanced resolution and computational efficiency.
+The material distribution consisted of TNT explosive within the 0-0.8 cm radius region
+surrounded by high-shock-response water, with rigid wall boundary conditions applied
+at the outer limits. The simulation ran for 105 𝜇s with a 0.1 𝜇s timestep, monitoring
+0X0-6
+
+===== PAGE 7 =====
+DynamicInterfaceModelingviaConstrainedPINNs
+fluid dynamics through 20 equally spaced observation points along the x-axis (20-40 cm
+range).Thisconfigurationgeneratedtimehistoriesofvelocity(𝑢),density(𝜌),andpressure
+(𝑝) that, after post-processing, yielded approximately 10,000 data points per variable for
+far-fieldshockwaveanalysis.
+Case 2 Configuration: For the initial phase of UNDEX, defined as the period during
+which the shock wave remains within ten times the instantaneous bubble radius, we
+employedatwo-dimensionalwedge-shapeddomain(80cmlength)usinganEulerian2D
+Multi-solverwithfiner0.1cmresolutioncells.ThefirstfivecellscontainedTNTexplosive
+withinanextendedcomputationaldomaindesignedtopreventwavereflectioninterference.
+With a 0.01 𝜇s timestep over 150 𝜇s duration, we recorded data from the first 300 grid
+points, producing approximately 110,000 data points per variable after processing. This
+high-resolutionsetupspecificallycapturedthecomplexnonlinearinteractionsandinterface
+motionscharacteristicofinitial-phaseUNDEXphenomena.
+Figure2.Simulationcasesforunderwaterexplosionanalysis.(𝑎)Far-fieldshockpropagation(Case1)with
+observation points (red diamonds) positioned to avoid mesh distortion effects. (𝑏) Initial phase pressure
+distribution(Case2)showingcomplexgas-liquidinterfacedynamicsduringdetonation.
+3.2. Case1:DisturbancePropagationinStationaryWater
+We model the physical process of a manually defined disturbance propagating through a
+stationarywaterdomainbytreatingthefirstobservationpointfromthesimulationdataas
+the disturbance source. The boundary condition is implemented as a linear interpolation
+ofthispoint’sphysicalfieldovertime.Thecomputationaldomain 𝛺 isconstructedasa
+𝑓
+fixedrectangularspace-timecoordinatesystem,wherethehorizontalaxisrepresentsradial
+position𝑟 relative to the observation point and the vertical axis represents time𝑡. Within
+thisdomain:
+a)theleftboundaryreceivesdisturbanceinput;
+b)initialandrightboundaryconditionsaresettostaticwaterstates;
+c)thesolutionu𝑓(𝑥,𝑡) satisfiesthe1DsphericalEulerequations
+ThePINNistrainedusingacompositelossfunction:
+𝐿(𝜃) =𝜆
+𝑑
+𝐿 𝑑(𝜃)+𝜆
+𝑒𝑞
+𝐿 𝑒𝑞(𝜃)+𝜆
+0
+𝐿 0(𝜃)+𝜆
+𝑏
+𝐿 𝑏(𝜃) (3.1)
+where 𝜆 , 𝜆 , 𝜆 , and 𝜆 (all set to 0.5) weight the data, equation, initial condition,
+𝑑 𝑒𝑞 0 𝑏
+andboundaryconditionlosses,respectively.Theequationlosscomponents,computedvia
+automaticdifferentiation,enforceconservationlaws:
+0X0-7
+
+===== PAGE 8 =====
+F.Xingetal.
+Figure3.PINNnetworkarchitectureforCase1
+𝐿 𝑒𝑞1 = 𝑛 1 𝑒𝑞 ∑︁ 𝑛 𝑒𝑞 (cid:13) (cid:13) (cid:13) (cid:13) 𝜕 𝜕 𝜌 𝑡 𝑖 + 𝜕(𝑢 𝜕 𝑖 𝑥 𝜌 𝑖) + 𝑥 2𝑢 + 𝑖 𝜌 𝑥 0 𝑖 (cid:13) (cid:13) (cid:13) (cid:13) 2 (3.2)
+𝑖=1
+𝐿 𝑒𝑞2 = 𝑛 1 𝑒𝑞 ∑︁ 𝑛 𝑖= 𝑒 1 𝑞 (cid:13) (cid:13) (cid:13) (cid:13) (cid:13) 𝜕(𝜌 𝜕 𝑖 𝑡 𝑢 𝑖) + 𝜕(𝑢2 𝑖 𝜌 𝜕 𝑖 𝑥 + 𝑝 𝑖) + 𝑥 2𝑢 + 2 𝑖 𝑥 𝜌 0 𝑖 (cid:13) (cid:13) (cid:13) (cid:13) (cid:13) 2 (3.3)
+𝐿 𝑒𝑞3 = 𝑛 1 𝑒𝑞 ∑︁ 𝑛 𝑒𝑞 (cid:13) (cid:13) (cid:13) (cid:13) 𝜕 𝜕 𝐸 𝑡 𝑖 + 𝜕[𝑢 𝑖(𝐸 𝜕 𝑖 𝑥 + 𝑝 𝑖)] + 2𝑢 𝑖 𝑥 (𝐸 + 𝑖 𝑥 + 0 𝑝 𝑖) (cid:13) (cid:13) (cid:13) (cid:13) 2 (3.4)
+𝑖=1
+𝐿 𝑒𝑞 = 𝐿 𝑒𝑞1+𝐿 𝑒𝑞2+𝐿 𝑒𝑞3 (3.5)
+where 𝐸 𝑖 ≡ 𝐸(𝑥 𝑖 ,𝑡 𝑖) = 𝑝 𝑖 𝛾 + − 𝛾 1 𝑃 𝑤 + 1 2 𝜌 𝑖 𝑢2 𝑖 is computed from the equation of state, and 𝑥 0
+marksthedisturbancesourcelocation.
+Theremaininglosstermsincorporateknownphysicalconstraints:
+𝑛
+𝐿 𝑑 = 𝑛
+1 ∑︁𝑑
+∥u(𝑥 𝑖 ,𝑡 𝑖)−u𝑑(𝑥 𝑖 ,𝑡 𝑖)∥ 2 (Data) (3.6)
+𝑑
+𝑖=1
+𝑛
+𝐿 0 = 𝑛 1 ∑︁ 0 ∥u(𝑥 𝑖 ,0)−u0(𝑥 𝑖)∥ 2 (Initial) (3.7)
+0
+𝑖=1
+𝑛
+𝐿 𝑏 = 𝑛
+1 ∑︁𝑏
+∥u(𝑥 𝑖 ,𝑡 𝑖)−u𝑏(𝑥 𝑖 ,𝑡 𝑖)∥ 2 (Boundary) (3.8)
+𝑏
+𝑖=1
+Thedatapoints𝑛 correspondtostandardgridsampling,while𝑛 ,𝑛 ,and𝑛 employ
+𝑑 𝑒𝑞 0 𝑏
+Latinhypercubesamplingforuniformdomaincoverage(Raoetal.2020).Thisapproach
+ensurescomprehensiveconstraintenforcementthroughoutthecomputationaldomain.
+The computational framework, illustrated in figure 3, processes spatial and temporal
+coordinates through a fully connected neural network with tanh activation functions
+(Sharma et al. 2017) to predict the velocity (𝑢), density (𝜌), and pressure (𝑝) fields.
+During training, the composite loss function - incorporating both data fidelity terms and
+PDEresiduals-propagatesgradientinformationofthenetworkparameters𝜃 totheAdam
+optimizer (Kingma 2014). This optimization algorithm dynamically adjusts the search
+directionbycombiningcurrentgradientswithhistoricalmomentumestimates,thenupdates
+theweightsthroughacontrolledstepsizedeterminedbythelearningrate𝜂.
+0X0-8
+
+===== PAGE 9 =====
+DynamicInterfaceModelingviaConstrainedPINNs
+3.3. Case2:Dual-NetworkArchitectureforInterfaceandFlowFieldModeling
+The coupled nature of underwater explosion (UNDEX) problems demands simultaneous
+resolution of both the time-dependent gas-liquid interface 𝑅(𝑡) and the spatiotemporal
+flow field u(𝑥,𝑡). Recognizing their fundamentally different mathematical structures, we
+proposeadual-networkarchitecturewhereseparateneuralnetworksindependentlymodel
+eachcomponentwhilemaintainingphysicalcouplingthroughsharedlosstermsasshown
+infigure4.
+Flow Field Network: The flow field network extends the Case 1 framework, modeling
+disturbance propagation through a linearly mapped spatial domain 𝛺 with coordinates
+𝑚
+(𝜁,𝜏). The system is governed by left boundary (pressure input determined by interface
+radius 𝑅(𝑡)),initialcondition(highlycompressiblestate)andrightboundary(staticwater
+condition).
+Thesolutionu𝑚(𝜁,𝜏)followsananalogouslossformulationtoCase1,ensuringphysical
+consistencywhileaccommodatingthemovinginterface.
+Interface Network: The interface network solves a multi-material Riemann problem
+constrained by Euler equations. To address the absence of precise interface data from
+conventionalCFD,weintroduceaninterval-constrainedlossfunction:
+𝐿 𝑅(𝜃) =𝜆
+𝑅𝑐
+𝐿 𝑅𝑐(𝜃)+𝜆
+𝑅𝑒𝑞
+𝐿 𝑅𝑒𝑞(𝜃)+𝜆
+𝑅0
+𝐿 𝑅0(𝜃) (3.9)
+TheconstraintlosspenalizespredictionsoutsideCFD-derivedbounds:
+𝑛
+𝐿 Rc(𝜃) =
+𝑛
+1 ∑︁𝑅𝑐(cid:13) (cid:13)
+(cid:13)
+(cid:2)ReLU(cid:0)𝑅 𝑢𝑝(𝑡 𝑖)−𝑅(𝑡 𝑖) (cid:1)(cid:3)2 + [ReLU(𝑅(𝑡 𝑖)−𝑅 𝑙𝑜𝑤(𝑡 𝑖))] 2 (cid:13) (cid:13)
+(cid:13)
+2 (3.10)
+𝑅𝑐
+𝑖=1
+Equationresidualscoupletheinterfacewithflowfielddata:
+𝐿 𝑅𝑒𝑞1 = 𝑛 𝑅 1 𝑒𝑞 𝑛 ∑︁ 𝑅𝑒𝑞 (cid:20)𝜕 𝜕 𝜌 𝜏 𝑖 + 𝜕 𝜕 𝜁 (𝑢ˆ(𝜏 𝑖)𝜌 𝑖)+𝜌 𝑖 (cid:18) 𝜁 𝑖 𝐿 𝑖 2 + 𝑢 𝑅 𝑖 (𝜏 𝑖) + 𝐿 𝐿(cid:164) 𝑖 𝑖 (cid:19)(cid:21)2 (3.11)
+𝑖=1
+𝐿 𝑅𝑒𝑞2 = 𝑛 𝑅 1 𝑒𝑞 𝑛 ∑︁ 𝑅𝑒𝑞 (cid:20)𝜕( 𝜕 𝜌 𝑖 𝜏 𝑢 𝑖) + 𝜕 𝜕 𝜁 (𝑢ˆ(𝜏 𝑖)𝜌 𝑖 𝑢 𝑖 + 𝐿 𝑝 𝑖 𝑖 )+𝜌 𝑖 𝑢 𝑖 (cid:18) 𝜁 𝑖 𝐿 𝑖 2 + 𝑢 𝑅 𝑖 (𝜏 𝑖) + 𝐿 𝐿 (cid:164) 𝑖 𝑖 (cid:19)(cid:21)2
+𝑖=1
+(3.12)
+𝐿 𝑅𝑒𝑞3 = 𝑛 𝑅 1 𝑒𝑞 𝑛 ∑︁ 𝑅𝑒𝑞 (cid:20)𝜕 𝜕 𝐸 𝜏 𝑖 + 𝜕 𝜕 𝜁 (𝑢ˆ(𝜏 𝑖)𝐸 𝑖 + 𝑢 𝐿 𝑖 𝑝 𝑖 𝑖 )+ 2 𝜁 𝑢 𝑖 𝐿 𝑖( 𝑖 𝐸 + 𝑖 𝑅 + ( 𝑝 𝜏 𝑖 𝑖 ) ) + 𝐸 𝐿 𝑖 𝐿 𝑖 (cid:164) 𝑖 (cid:21)2 (3.13)
+𝑖=1
+where𝑢ˆ(𝜏) = 1(𝑢−𝜁𝑅(cid:164)(𝜏)+𝐿(cid:164)) providesvelocitytransformationbetweenframes.
+𝐿
+Normalization and Training Strategy: To ensure numerical stability and accelerate
+convergence,weimplement:
+a)Input/OutputNormalization:
+𝜏−𝜏 u−u 𝑅
+𝜏∗ = , u∗ = , 𝑅∗ = (3.14)
+𝜎 𝜎 𝜎
+𝑢 u 𝑅
+b)DynamicWeightScheduling:
+(cid:18) 𝑒𝑝𝑜𝑐ℎ(cid:19)
+𝜆
+𝑑
+=0.3+0.6 1+cos𝜋
+2000
+(3.15)
+This cosine annealing schedule gradually shifts emphasis from data fidelity (𝜆 𝑑 = 0.9
+initially)tophysicalconstraints(𝜆
+𝑒𝑞
+=0.7atconvergence).
+0X0-9
+
+===== PAGE 10 =====
+F.Xingetal.
+Figure4.Dual-networkPINNarchitecture.(Top)Flowfieldnetworkwithdataandphysicslosspaths.(Bottom)
+Interface network with interval constraints. Cross-network communication occurs through shared physical
+constraintsintheequationlosscalculations.
+Figure 5. TraininglossevolutionforCaseStudy1,showingtheconvergencebehaviorof:(1)dataloss,(2)
+equationresiduals,and(3)initial/boundaryconditionlossesover3300trainingepochs.
+4. ResultandDiscussions
+4.1. TrainingandPerformanceEvaluation
+ThemodelwastrainedusinganAdamoptimizerwithlearningrate𝜂 =10−5anddecayrate
+𝛽 = 0.999. Implemented on an Intel 4070 GPU-equipped system, the training completed
+in6798.60seconds(approximately1.89hours)across3300epochs,demonstratingstable
+convergenceasshowninfigure5.
+The trained network successfully captured the shockwave propagation dynamics, ac-
+curately reconstructing the continuous 𝑢, 𝜌, and 𝑝 fields from coarse mesh simulations.
+QuantitativeevaluationyieldedL2errornorms:velocityof3.9782%,densityof0.5921%
+andpressureof8.8243%.
+As evidenced in figure 6, the network achieves particularly high fidelity for density
+andvelocityfields,whilepressurereconstructionshowsmarginallylargerdeviations.This
+performancedifferencestemsfromthepressurefield’smoreabruptgradientsandstronger
+nonlinearitiesduringshockpropagation,whichpresentgreaterapproximationchallenges.
+Visualinspectionconfirmsthenetwork’sabilitytocaptureessentialphysicalfeatureswhile
+maintainingsmoothnessacrossthecomputationaldomain.
+0X0-10 Rapidsarticlesmustnotexceedthispagelength
+
+===== PAGE 11 =====
+DynamicInterfaceModelingviaConstrainedPINNs
+(𝑎)
+(𝑏)
+(𝑐)
+Figure 6. Comparison of CFD reference solutions (left) versus PINN predictions (right) for shock wave
+propagation:(𝑎)Densityfield(g/𝑐𝑚3);(𝑏)Velocityfield(cm/𝜇s);(𝑐)Pressurefield(Mbar).Spatialcoordinates
+representdistancefromdetonationpoint(cm),withtemporalevolutionshownfromTNTignition(𝜇s).The
+superior density and velocity reconstruction accuracy contrasts with slightly higher pressure field errors,
+attributedtoitsstrongernonlinearities.
+4.2. Theinfluenceofmodifyingtheconstraintconditionsonthepredictionresults
+The dual-network model was trained using consistent optimization parameters across
+both networks, with learning rate 𝜂 = 10−4 and decay rate 𝛽 = 0.997. Implemented
+on an Intel 4070 GPU system, the complete training process required 5952.14 seconds
+(approximately1.65hours),demonstratingstableconvergenceforboththeflow-fieldand
+gas-liquidinterfacenetworks.
+Toensurephysicallyrealisticsolutions,wedevelopedtwoprogressiveconstraintformu-
+lations for the interface radius predictions. The basic positive constraint enforces strictly
+positive values through a softplus transformation 𝑅 base = ln(1 + exp(𝑅 raw)), while the
+enhancedshiftedpositiveconstraint𝑅 shifted = 𝑅 base+𝑅 𝑐 incorporatespriorknowledgethat
+0X0-11
+
+===== PAGE 12 =====
+F.Xingetal.
+theinterfacemustexpandbeyondtheinitialTNTchargeradius𝑅 .Theseconstraintswork
+𝑐
+synergisticallytomaintainphysicalplausibilitythroughoutthepredictiondomain.
+Theselectionoftheinitialtimeparameter𝜖 = 0.00826µsrepresentsacriticalbalance
+between physical accuracy and numerical stability. This value, corresponding to the first
+timestepaftershockwaveemergence,establishesaninitialdomainlength𝐿 = 𝑅 𝑐/200that
+properly captures the rapid early-stage dynamics while avoiding the unphysical solutions
+that can arise from either excessively small or large 𝜖 values. Small values may hinder
+convergence, while large values risk introducing artifacts from the decaying interface
+velocityprofile.
+Figure7.Traininglossevolutionacross2000epochsforCaseStudy2:(𝑎)basicpositiveconstraint;(𝑏)shifted
+positiveconstraint,showingcomparativeperformanceofflowfieldandinterfacepredictionsunderdifferent
+constraintconditions.
+The training dynamics shown in figure 7 reveal three distinct phases resulting from
+the strong physical coupling between the gas-liquid interface and flow field networks.
+During the initial phase, both networks exhibit significant instability as they adapt to the
+constrained optimization landscape. The intermediate phase shows divergent behavior:
+while the flow field network begins stable gradient descent, the interface network enters
+a prolonged plateau period with minimal loss reduction until the flow field approaches
+convergence. In the final phase, the interface network experiences rapid loss reduction
+followed by a characteristic rebound before eventual convergence, whereas the flow field
+networkconvergesmonotonically.
+Notably,theshiftedpositiveconstraintmodifiesthisprogressionintwokeyaspectscom-
+paredtothebasicconstraint:(1)theinterfacenetwork’srapiddescentbeginsaroundepoch
+600, coinciding with the basic constraint’s convergence point, and (2) post-convergence
+fluctuationsaremorepronouncedfortheinterfacenetworkundershiftedconstraints,while
+the flow field network remains unaffected. These observations suggest that the shifted
+constraint’sexplicitradiusoffsetalterstheoptimizationlandscape’stopology,particularly
+forinterfacepredictions.
+For the case study implementation, we processed approximately 110,000 data points
+within the triangular region bounded by the gas-liquid interface and shock front 𝑅𝑠. The
+intervalconstraintarrayswerereshapedtomatchtheflowfielddatageometry,witha7:3
+training-validation split. Figure 8 demonstrates the resulting interface predictions after
+2000 epochs of training, comparing PINN outputs against CFD reference solutions for
+bothconstraintconditions.
+0X0-12
+
+===== PAGE 13 =====
+DynamicInterfaceModelingviaConstrainedPINNs
+Figure8.Comparativeevaluationofgas-waterinterfacepredictionsatepoch2000:PINNreconstructionsunder
+(𝑎)basicpositiveconstraintand(𝑏)shiftedpositiveconstraintversusCFD-derivedintervalbounds.Theplot
+demonstratesconstraint-dependentpredictionaccuracyacrossthetemporaldomain.
+Figure 8 illustrates the discretized interval bounds (blue and green step-like curves)
+representing the acceptable range for gas-liquid interface predictions. While the basic
+positiveconstraintproducesresultswithintheseboundsthatfollowtheexpectedtrend,the
+shiftedconstraintshowsearly-stagedeviationscorrespondingtoitslossfunctionbehavior
+observedduringtraining.
+The physical field reconstruction is presented in figure 9, where we transformed the 𝜁
+coordinate back to physical space 𝑟. The basic positive constraint captures the general
+pressure wave propagation pattern, but suffers from significant initial peak pressure
+discrepancies(L2error=14.75%),renderingitunsuitableforaccurateflowfieldprediction.
+Given these substantial early-stage errors and the resulting distortion in mid-to-far field
+propagation,welimitourvisualizationtotheinitialexplosionphase(0-25 𝜇s),wherethe
+pressuredynamicsaremostcritical.
+Figure9.Comparisonofpressurefieldevolutioninhigh-impactwaterregion:(left)CFDreferencesolutions
+versus(right)PINNpredictionsunderbasicpositiveconstraint.Thecompletespacetimepressuredistribution
+demonstratesthemodel’scapabilityincapturingshockwavepropagationdynamics.
+Figure10presentsacomprehensivecomparisonofdensity(𝜌),velocity(𝑢),andpressure
+(𝑝)fieldsbetweenPINNpredictionsandCFDreferencesolutions.Theresultsdemonstrate
+0X0-13
+
+===== PAGE 14 =====
+F.Xingetal.
+(𝑎)
+(𝑏)
+(𝑐)
+Figure 10. Comparative analysis of physical fields in the high-impact water region during early explosion
+(mostnonlinearphase):(left)CFDreferencesolutionsversus(right)PINNpredictionsundershiftedpositive
+constraintwith(𝑎)density,(𝑏)velocity,and(𝑐)pressurefields.Spatialcoordinatesrepresentdistancefrom
+explosion center, with temporal zero point (𝑡 = 0) defined at 𝜖 after shockwave reaches charge surface 𝑅 𝑐 .
+Unifiedcolorbarsenabledirectquantitativecomparisonacrossallfields.
+strongagreementinbothphysicalpatternsandmagnitudescalesacrossallthreequantities.
+Quantitative evaluation yields L2 errors of 0.093% (density), 4.880% (velocity), and
+7.464% (pressure) on the validation set, confirming the shifted positive constraint’s
+effectiveness in maintaining prediction accuracy within acceptable error bounds for this
+challenginghigh-nonlinearityregime.
+Figure11presentstheresidualdistributionsofthethreeconservationequationsacross
+thecomputationaldomain,calculatedasabsolutedifferencesbetweenequationsides.Key
+observationsrevealthatmaximumresidualsconcentrateinearlytimesteps,withcontinuity
+equationresidualssubstantiallyexceedingthoseofmomentumandenergyequations.This
+0X0-14
+
+===== PAGE 15 =====
+DynamicInterfaceModelingviaConstrainedPINNs
+(𝑎)
+(𝑐)
+(𝑏)
+Figure11.Eulerequationresidualsundershiftedpositivityconstraintshowing:(𝑎)continuity,(𝑏)momentum,
+and(𝑐)energyequationdeviations.Thecolorscalerepresentsabsoluteresidualvaluesbetweenequationsides.
+temporal and equation-specific pattern suggests particular challenges in modeling initial
+shockformationdynamics.
+Ourcomparativeanalysisyieldstwoprincipalfindings.First,thebasicpositiveconstraint
+demonstrates superior accuracy for gas-liquid interface prediction, while the shifted
+constraint better captures flow field dynamics. We attribute this performance difference
+to inherent limitations in early-stage CFD data accuracy, which may deviate from theo-
+retical expectations. Second, the constraint formulation significantly influences network
+convergencebehavior.Whileeachnetworknaturallyconvergesindependentlyduringloss
+minimization,theirphysicalcouplingcreatesinterdependentconvergencepatterns.When
+objectiveerrorspreventsimultaneousminimization,themorepredictivenetworkcontinues
+converging while the weaker one (particularly the shifted-constraint interface network)
+exhibits compromised performance. This phenomenon underscores the importance of
+balancedconstraintdesignforcoupledphysicalsystems.
+5. Validation
+In this study, we validate the effectiveness of PINN in predicting gas–liquid interface
+evolution using an open-source solver based on Unified Bubble Theory, which numeri-
+cally solves the Euler equations in a scaled coordinate system using the Discontinuous
+Galerkin method. This solver has been extensively validated against both theoretical and
+experimental data, making it a reliable reference (Zhang et al. 2023; Li et al. 2023).
+0X0-15
+
+===== PAGE 16 =====
+F.Xingetal.
+For validation, we set the solver parameters as follows: TNT equivalent of 1.1 g, water
+depth at 0 m, and material properties of water and TNT adjusted according to table 1.
+The gas–liquid interface positions predicted by the PINN interface network are directly
+comparedwithnumericalresultsobtainedfromthesolver,asshowninfigure12.Whilethe
+interfacepredictionsshowsatisfactoryagreementinthemid-timerange(20𝜇sto100𝜇s),
+notabledeviationsareobservedduringtheinitial(0–20𝜇s)andfinal(100–130𝜇s)phases.
+Toimprovethemodel’sfidelity,futureextensionswillincorporaterefinedmodelingofthe
+internalTNTgasstate,aswellassurfacetensionandwaterviscosityeffects.
+Additionally, to assess the validity of the PINN-predicted peak pressure profiles, we
+compare them with the classical Cole empirical model (Cole & Weller 1948), which has
+long served as a standard reference for underwater explosion pressure analysis. The Cole
+model has been extensively validated through both experimental and numerical studies
+(Moon et al. 2017; Nowak et al. 2023), and is particularly reliable in regions located
+beyondtentimestheTNTchargeradiusfromtheexplosioncenter(Ouyangetal.2025;Jha
+&Kumar2014).Theempiricalformulaforpeakpressureisgivenby:
+(cid:18)𝑊1/3(cid:19)1.13
+𝑃
+𝑚𝑎𝑥
+=52.39
+𝑟
+(MPa), (5.1)
+where𝑊 is the TNT equivalent in kg, and 𝑟 is the distance from the explosion center in
+meters. The PINN-predicted peak pressures are obtained by traversing the pressure field
+to track the attenuation characteristics of the peak pressure with distance. As shown in
+figure 13, our PINN predictions agree well with the Cole empirical model at distances
+beyond 5 cm from the explosion center. This strong consistency in the mid-to-far field
+highlightsthesignificantpotentialofthePINNframeworkforreliableunderwaterexplosion
+assessment.
+Figure12.Comparisonofgas–liquidinterfaceprediction.ThePINN-predictedinterfaceradiusevolution(red
+solidline)iscomparedagainstZhang’snumericalresults(bluedashedline)underaTNT-equivalentchargeof
+1.1g.
+0X0-16
+
+===== PAGE 17 =====
+DynamicInterfaceModelingviaConstrainedPINNs
+Figure13.Comparisonofpeakpressureprofiles.Themaximumpressure𝑃 predictedbyPINN(reddashed
+max
+line)iscomparedwiththeclassicalColemodel(greensolidline,𝑊1/3=0.104).
+6. Conclusion
+Thisstudydemonstratesthatphysics-informedneuralnetworks(PINNs)effectivelymodel
+nonlinearunderwaterexplosiondynamicsacrossinitialphaseandfar-fieldregimes.Forfar-
+fieldshockwavepropagation,PINNssuccessfullyreconstructedcontinuousphysicalfields
+fromsparsedata.Ininitialphasescenarios,ournovelinterval-constrainedapproachenabled
+accurate gas-liquid interface prediction by combining weak supervision with physical
+constraints. Comparative analysis revealed the shifted positive constraint’s superiority
+for flow field prediction in shock-dominated regions, while the basic constraint provided
+better interface positioning due to its stronger network regularization. The framework
+successfully generated continuous 1D representations of both flow fields and interfaces
+byintegratingtheoreticalmodelswithsimulationdata.TheseresultsestablishPINNsasa
+promising tool for underwater explosion modeling, overcoming traditional limitations
+in handling moving boundaries and strong discontinuities. Future work will enhance
+modelgeneralizabilityandaccuracy,particularlyformulti-dimensionalscenarios,further
+advancing PINN applications in scientific and engineering domains where physical
+consistencyandcomputationalefficiencyareparamount.
+Funding. This work is supported by the developing Project of Science and Technology of Jilin Province
+(20240402042GH).
+Declarationofinterests. Theauthorsreportnoconflictofinterest.
+AuthorORCIDs.
+FulinXing:https://orcid.org/0009-0007-4484-516X
+JunjieLi:https://orcid.org/0009-0007-0797-6822
+ZeTao:https://orcid.org/0009-0004-0202-3641
+FujunLiu:https://orcid.org/0000-0002-8573-450X
+Authorcontributions. F.X.Calculation,dataanalyzingandmanuscriptwriting.J.L.andZ.T.advisedonthe
+physicalmodelingandcomputationalmethods.F.L.SupervisionandResources.Y.T.Supervision.Allauthors
+contributedtothepaperwritingandEnglishediting.Allauthorshavecontributedtothemanuscript.
+0X0-17
+
+===== PAGE 18 =====
+F.Xingetal.
+Dataavailability. Datawillbemadeavailableonrequest.
+AppendixA. LinearmappingofthesphericallysymmetricEulerequations
+Afterperformingalinearmappingon𝑟,weattemptedtoconstructacoordinatesystembasedon𝜁 and𝑡,but
+foundthat𝜁 isexplicitlydependentontime𝑡.Inotherwords,𝑡 and𝜁 arenotindependent.Therefore,when
+takingpartialderivatives,inordertoensurethattheothervariableisheldconstant,wehave:
+𝜕𝑟(cid:12)
+𝑟(𝑡)=𝜁𝐿(𝑡)+𝑅(𝑡),
+𝜕𝑡
+(cid:12)
+(cid:12) (cid:12)𝜁
+=𝜁𝐿(cid:164) +𝑅(cid:164). (A1)
+𝜕 (cid:12) 𝜕𝑓 𝜕𝑓 𝜕𝑟
+𝜕𝑡 𝑓(cid:0)𝑟(𝑡),𝑡(cid:1)(cid:12) (cid:12) (cid:12)𝜁 = 𝜕𝑡 + 𝜕𝑟 𝜕𝑡 (A2)
+Inconjunctionwithequations(A1)and(A2),wedefinethepartialderivativewithrespectto𝑡atfixed𝜁 as:
+𝜕ˆ𝜌 𝜕𝜌 𝜕𝜌
+= + (cid:0)𝜁𝐿(cid:164) +𝑅(cid:164)(cid:1) (A3)
+𝜕ˆ𝑡 𝜕𝑡 𝜕𝑟
+and:
+𝜕 1 𝜕
+= . (A4)
+𝜕𝑟 𝐿 𝜕𝜁
+Wenowproceedtomapthecontinuityequation.wheretheunsteadytermisgivenby:
+𝜕𝜌 𝜕ˆ𝜌 𝜁𝐿(cid:164) +𝑅(cid:164)𝜕𝜌
+= − , (A5)
+𝜕𝑡 𝜕ˆ𝑡 𝐿 𝜕𝜁
+andtheconvectivetermandtheaxisymmetricsourcetermaregivenby:
+𝜕(𝜌𝑢) 1 𝜕(𝜌𝑢)
+= (A6)
+𝜕𝑟 𝐿 𝜕𝜁
+2𝑢 2𝜌
+− 𝜌=− 𝑢 (A7)
+𝑟 𝜁𝐿+𝑅
+Byrearrangingequations(A5),(A6),and(A7),thecontinuityequationunderlinearmappingcanbeobtained
+as:
+𝜕ˆ𝜌 𝜕 (cid:18)𝜌(𝑢−𝑅(cid:164)−𝜁𝐿(cid:164))(cid:19) 2𝑢 𝜌𝐿(cid:164)
++ =− 𝜌− (A8)
+𝜕ˆ𝑡 𝜕𝜁 𝐿 𝜁𝐿+𝑅 𝐿
+Similarly,themomentumconservationequationunderlinearmappingtakethefollowingforms:
+𝜕ˆ𝜌𝑢 𝜕 (cid:18)𝜌𝑢(𝑢−𝑅(cid:164)−𝜁𝐿(cid:164))+𝑝(cid:19) (cid:18) 2𝑢 𝐿(cid:164)(cid:19)
++ =𝜌𝑢 − − (A9)
+𝜕ˆ𝑡 𝜕𝜁 𝐿 𝜁𝐿+𝑅 𝐿
+Tosimplifytheequations,weintroducethevelocity𝑢ˆinthe𝜁-coordinatesystem:
+𝑑𝜁 1
+𝑢ˆ= = (cid:0)𝑢−𝜁𝐿(cid:164) −𝑅(cid:164)(cid:1) (A10)
+𝑑𝑡 𝐿
+Thus,thefinalformunderlinearmappingisobtained,whichwenowcomparewiththeoriginalformofthe
+one-dimensionalsphericalEulerequations:
+ 𝜕 𝜕 𝜕 ( 𝜌 𝑡 𝜌 + 𝑢) 𝜕( 𝜕 𝜌 𝑟 𝜕 𝑢 ( ) 𝜌 = 𝑢2 − + 2 𝑟 𝑝 𝑢 ) 𝜌 2𝑢2 ⇐⇒  𝜕 𝜕 𝜕 ˆ ˆ ˆ ( 𝜌 𝑡 𝜌 + 𝑢) 𝜕( 𝜕 𝜌 𝜁 𝜕 𝑢ˆ) (cid:0)𝑢ˆ = 𝜌𝑢 − 𝑟 + ( 2 𝑡 𝑢 ) 𝑝 𝜌 (cid:1) − 𝐿 𝐿 (cid:164) −2 𝜌 𝑢2 𝐿(cid:164) (A11)
+
+
+𝜕𝑡
++
+𝜕𝑟
+=−
+𝑟
+𝜌 
+
+𝜕ˆ𝑡
++
+𝜕𝜁
+𝐿 =
+𝑟(𝑡)
+𝜌−
+𝐿
+𝜌𝑢
+Itcanbeseenthat,afterlinearmapping,thegeometricsourcetermintheone-dimensionalsphericalEuler
+equationsincludesanadditionalterm,whichappearsastheproductof 𝐿(cid:164) andtheunsteadyterm.Thisarises
+𝐿
+becauseacontrolvolumein𝜁-spacethatsatisfiesconservationlawswillundergotemporalexpansioninthe
+𝑟-space, leading to additional inflow. This term can be explicitly embedded into the physical constraints,
+highlightingtheremarkableflexibilityanduniversalityofPINNinphysicalcomputations.
+0X0-18
+
+===== PAGE 19 =====
+DynamicInterfaceModelingviaConstrainedPINNs
+REFERENCES
+Bardiani,Jacopo,KyawOoD’Amore,Giada,Sbarufatti,Claudio&Manes,Andrea2025Underwater
+explosionanalysisoncompositemarinestructures:Acomparisonbetweencelanduelmethods.Journalof
+CompositesScience9(4),177.
+Barras, Guillaume, Souli, Mhamed, Aquelet, Nicolas & Couty, N 2012 Numerical simulation of
+underwater explosions using an ale method. the pulsating bubble phenomena. Ocean Engineering 41,
+53–66.
+Cai,Shengze,Mao,Zhiping,Wang,Zhicheng,Yin,Minglang&Karniadakis,GeorgeEm2021Physics-
+informedneuralnetworks(pinns)forfluidmechanics:Areview.ActaMechanicaSinica37(12),1727–1738.
+Cole,RobertH&Weller,Royal1948Underwaterexplosions.PhysicsToday1(6),35–35.
+Cranz,KarlJulius1925Lehrbuchderballistik,,vol.1.
+Feng, CL, Liu, TG, Xu, Liang & Yu, CS 2020 Modified ghost fluid method with axisymmetric source
+correction(mgfm/asc).Commun.Comput.Phys.28(2),621–660.
+He, Ming, Zhang, A-Man & Liu, Yun-Long 2020 Prolonged simulation of near-free surface underwater
+explosion based on eulerian finite element method. Theoretical and Applied Mechanics Letters 10 (1),
+16–22.
+He, Zhenhong, Du, Zhipeng, Zhang, Lei & Li, Ying 2023 Damage mechanisms of full-scale ship under
+near-fieldunderwaterexplosion.Thin-WalledStructures189,110872.
+Hopkinson,B1915Britishordnanceboardminutes13565.TheNationalArchives,Kew,UK11.
+Huang,Xieping2024Damageeffectofunderwaterexplosionbubbleonconcretegravitydam.Engineering
+FailureAnalysis163,108516.
+Jha, Neetu & Kumar, BS Kiran 2014 Under water explosion pressure prediction and validation using
+ansys/autodyn.Int.J.Sci.Res3(12),1162–1166.
+Jia,Xiyu,Wang,Shushan,Xu,Jie,Zhang,Jingxiao,Gao,Yuan&Ma,Feng2022Nonlinearcharacteristics
+andcorrectionsofnear-fieldunderwaterexplosionshockwaves.PhysicsofFluids34(4).
+Jin,Zeyu,Xu,Wentao,Yin,Caiyu,Lei,Zhiyang&Kong,Xiangshao2025Correctionmethodforinitial
+conditionsofunderwaterexplosion.JournalofMarineScienceandEngineering13(4),759.
+Kingma,DiederikP2014Adam:Amethodforstochasticoptimization.arXivpreprintarXiv:1412.6980.
+Li,Ming-Kang,Wang,Shi-Ping,Zhang,Shuai&Sagar,Hemant2023Experimentalstudyofunderwater
+explosionsbelowafreesurface:Bubbledynamicsandpressurewaveemission.PhysicsofFluids35(8).
+Liu,Junliang,Xiao,Wei&Yao,Xiongliang2024Pressurecharacteristicsofanonsphericalunderwater
+explosionbubbleinacompressiblefluid.PhysicsofFluids36(5).
+Liu,Yunlong,Zhang,A-Man,Tian,Zhaoli&Wang,Shiping2018Investigationoffree-fieldunderwater
+explosionwitheulerianfiniteelementmethod.OceanEngineering166,182–190.
+Löhner, Rainald, Li, Lingquan, Soto, Orlando Antonio & Baum, Joseph David 2023 An arbitrary
+lagrangian–eulerian method for fluid–structure interactions due to underwater explosions. International
+JournalofNumericalMethodsforHeat&FluidFlow33(6),2308–2349.
+Meng, Zi-Fei, Cao, Xue-Yan, Ming, Fu-Ren, Zhang, A-Man & Wang, Bin 2019 Study on the pressure
+characteristicsofshockwavepropagatingacrossmultilayerstructuresduringunderwaterexplosion.Shock
+andVibration2019(1),9026214.
+Mishra,Siddhartha&Molinaro,Roberto2022Estimatesonthegeneralizationerrorofphysics-informed
+neuralnetworksforapproximatingaclassofinverseproblemsforpdes.IMAJournalofNumericalAnalysis
+42(2),981–1022.
+Moon,Seok-Jun,Kwon,Jeong-Il,Park,Jin-Woo&Chung,Jung-Hoon2017Assessmentonshockpressure
+acquisitionfromunderwaterexplosionusinguncertaintyofmeasurement.InternationalJournalofNaval
+ArchitectureandOceanEngineering9(6),589–597.
+Nguyen,AnhTu2020Theapplicationofceltechniquetosimulatethebehaviorofanunderwaterexplosion
+bubbleinthevicinityofarigidwall.AppliedMechanicsandMaterials902,126–139.
+Nowak,PR,Szlachta,A,Gajewski,T,Peksa,P&Sielicki,PW2023Small-scaleunderwaterexplosionin
+shallow-watertank.OceanEngineering288,115894.
+Ouyang,Wentao,Wei,Chengsheng,Huang,Wei,Zhang,Mangong,Gan,Xinlin,LIU,Jiayi&Zhang,
+Wei2025Small-scaleunderwaterexplosionexperimentaltestdevicesandapplication:areview.Thin-Walled
+Structures215,113567.
+Raissi, Maziar, Yazdani, Alireza & Karniadakis, George Em 2020 Hidden fluid mechanics: Learning
+velocityandpressurefieldsfromflowvisualizations.Science367(6481),1026–1030.
+Rao,Chengping,Sun,Hao&Liu,Yang2020Physics-informeddeeplearningforincompressiblelaminar
+flows.TheoreticalandAppliedMechanicsLetters10(3),207–212.
+Sharma, Sagar, Sharma, Simone & Athaiya, Anidhya 2017 Activation functions in neural networks.
+TowardsDataSci6(12),310–316.
+0X0-19
+
+===== PAGE 20 =====
+F.Xingetal.
+Shu-shan,WANG,Xi-yu,JIA,Yuan,GAO,Feng,MA,Xi,LU,Jing-xiao,ZHANG,Yu-hui,SUN&Ce,
+LIANG2023Underwaterexplosiondynamics:Itsorigin,development,andprospect31(1),10–29.
+Si,Nan&Brown,Alan2021Aframeworkofrunge–kutta,discontinuousgalerkin,levelsetanddirectghost
+fluidmethodsforthemulti-dimensionalsimulationofunderwaterexplosions.Fluids7(1),13.
+Tran,Phuong,Wu,Changlang,Saleh,Michael,Neto,LuizBortolan,Nguyen-Xuan,H&Ferreira,
+AJM 2021 Composite structures subjected to underwater explosive loadings: A comprehensive review.
+CompositeStructures263,113684.
+Wang,Xiao-hua,Zhang,She-rong,Wang,Chao,Cui,Wei,Cao,Ke-lei&Fang,Xin2020Blast-induced
+damage and evaluation method of concrete gravity dam subjected to near-field underwater explosion.
+EngineeringStructures209,109996.
+Wu,Cheng-Long,Liu,Nian-Nian,Wang,Qi,Zhao,Peng-Duo,Sun,Peng-Nan&Yue,Song-Lin2024
+Study on the jetting characteristics of an underwater explosion bubble collapsing near a floating body.
+PhysicsofFluids36(10).
+Xu, Liang, Feng, Chengliang & Liu, Tiegang 2016 Practical techniques in ghost fluid method for
+compressiblemulti-mediumflows.CommunicationsinComputationalPhysics20(3),619–659.
+Yang,Guangdong,Fan,Yong,Wang,Gaohui,Cui,Xianze,Li,Qi&Leng,Zhendong2023Experimental
+andnumericalinvestigationondynamicbehaviorofrcorificetargetssubjectedtounderwaterexplosions.
+EngineeringStructures279,115541.
+ZHANG,Aman,Furen,MING,Yunlong,LIU,Shuai,LI&Shiping,WANG2023Reviewofresearchon
+underwaterexplosionrelatedtoloadcharacteristicsandshipdamageandprotection.ChineseJournalof
+ShipResearch18(3),139–154.
+Zhang,Aman,Li,Shi-Min,Cui,Pu,Li,Shuai&Liu,Yun-Long2023Aunifiedtheoryforbubbledynamics.
+PhysicsofFluids35(3).
+Zhang, Zhi-Jiang & Xu, Geng-Guang 2008 Numerical analysis of energy output characteristics of high-
+energy explosives in underwater explosions. Initiating and Pyrotechnic Materials () 17 (2), 171–174, in
+Chinese.
+Zhou,Longyun,Li,Xiaojun&Yan,Qiushi2024Dynamicresponseandvulnerabilityanalysisofpierunder
+near-fieldunderwaterexplosion.EngineeringFailureAnalysis155,107749.
+0X0-20

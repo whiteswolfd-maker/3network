@@ -1,0 +1,1254 @@
+
+
+===== PAGE 1 =====
+Defence Technology 59 (2026) 310–324
+Contents lists available at ScienceDirect
+Defence Technology
+journal homepage: www.keaipublishing.com/en/journals/defence-technology
+Physics-informed neural network model for predicting projectile
+mass erosion integrating cutting and thermal melting mechanisms
+Hengwei Xu, Yonggang Lu, Lingmei Guo, Junrun Li, Xiaowei Feng, Zhengcao Lu*
+Institute of Systems Engineering, China Academy of Engineering Physics, Mianyan, 621900, China
+a r t i c l e i n f o a b s t r a c t
+Article history: High-velocity penetration of projectiles into concrete induces intense thermomechanical interactions
+Received 28 July 2025 that lead to substantial projectile mass erosion, thereby compromising structural integrity and ballistic
+Received in revised form stability. Accurate mass erosion prediction is therefore critical for warhead lethality assessment. To
+15 October 2025
+address this challenge, we develop a physics-informed neural network (PINN) model for predicting
+Accepted 5 November 2025
+projectile mass erosion at velocities ranging from 345 m/s to 1852 m/s. The model integrates physics-
+Available online 10 November 2025
+based constraints from cutting and thermal melting mechanisms through a composite loss function.
+Data augmentation and dimensionality reduction techniques are applied to improve model general-
+Keywords:
+ization across diverse impact conditions. Training and validation are conducted on an augmented
+High-velocity penetration
+Projectile mass erosion dataset comprising 283 samples, derived from 10 published studies. The model's generalization capa-
+Machine learning bility is rigorously evaluated on an independent set of 13 new penetration experiments with ogive-
+Physics-informed neural network nosed projectiles made of three distinct materials. Compared to a purely data-driven neural network
+(NN) model, the PINN model reduces the average relative error on the validation set from 16.3% to 14.5%
+and improves the proportion of predictions within a 20% relative error margin from 67.3% to 71.2%. On
+an independent test set, the PINN model demonstrates superior accuracy over both the data-driven
+neural network model and conventional theoretical models, achieving an average relative error of
+11.7%, with 38.5% and 84.6% of the predictions falling within 10% and 20% relative error margins,
+respectively. By enabling accurate mass erosion prediction under high-velocity conditions, the proposed
+methodology supports weight-optimized penetrator design and directly contributes to terminal effec-
+tiveness improvement.
+© 2026 China Ordnance Society. Publishing services by Elsevier B.V. on behalf of KeAi Communications
+Co. Ltd. This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/
+licenses/by-nc-nd/4.0/).
+1. Introduction mechanism), while concrete aggregates abrade the penetrator
+surface causing mechanical cutting and further material removal
+Modern protective engineering has driven critical infrastruc- from the projectile surface, known as the cutting mechanism [3].
+ture (e.g., missile silos, command centers) to deeper burial depths These mechanisms synergistically cause substantial mass erosion
+and enhanced fortification. To defeat these hardened targets, of the projectile, which manifests as nose blunting, trajectory de-
+penetrator systems must deliver higher terminal kinetic energy viation, and structural degradation, thereby impairing terminal
+[1]. Breakthroughs in hypersonic propulsion have enabled a sig- performance [4].
+nificant leap in impact velocities, pushing kinetic penetrators from Projectile mass erosion critically influences penetration per-
+the traditional low-velocity regime (< 800 m/s) into the high- formance and has thus been the focus of extensive research. In
+velocity and even hypervelocity regimes (> 1600 m/s) [2]. In recent decades, empirical approaches have established founda-
+such scenarios, frictional heating at the projectile-target interface tional relationships based on experimental observations. For
+induces surface melting and spallation (thermal-melting erosion example, Forrestal et al. [5] and Frew et al. [6] conducted pene-
+tration experiments using ogive-nosed projectiles at impact ve-
+locities ranging from 371 m/s to 1225 m/s, demonstrating that
+mass erosion causes nose blunting and penetration effeciency
+* Corresponding author.
+reduction. Based on experimental data, Silling et al. [7] proposed a
+E-mail address: luzhengcao123@163.com(Z. Lu).
+Peer review under the responsibility of China Ordnance Society. widely cited empirical model, in which the mass erosion rate
+https://doi.org/10.1016/j.dt.2025.11.006
+2214-9147/© 2026 China Ordnance Society. Publishing services by Elsevier B.V. on behalf of KeAi Communications Co. Ltd. This is an open access article under the CC BY-
+NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+===== PAGE 2 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+increases linearly with the projectile's initial kinetic energy for datasets, experimental campaigns involving explosions and high-
+impact velocities below 1000 m/s and plateaus at higher velocities. velocity penetration remain inherently expensive, hazardous,
+Wang et al. [8] further revealed a linear correlation between mass and logistically complex. As a result, available datasets in this
+erosion rate and impact velocity, identifying a critical threshold domain are often limited in size and unevenly distributed, making
+below which mass erosion is negligible. Later, Wen et al. [9] and purely data-driven models vulnerable to noise, overfitting, and
+Qian et al. [10] developed empirical models for projectile mass poor generalization beyond the training scope.
+erosion through dimensional analysis, linking erosion to the dy- To address the limitations posed by data scarcity, researchers
+namic yield strength ratio between projectile and target materials, have increasingly incorporated physical knowledge into learning
+the Mohs hardness of concrete aggregates, and the projectile's algorithms. For example, Rietkerk et al. [24] applied dimension-
+initial kinetic energy. ality reduction based on the Buckingham Pi theorem to optimize
+In parallel, theoretical investigations have advanced to better input features, thereby enhancing penetration depth prediction for
+capture the underlying physics of projectile mass erosion. Jones projectile-target combinations beyond the training distribution.
+et al. [11] developed a model attributing mass erosion to frictional Zhang et al. [25] incorporated a physics-informed constraint into
+heating. Subsequent studies by He et al. [12], Zhao et al. [13], Ou the loss function by enforcing the monotonic decay of peak over-
+et al. [14], and Liu et al. [15] refined this model by incorporating pressure with distance, significantly improving the accuracy of
+parameters such as aggregate size and friction coefficient to reflected shock wave peak overpressure predictions. Similarly,
+enhance predictive accuracy. Recent work by Ning et al. [16] Ryan et al. [26] introduced a monotonicity constraint as a penalty
+identified thermal melting and mechanical cutting as the domi- term to regulate penetration depth predictions, which enhanced
+nant mechanisms governing mass erosion during high-velocity model stability and generalization capability. Qin et al. [27]
+penetration. Li et al. [17] calculated the projectile temperature embedded expert domain knowledge to detect anomalous mea-
+distribution using a two-dimensional heat conduction model and surements in penetration depth data. Recent studies further
+estimated mass erosion via classical abrasive wear theory. Guo demonstrate the efficacy of combining numerical simulations with
+et al. [18] developed a mass erosion model based on projectile machine learning for enhanced physical insight. Ali and Long [28]
+retraction displacement derived from the Johnson-Cook consti- developed finite element and analytical models to systematically
+tutive model and thermal plasticity theory. Dong et al. [19] con- investigate reinforced concrete penetration resistance, capturing
+ducted systematic experiments and showed that large, high- key parametric effects such as projectile characteristics and con-
+strength projectiles primarily undergo cutting erosion, while crete strength variations. Complementarily, Long et al. [29] pro-
+smaller, low-mass ones are more susceptible to thermal melting posed Bayesian regularization methods to resolve localized
+erosion. In summary, thermal melting and cutting are widely mechanical responses in electronic packaging under impact con-
+recognized as the two principal mechanisms governing projectile ditions. Collectively, these studies demonstrate that integrating
+erosion. However, most existing models focus on a single mecha- physical knowledge into machine learning models not only com-
+nism, limiting their predictive accuracy and generalizability. pensates for limited data but also improves the credibility and
+Although several attempts have been made to couple both robustness of predictions in extrapolated scenarios. Nevertheless,
+mechanisms [4,16], these models often rely on complex structures most existing research has concentrated on penetration depth
+and empirical parameters calibrated against limited experimental prediction, while comparatively little attention has been given to
+data under specific conditions. As a result, they suffer from poor projectile mass erosion, an inherently more complex phenomenon
+generalizability and are difficult to implement in practical engi- involving strongly coupled thermomechanical interactions.
+neering applications. Therefore, there is an urgent need for models Due to the scarcity of experimental data, purely data-driven
+that balance physical fidelity and predictive accuracy to reliably models tend to overfit local patterns and fail to generalize in
+forecast mass erosion and support penetrator structural optimi- multiphysics regimes such as projectile erosion. To address this,
+zation and damage assessment. we developed a physics-informed neural network (PINN) that in-
+In recent years, rapid advancements in artificial intelligence tegrates adaptive weighting of thermal melting and cutting
+have revolutionized scientific research, particularly in modeling mechanisms within a composite loss function. This design enables
+complex mechanical phenomena. Machine learning techniques autonomous, tuning-free multi-physics coupling. The network
+have found growing application in explosion dynamics and high- features a dual-branch architecture wherein neural-driven
+velocity impact problems due to their exceptional capabilities in weights (wphy1 + wphy2 = 1) dynamically balance the physical
+pattern recognition and generalization. By uncovering latent re- models of Jones [11] and Wen [9]. Generalization under data-
+lationships within high-dimensional and nonlinear datasets, these sparse conditions was further enhanced by employing the Buck-
+methods enable efficient and accurate predictive modeling in ingham Pi theorem to reduce eight input parameters to four
+scenarios where traditional physics-based approaches often fall dimensionless groups, supplemented by a hybrid data augmen-
+short. tation strategy combining linear interpolation and controlled
+Current machine learning methods for explosion and impact noise. The framework was rigorously validated through 13 dedi-
+phenomena can be broadly categorized into two types. The first cated penetration tests using ogive-nosed projectiles fabricated
+comprises data-driven models that rely exclusively on statistical from three distinct materials across a velocity spectrum of
+correlations extracted from observed datasets. For example, Ning 748–1510 m/s, demonstrating superior predictive accuracy over
+et al. [20] developed a backpropagation neural network to predict both conventional single-mechanism models and purely data-
+concrete damage under projectile impact. Wadagbalkar et al. [21] driven neural networks.
+combined neural networks with decision tree algorithms to esti-
+mate residual velocities of projectiles penetrating 4340 steel- 2. Data collection and augmentation
+polyurea laminate targets. Thompson et al. [22] employed gener-
+ative adversarial networks to simulate ballistic responses as a cost- 2.1. Literature data collection for training/validation
+effective alternative to physical testing. Noh et al. [23] proposed a
+machine learning framework to predict fragment velocity distri- To develop a robust model for predicting projectile mass
+butions of warheads. Although these models can achieve high erosion, a dataset comprising 190 experimental samples was
+predictive accuracy when trained on large and high-quality compiled from ten published studies [5,6,15,30–36]. As shown in
+311
+
+===== PAGE 3 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+Table 1
+Dataset origin and corresponding parameters of projectiles and targets.
+Source Experimental parameters
+d/mm L/d ψ Yp/MPa M0/g fc/MPa H ρt/(kg⋅m(cid:0)3) v0/(m⋅s(cid:0)1)
+Forrestal [5] 12.9 6.88 3/4.25 1481 64 13.5 3 2000 371–1126
+Forrestal [5] 12.9 6.88 3/4.25 1481 64 21.6 3 2000 492–1190
+Forrestal [5] 20.3 10.16 3 1481 480 62.8 3 2000 450–1224
+Forrestal [5] 30.5 10 3 1481 1600 51 3 2000 405–1358
+Frew [6] 20.3 10 3 1481 203 58.4 3 2320 442–1162
+Frew [6] 20.3 10 3 1820 203 58.4 3 2320 791–1165
+Frew [6] 30.5 10 3 1481 304 58.4 3 2320 445–1176
+Frew [6] 30.5 10 3 1820 304 58.4 3 2320 972–1225
+Liu [15] 30 6 4 1243 533 35 3 2300 730–1002
+Wang [30] 15 7 3 1130 127.5 35 7 2269 664–1269
+Shan [31] 15 7 3 1603–1900 100–132 32~40 3 2300 1083–1240
+Guo [32] 12 8 3 1054 71 42.8 3 2400 897–1136
+Guo [32] 12 8 3 1450 68 42.8 3 2400 699–1353
+Guo [32] 12 8 4 1450 70.4 42.8 3 2400 873–1152
+Guo [32] 30 3 3 865 286 42.8 3 2400 924–1088
+Guo [32] 30 3 3 1650 322 42.8 3 2400 885–1852
+Guo [32] 60 3 3 1650 3850 42.8 3 2400 853–1401
+Mu [33] 12.6 2.7 2 550 26.6 51 3 2440 621–1149
+Lv [34] 15 7 3 1450 101.8 117.9–161.2 7 2450~2550 728–1318
+Zhang [35] 15 7 3 1413 100 35~60 3 2400 883–1279
+Yang [36] 14 10 4.25 1300 155 34.8–76.4 3 2300 862–1430
+Note: d denotes the projectile diameter; L/d denotes the projectile length-to-diameter ratio; ψ denotes the caliber-radius-head (CRH) ratio of the projectile; Yp denotes the
+dynamic yield strength of the projectile material; M0 denotes the projectile initial mass; fc denotes uniaxial compressive strength of concrete; H denotes the Mohs hardness
+of the concrete aggregate; ρt denotes the concrete density; v0 denotes the initial impact velocity of the projectile.
+Table 1, these samples cover a wide range of experimental condi- broadens the range of operational scenarios and simulates sto-
+tions. Projectile diameters range from 12.9 mm to 60 mm, and chastic uncertainties in the training data, which is critical for
+dynamic yield strengths vary from 550 MPa to 1900 MPa. All mitigating overfitting and improving generalization in situations
+projectiles had ogive-nosed shapes and included both short rods where exhaustive experimental sampling is infeasible.
+(length-to-diameter ratio L/d ≤5) and long rods (L/d > 5). Based on the findings of Wu et al. [8], which revealed a near-
+The concrete targets exhibited compressive strengths from linear correlation between projectile mass erosion rate and
+13.5 MPa to 161.2 MPa and included cement mortar, plain concrete, impact velocity under fixed projectile-target configurations, this
+and steel-fiber-reinforced concrete. All tests were conducted un- study proposed a composite data augmentation methodology
+der normal impact conditions. The initial velocities of the pro- integrating linear interpolation with controlled Gaussian noise
+jectiles covered three regimes: low velocity (v0 < 800 m/s), high injection. Specifically, experimental data were first grouped by
+velocity (800 m/s ≤ v0 ≤ 1600 m/s), and hypervelocity identical projectile-target configurations. Within each group, data
+(v0 > 1600 m/s). Table 2summarizes the statistical characteristics points were sorted by impact velocity, and adjacent velocity pairs
+of the dataset. Overall, the data distribution is relatively uniform, were subjected to linear interpolation to generate one interme-
+encompassing a broad spectrum of material properties and impact diate sample at the midpoint velocity. To emulate experimental
+velocities. This diversity supports robust model training across uncertainties and enhance data heterogeneity, zero-mean
+varied penetration scenarios. Gaussian noise (σ = 0.012) was added to all interpolated values.
+This noise level, adopted from penetration concrete studies [37],
+2.2. Data augmentation ensures the augmented data exhibit physically consistent
+variations.
+Numerous studies have demonstrated that a sufficient volume This process increased the total number of samples from 190 to
+of training data is critical for improving the predictive accuracy of 283, substantially improving the continuity and coverage of the
+machine learning models [25,37]. However, due to the high cost input space. As validated in Fig. 1, which compares the experi-
+and complexity of penetration experiments, acquiring large-scale mental data reported in Ref. [15] with the corresponding
+datasets remains impractical. To address this fundamental limi- augmented data. This confirms that the proposed augmentation
+tation of data scarcity, a data augmentation strategy was imple- method effectively bridges data gaps while preserving the un-
+mented to expand the training dataset. Data augmentation derlying physical relationships. All subsequent analyses utilized
+Table 2
+Statistical characteristics of the dataset.
+Parameter Minimum Lower quartile Median Upper quartile Maximum
+d/mm 12 12.9 15 20.3 60
+ψ 2 3 3 3 4
+Yp/MPa 550 1370 1481 1481 1900
+fc/MPa 13.5 29.46 42.8 58.4 161.2
+H 2 3 3 7 7
+v0/(m⋅s(cid:0)1) 345 810 985.75 1151.75 1852
+M0/g 26.4 68.65 101.8 323.4 3883
+ρt/(kg⋅m(cid:0)3) 2000 2269 2320 2400 2550
+312
+
+===== PAGE 4 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+initial mass (M0) as repeating variables, four dimensionless
+π-groups are derived based on the Buckingham Pi theorem:
+π =ψ;π =
+Yp
+;π =
+(d)3fc
+;π =H (3)
+1 2 ρ(v )2 3 M (v )2 4
+t 0 0 0
+Consequently, the original relationship can thus be reformu-
+lated in terms of the π-groups as:
+( )
+f ψ;
+Yp
+;
+(d)3fc
+;H =γ (4)
+ρ(v )2 M (v )2 r
+t 0 0 0
+This dimensionality reduction effectively compresses the input
+space from eight to four variables, while retaining the essential
+physical relationships. Furthermore, the use of nondimensional
+parameters eliminates unit dependence and facilitates model
+generalization across different scales and scenarios.
+3.2. Physics-informed composite loss function
+3.2.1. Thermal melting erosion calculation model
+Fig. 1. Comparative visualization of experimental data (Ref. [15], 730 m/s–1002 m/s)
+and augmented data. Jones [11] proposed that the frictional work generated during
+projectile penetration into a concrete target is entirely converted
+into thermal energy, neglecting any energy dissipation. This ther-
+the full augmented dataset. mal energy was assumed to be fully consumed in melting the
+material at the projectile nose, resulting in a mass loss described
+by the following expression:
+3. Physics-informed neural network model
+π(d)2τ NaZ
+3.1. Dimensionality reduction of input features ΔM= 0 0 (5)
+4κQ
+In practice, projectile mass erosion is influenced by multiple
+where κ denotes the thermal work equivalent; Q denotes the latent
+interdependent physical variables. However, given the limited
+availability of experimental data, employing high-dimensional
+heat of fusion per unit mass of the projectile material; τ0 denotes
+inputs can lead to increased model complexity and reduced
+t
+√
+h
+̅
+e
+̅̅
+shear strength of concrete, which is typically taken as τ0 =fc/
+3 [12]; Z denotes the penetration depth of the projectile
+generalization [24]. To address this issue, the Buckingham π-the-
+orem [38] was applied to transform the original physical quantities considering mass erosion effects; N 0 a denotes the dimensionless
+into a reduced set of dimensionless π-groups. This transformation longitudinal cross-sectional area of the projectile.
+preserves the essential physical relationships while simplifying For ogive-nosed projectiles, N 0 a is calculated by:
+the input space, thereby facilitating model training and enhancing ( 1 ) √̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+its ability to capture the effects of multi-scale physical variables. Na=4(ψ)2cos(cid:0) 1 1(cid:0) (cid:0) (2ψ(cid:0) 1) 4ψ(cid:0) 1 (6)
+0 2ψ
+The original dataset includes eight input features and one
+output variable. The input features are: projectile diameter (d), To facilitate the analysis, the penetration depth of projectiles
+caliber-radius-head ratio (ψ), dynamic yield strength of the pro- undergoing mass erosion is often approximated by that of a rigid
+jectile material (Yp), initial mass of the projectile (M0), initial projectile [12]:
+impact velocity (v0), concrete compressive strength (fc), concrete
+( )
+density (ρt), and the Mohs hardness of concrete aggregate (H). The Z= 2M 0 ln 1+ ρ t N 0 *(v 0 )2 (7)
+output variable γr represents the experimentally measured mass π(d)2N*ρ Sfc
+erosion rate and serves as the ground truth for training and 0 t
+evaluation.
+where S is an empirical constant, with typical values given as
+The functional relationship between inputs and output can be S =72(fc)(cid:0) 0.5 or S =82.6(fc)(cid:0) 0.544 [14,15].
+expressed as:
+The projectile nose factor N0* for ogive-nosed projectiles is:
+(cid:0) )
+f d;ψ;Yp ;M 0 ;v 0 ;fc ;ρ t ;H =γ r (1) 1 1
+N*= (cid:0) (8)
+0 3ψ 24(ψ)2
+where f denotes the physical mapping that governs the projectile
+mass erosion rate. By substituting Eqs. (6)–(8)into Eq. (5), the full expression of
+By choosing mass (M), length (L), and time (T) as the funda- the thermal melting erosion model becomes:
+mental dimensions, the dimensional matrix of the input variables
+( )
+is constructed as: γ = ΔM = τ 0 N 0 a ln 1+ ρ t N 0 *(v 0 )2 (9)
+⎛d ψ Yp M 0 v 0 f c ρ t H ⎞ phy1 M 0 2ρ t N 0 *κQ Sfc
+1 0 (cid:0) 1 0 1 (cid:0) 1 (cid:0) 30 L
+M=⎝0 0 (cid:0) 2 0 (cid:0) 1 (cid:0) 2 0 0⎠ T (2)
+0 0 1 1 0 1 1 0 M
+3.2.2. Cutting erosion calculation model
+Using projectile diameter (d), initial impact velocity (v0), and Wen et al. [9] proposed a cutting erosion model to estimate
+313
+
+===== PAGE 5 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+projectile mass loss during penetration. Their analysis showed that eight physical input parameters (including projectile diameter d,
+the mass erosion rate mainly depends on the ratio of dynamic dynamic yield strength Yp, initial mass M0, and related variables)
+yield strengths of the projectile and target materials, the pro- are first transformed into dimensionless π-groups via Buckingham
+jectile's initial kinetic energy, and the Mohs hardness of the con- Pi theorem. These π-groups are simultaneously fed into two par-
+crete aggregate. The model is expressed as: allel computational branches: the upper data-driven branch im-
+γ = ΔM =p
+[
+H⋅ Yt
+(
+ρ t (v 0 )2
+)]q
+=p
+(
+H⋅ ρ t (v )2
+)
+q (10) c
+p
+o
+le
+m
+m
+p
+e
+le
+n
+x
+ts
+n
+a
+o
+f
+n
+u
+l
+l
+i
+l
+n
+y
+e
+c
+a
+o
+r
+n n
+m
+e
+a
+c
+p
+te
+p
+d
+in
+m
+gs
+u
+,
+lt
+g
+i
+e
+la
+n
+y
+e
+e
+r
+r
+a t
+p
+i
+e
+n
+r
+g
+c e
+b
+p
+o
+t
+t
+r
+h
+o n
+a n
+(M
+u
+L
+n
+P
+c
+)
+o
+t
+n
+o
+s
+c
+t
+a
+ra
+p
+i
+t
+n
+u
+e
+r
+d
+e
+phy2 M 0 Yp Yt 2 2Yp 0 erosion rate prediction γ and adaptive weighting parameters wphy1,
+wphy2 constrained by wphy1 + wphy2 = 1 (wphy1, wphy2 ≥ 0); the
+where Yp and Yt denote the dynamic yield strengths of the pro- lower physics-based branch incorporates established theoretical
+jectile and target, respectively; p and q are empirical constants models for thermal melting erosion (γphy1) [11] and cutting erosion
+derived from experimental data fitting, with typical values of (γphy2) [9]. The MLP-generated weights wphy1 and wphy2 dynami-
+p =0.0162 and q =0.805 [9]. cally fuse these physical components to form a physics-informed
+Based on this, Wen et al. [9] and Zhang et al. [39] further prediction γphy =wphy1γphy1 +wphy2γphy2.
+developed quasi-rigid penetration models that incorporate the The final model output is optimized using a composite loss
+cutting erosion mechanism. These models exhibit strong predic- function Losstotal =Lossdata +λLossphy, which minimizes both the
+tive capability in characterizing key penetration dynamics, discrepancy between the data-driven output γ and the experi-
+including projectile acceleration, depth of penetration, nose shape mental data γr, as well as the discrepancy between the physics-
+evolution, and mass erosion behavior. informed output γphy and γr. The physics-informed output γphy is
+derived from a weighted fusion of embedded physical sub-models.
+The model is trained via backpropagation until convergence is
+3.2.3. Loss function formulation
+achieved.
+Given that cutting erosion and thermal melting erosion are the
+primary mechanisms governing projectile mass loss during con-
+3.4. Hyperparameter optimization methods and results
+crete penetration [16,19,31], this study constructs a composite loss
+function integrating both mechanisms. The composite loss func-
+Hyperparameters are user-specified configurations that criti-
+tion incorporates physics-informed loss terms derived from the
+cally influence the learning capacity, convergence behavior, and
+deviations between experimentally measured mass erosion rates
+generalization performance of machine learning models. In this
+and the corresponding predictions calculated by the thermal
+study, hyperparameter optimization was conducted using
+melting model of Jones et al. [11] and the cutting erosion model of
+Bayesian optimization as implemented in the Optuna framework.
+Wen et al. [9]. By integrating these physics-informed loss terms
+To ensure robust assessment of generalization performance, a k-
+with the conventional data-driven loss function, the framework
+fold cross-validation strategy (with k ranging from 3 to 6) was
+achieves a deep fusion of data-driven learning and physical prin-
+integrated into the optimization process. The augmented dataset
+ciples. The composite loss function is formulated as follows:
+was partitioned into stratified subsets where for each hyper-
+Loss total =Loss data +λLoss phy (11) parameter configuration, the model was iteratively trained on k-1
+subsets and validated on the remaining fold. Key performance
+where Lossdata quantifies the deviation between the predicted metrics including the mean relative error (ε) and prediction ac-
+value (γ) and the corresponding experimental value (γr), calculated curacy within predefined error margins (αN) were averaged across
+using the selected base loss function. Similarly, Lossphy quantifies all folds to mitigate overfitting.
+the deviation between the physics-based calculation value (γphy) The Bayesian optimization procedure employed the Tree-
+and the experimental value (γr), which is also calculated with the structured Parzen Estimator (TPE) algorithm to construct proba-
+same base loss function. λ denotes a tunable hyperparameter that bilistic surrogate models of the objective function. These surrogate
+balances the influence of physical consistency and data fitting. models were iteratively refined based on historical evaluation
+The physics-based calculation value (γphy) accounts for pro- records enabling efficient exploration of a high-dimensional
+jectile mass erosion caused by both thermal melting and cutting hyperparameter space spanning network architecture with layer
+mechanisms: numbers from 1 to 3 and neurons per layer from 20 to 100, reg-
+ularization parameters including dropout rates from 0 to 0.5,
+γ phy =w phy1 γ phy1 +w phy2 γ phy2 (12) optimization settings covering learning rates from 10(cid:0) 4 to 10(cid:0) 2
+and weight decay from 10(cid:0) 6 to 10(cid:0) 3. Computational efficiency was
+where γphy1 and γphy2 denote the mass erosion rates calculated by
+enhanced by incorporating the Hyperband early-stopping strategy
+the thermal melting and cutting erosion models, respectively. The
+which terminated underperforming trials after 100 epochs of
+weights wphy1 and wphy2 reflect the relative contributions of the
+stagnant validation performance significantly reducing resource
+two mechanisms and are jointly optimized during training, subject
+requirements compared to exhaustive search methods.
+to the constraint wphy1 +wphy2 =1.
+The overall hyperparameter optimization workflow is depicted
+By simultaneously ensuring data fidelity and physical inter-
+in Fig. 3. The optimal configuration, identified via 5-fold cross-
+pretability, the proposed composite loss function enhances the
+validation, consisted of a three-layer architecture with 60, 30,
+model's predictive accuracy and robustness across a wide range of
+and 60 neurons per layer, a dropout rate of 0.1, and LeakyReLU
+penetration scenarios.
+activation functions. The AdamW optimizer was adopted with a
+learning rate of 0.005. This configuration was subsequently used
+3.3. Dual-branch architecture design for the final model training as described in subsection 3.5.
+To accurately predict the mass erosion rate of projectiles during 3.5. Neural network architecture and training protocol
+penetration into concrete targets, a physics-informed neural
+network (PINN) model is developed. As illustrated in Fig. 2, the Utilizing the optimal hyperparameters identified in subsection
+model employs a dual-branch architecture wherein the original 3.4, the final model was trained using a rigorous 5-fold cross-
+314
+
+===== PAGE 6 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+Fig. 2. Framework of the physics-informed neural network model.
+Fig. 3. Schematic illustration of the hyperparameter optimization method.
+validation protocol applied to the augmented dataset comprising thermal melting and cutting mechanisms by optimizing the
+283 samples (as described in subsection 2.2). The dataset was weights wphy1 and wphy2 during backpropagation, thereby
+partitioned into five stratified folds based on projectile material ensuring physical consistency. The overall workflow is illustrated
+and impact velocity to maintain the representativeness of within the physics-informed neural network (PINN) framework in
+parameter distributions (Table 1). For each fold, four subsets were Fig. 2.
+used for model training with the AdamW optimizer (β1 = 0.9, Following training, the final predictive model was constructed
+β2 = 0.999, weight decay = 0.01), employing a cosine annealing by ensembling all five cross-validated sub-models through
+learning rate scheduler (initial learning rate = 0.005), while the performance-weighted averaging, with weights assigned accord-
+remaining fold was reserved for validation. Early stopping was ing to validation accuracy. This strategy facilitated full utilization
+activated based on the stabilization of the composite loss function of the available data while ensuring that the model's predictions
+(Losstotal = Lossdata + λLossphy). Throughout the training process, remained physically consistent. This was achieved by enforcing the
+physics-informed constraints were enforced via a dual-branch physical constraint γphᵧ =wphy1γphy1 +wphy2γphy2 throughout the
+architecture that dynamically balanced the contributions of training process, which regularized the network parameters and
+315
+
+===== PAGE 7 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+guided the learning toward physically plausible solutions. Training 4. Experiments on ogive-nosed projectile penetration into
+proceeded for 2000 epochs per fold using a batch size of 32, concrete targets
+comprehensively encompassing all ogive-nosed projectile config-
+urations summarized in Table 1. This protocol establishes a closed- To evaluate the extrapolation capability of the developed PINN
+loop integration of data-driven learning and physical principles. model, a series of penetration experiments of concrete impacted
+by 25 mm ogive-nosed projectiles fabricated from different ma-
+terials at varying impact velocities were conducted. The experi-
+mental data were employed as the test set to rigorously assess the
+extrapolation performance of the PINN model.
+3.6. Candidate base loss functions
+The composite loss function employed in this study integrates a 4.1. Projectile and target description
+data-driven component and a physics-informed component, both
+of which require a base loss function to quantify prediction errors. The experimental projectiles adopted a partially hollow design
+To identify the most suitable base loss formulation for predicting with an ogive nose and a caliber-radius-head (CRH) ratio of 2.04.
+projectile mass erosion during high-velocity concrete penetration, Each projectile had an approximate mass of 150 g. Three types of
+three widely adopted loss functions were systematically evalu- materials were used: G50 alloy steel (G50), conventional D6A alloy
+ated: Mean Squared Error (MSE), Mean Absolute Percentage Error steel (D6A-1), and ultrafine-grained D6A alloy steel (D6A-2), as
+(MAPE), and Huber loss. Each of these loss functions exhibits shown in Fig. 4. A nylon obturator was mounted at the projectile
+distinct characteristics in terms of sensitivity to outliers and base to ensure efficient sealing of propellant gases during launch.
+adaptability to heterogeneous error distributions. The structural configuration of the projectile and sabot assembly is
+The mathematical definitions of the three loss functions are as illustrated schematically in Fig. 5.
+follows: The target was a cylindrical concrete block with a diameter of
+800 mm and a height of 1200 mm, cast from C40 concrete with a
+MSE= 1∑n ( γ (cid:0) γp ) 2 (13) density (ρt) of 2400 kg/m3. Its aggregates consisted of limestone
+n i i with a Mohs hardness of 3, and sieve analysis confirmed particle
+i=1
+sizes of 5–10 mm. To prevent structural failure or fragmentation
+⃒ ⃒
+MAPE= 1∑n ⃒ ⃒ ⃒ γ i (cid:0) γp i ⃒ ⃒ ⃒×100% (14) d th u e r in o g u t i e m r p c a ir c c t u , a m n f e 8 r e m nc m e . th A i f c t k e r s t 2 e 8 e l d h a o y o s p o w f a s s ta e n m da b r e d d d c e u d ri n ar g o , u t n h d e
+n ⃒ γ ⃒
+i=1 i average compressive strength was measured to be 40 MPa. A
+⎧ ( ) ⃒ ⃒ photograph of the concrete target is presented in Fig. 6.
+Huber= 1 n ∑ i= n 1 ⎪⎨ ⎪⎩ 0 δ ⃒ ⃒ ⃒ : γ 5 i (cid:0) γ i γ (cid:0) p i ⃒ ⃒ ⃒ γ (cid:0) p i 0 2 :5(δ)2 f f o o r r ⃒ ⃒ ⃒ ⃒ ⃒ γ γ i i (cid:0) (cid:0) γ γ p i p i ⃒ ⃒ ⃒ ⃒ ⃒> ≤ δ δ (15) 4.2. Experimental setup
+The experiments utilized a 25 mm ballistic gun as the launch-
+where γi and γi p denotes the true and predicted values of the i-th ing platform. The initial impact velocity of the projectile was
+sample, respectively; n is the total number of samples; δ is a user- controlled by adjusting the propellant mass. A high-speed camera
+defined threshold parameter for the Huber loss, set to 0.1 in this system was used to capture the projectile's terminal flight phase
+study as recommended in Ref. [24]. immediately prior to impact. The resulting footage was then
+transferred to a computer, where key parameters such as impact
+velocity and incident angle were extracted through digital image
+processing. The terminal flight phase of a projectile from one
+specific test, captured by this high-speed camera system, is shown
+3.7. Evaluation metrics
+in Fig. 7.
+To ensure operational safety, the high-speed imaging system
+To comprehensively assess the predictive performance of the
+was positioned behind a protective structure. Additionally, to
+proposed PINN model, two evaluation metrics were adopted: the
+maintain consistent and nearly vertical impact conditions, only
+mean relative error ε and the prediction accuracy within N%
+experimental cases with an initial incident angle (α) less than 5◦
+relative error margin αN. The first evaluation metric measures the
+were considered valid. The complete experimental setup is shown
+average proportional deviation between predicted and actual
+in Fig. 8.
+values, providing an overall indication of model accuracy. The
+second evaluation metric calculates the proportion of predictions
+whose relative errors fall within a specified threshold N%, thereby 4.3. New experiments for independent testing
+reflecting the model's practical reliability under engineering
+tolerance requirements. A total of 13 penetration experiments were performed using
+The evaluation metrics are defined as follows: projectiles made from three different materials. After each
+⃒ ⃒ experiment, the concrete target was sectioned to retrieve the
+ε= 1∑n ⃒ ⃒ ⃒ γ i (cid:0) γp i ⃒ ⃒ ⃒×100% (16) projectile, as shown in Fig. 9. The recovered projectiles were
+n ⃒ γ ⃒ carefully cleaned with fine sandpaper and alcohol to remove
+i=1 i
+adhered concrete residues, then oven-dried to eliminate moisture.
+n Each projectile was weighed three times using a high-precision
+α N = εi n <N×100% (17) electronic balance, and the average value was recorded as the re-
+sidual mass mᵣ. All valid experimental data are summarized in
+where εi denotes the relative error of the i-th sample, and n εi<N Table 3. The detailed projectile-target configurations for these
+denotes the number of samples whose relative error is below the tests are provided in Table 4.
+specified threshold N%. The experimental mass erosion rate was calculated as follows:
+316
+
+===== PAGE 8 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+Fig. 4. Photograph of the experimental projectile: (a) G50; (b) D6A-1; (c) D6A-2.
+Fig. 5. Schematic of the projectile and sabot assembly. Fig. 6. Photograph of the experimental target.
+γ=
+M
+0
+(cid:0) Mr×100%
+(18) and
+T h
+11
+e
+,
+p
+w
+re
+h
+d
+e
+i
+r
+c
+e
+t e
+t
+d
+h e
+v e
+i
+r
+d
+s
+e
+u
+a
+s
+l
+e
+r
+x
+e
+p
+fe
+e
+r
+r
+e
+im
+nc
+e
+e
+n
+l
+t
+i
+a
+n
+l
+e
+r e
+(
+s
+y
+u
+=
+lts
+x
+a
+)
+r e
+re
+s
+p
+h
+r
+o
+e
+w
+se
+n
+n t
+in
+s
+F
+p
+i
+e
+g
+r
+s
+f
+.
+e
+1
+c
+0
+t
+M
+0
+agreement. The results show that all three models using MSE,
+MAPE, and Huber as base loss functions showed significant per-
+formance improvements with data augmentation via linear
+interpolation combined with controlled Gaussian noise. Specif-
+5. Result and analysis ically, the MSE-based model achieved a 16.9% reduction in ε, with
+α10 and α20 increasing by 16.5% and 38.6%, respectively. The MAPE-
+5.1. Effects of base loss functions and data augmentation based model reduced ε by 11.4%, and improved α10 and α20 by 16.2%
+and 21.6%. The Huber-based model yielded the largest ε reduction
+To investigate the effects of data augmentation and base loss of 18.8%, alongside 18.3% and 21.9% increases in α10 and α20. These
+function selection on the predictive performance of the PINN improvements demonstrate that the proposed augmentation
+model for projectile mass erosion prediction, three evaluation strategy effectively mitigates data scarcity and enhances model
+metrics were employed: mean relative error (denoted as ε) and the generalization.
+proportions of predictions within 10% and 20% relative error Comparative analysis further revealed that the model trained
+margins (α10 and α20).
+317
+
+===== PAGE 9 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+validation set for different values of λ. The results indicate that
+when λ exceeded 0.4, prediction errors increased significantly,
+suggesting that excessive emphasis on physics constraints can
+reduce model flexibility and limit its ability to capture complex,
+experimentally observed terminal ballistic behaviors.
+A detailed comparison was conducted among three represen-
+tative cases: λ =0, 0.2, and 0.4. When λ increased from 0 to 0.2, the
+mean relative error ε decreased from 16.3% to 14.5%, and the
+proportion of predictions within a 20% relative error margin α20
+improved from 67.3% to 71.2%. This demonstrates that incorpo-
+rating a moderate physics constraint enhances the model's pre-
+dictive performance. However, compared to λ = 0.2, further
+increasing λ to 0.4 yielded only a marginal improvement in α10
+(from 48.1% to 50.1%) while leading to a deterioration in overall
+accuracy, as ε rose to 16.5%. Overall, the analysis confirms that a
+carefully calibrated physics constraint (λ =0.2) optimally balances
+enforcing physical consistency and leveraging data-driven
+learning. For the current validation set, provides the best trade-
+off between these objectives within the proposed PINN
+framework.
+Fig. 7. Terminal flight phase of the projectile prior to concrete impact. 5.2.2. Extrapolation capability on test set
+To evaluate the extrapolation capability of the PINN model, its
+predictive accuracy on the test set was analyzed under varying
+with the MAPE base loss function exhibited superior predictive weight coefficients (λ), as shown in Fig. 13. Compared to the data-
+robustness. Although its reduction in ε was slightly higher than driven NN model (λ =0), all PINN models incorporating physics-
+that of the Huber-based model, it consistently achieved better α10 based constraints (λ = 0.2 to 1) demonstrated markedly
+and α20, indicating greater tolerance to outliers and improved improved prediction accuracy on the test set. These results
+adherence to experimental trends under sparse data conditions. confirm that integrating physics-based constraints effectively en-
+Therefore, MAPE was selected as the optimal base loss function for hances the model's ability to extrapolate beyond the training
+the PINN model in predicting projectile mass erosion. range.
+Among all configurations, the PINN model trained with λ =1
+5.2. Comparative analysis of model performance achieved the highest test set accuracy. As shown in Fig. 13, most
+predictions for this configuration cluster tightly around the ideal
+5.2.1. Physics-weighting parameter optimization reference line (y = x) and remain within error bands. Quantita-
+To assess how physics-based constraints affect prediction ac- tively, this model yielded a mean relative error ε of 9.4%, with α10
+curacy, the proposed PINN model was trained using different and α20 reaching 69.2% and 84.6%, respectively, outperforming all
+weight coefficients (λ) for the physics-informed loss term. The other configurations. It is also worth noting that the configuration
+weight coefficient λ was systematically varied from 0 to 1 in in- with λ =0.2 demonstrated strong extrapolation capability on the
+crements of 0.2 to cover the full range of regularization strength. test set. Despite not achieving the lowest ε, it maintained high
+Fig. 12 illustrates the model's predictive performance on the predictive stability with ε =11.7%, α10 =38.5%, and α20 =84.6%.
+Fig. 8. Schematic diagram of the experimental setup.
+318
+
+===== PAGE 10 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+Fig. 9. Photographs of projectiles recovered after penetration experiments: (a) G50; (b) D6A-1; (c) D6A-2.
+Table 3 homogeneous projectile materials (specifically G50/D6A steel) and
+Experimental data of projectile mass erosion during concrete penetration. focused velocity ranges (748–1510 m/s), resulting in reduced
+Number Projectile types v0/(m⋅s(cid:0)1) α/(◦) m0/g mr/g γ/% variability and enhanced prediction accuracy.
+Considering the predictive performance across both the vali-
+1 G50 904 0.9 150.38 147.41 1.97
+dation set (subsection 5.2) and the test set, λ =0.2 was ultimately
+2 G50 1017 3.2 150.30 146.85 2.30
+3 G50 1210 1.3 150.29 146.29 2.66 selected as the optimal weighting coefficient. This configuration
+4 G50 1221 0.4 150.35 145.52 3.21 offered a favorable balance between predictive accuracy and
+5 G50 1440 4.8 150.36 141.45 5.93 generalization ability, suggesting that moderate incorporation of
+6 D6A-1 748 1.9 151.35 149.55 1.19
+physics-based constraints effectively supports robust extrapola-
+7 D6A-1 976 0.9 151.14 147.43 2.45
+8 D6A-1 1169 1.4 151.14 145.88 3.48 tion while avoiding overfitting to physical priors.
+9 D6A-1 1488 1.6 151.14 139.85 7.47
+10 D6A-2 867 0.6 146.79 144.54 1.53
+5.2.3. Benchmark comparison with theoretical and data-driven
+11 D6A-2 1055 0.7 152.12 148.41 2.44
+12 D6A-2 1322 0.6 152.36 145.70 4.37 models
+13 D6A-2 1510 0.8 140.05 130.96 6.49 To validate the superiority of the developed physics-informed
+neural network (PINN) model in predicting projectile mass
+erosion, a comprehensive comparative analysis was conducted
+A particularly noteworthy result for the λ =0.2 configuration is against three benchmark models: the theoretical models by Wen
+the model's superior performance on the test set (ε = 11.7%) et al. [9] and Jones [11], along with a purely data-driven neural
+compared to its validation error (ε = 14.5%). This discrepancy network (NN). Evaluations were performed on both validation and
+stems from fundamental differences in dataset composition. The test sets to assess prediction accuracy.
+validation set aggregates heterogeneous data from ten literature Fig. 14presents the comparative performance of all models on
+studies [5,6,15,30–36], which span diverse experimental protocols the independent test set, highlighting their extrapolation capa-
+and material systems. This inherent variability, including differ- bilities. The physics-based benchmarks exhibit systematic pre-
+ences in measurement techniques, projectile materials, and target diction biases across different erosion regimes. The Jones model
+compositions, increases prediction uncertainty. In contrast, the [11], rooted solely in thermal melting theory, consistently over-
+test set comprises relatively uniform conditions with predicts erosion under low-erosion conditions due to its
+assumption that all frictional energy is absorbed by the projectile,
+Table 4
+Experimental parameters of test-set projectile-target configurations.
+Number d/mm L/d ψ Yp/MPa M0/g fc/MPa H ρt/(kg⋅m(cid:0)3) v0/(m⋅s(cid:0)1)
+1 25 2.8 2.04 1810 150.38 40 3 2400 904
+2 25 2.8 2.04 1810 150.30 38 3 2400 1017
+3 25 2.8 2.04 1810 150.29 44 3 2400 1210
+4 25 2.8 2.04 1810 150.35 40 3 2400 1221
+5 25 2.8 2.04 1810 150.36 38 3 2400 1440
+6 25 2.8 2.04 1370 151.35 40 3 2400 748
+7 25 2.8 2.04 1370 151.14 39 3 2400 976
+8 25 2.8 2.04 1370 151.14 43 3 2400 1169
+9 25 2.8 2.04 1370 151.14 42 3 2400 1488
+10 25 2.8 2.04 1560 146.79 39 3 2400 867
+11 25 2.8 2.04 1560 152.12 41 3 2400 1055
+12 25 2.8 2.04 1560 152.36 38 3 2400 1332
+13 25 2.8 2.04 1560 140.05 41 3 2400 1510
+319
+
+===== PAGE 11 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+Fig. 10. Effect of base loss functions on model performance (before data augmentation): (a) MSE; (b) MAPE; (c) Huber.
+Fig. 11. Effect of loss functions on model performance (after data augmentation): (a) MSE; (b) MAPE; (c) Huber.
+Fig. 12. Prediction performance of PINN models with different weighting coefficients: (a) λ =0; (b) λ =0.2; (c) λ =0.4; (d) λ =0.6; (e) λ =0.8; (f) λ =1.0.
+while ignoring heat dissipation into the target [3]. Under high- which focuses on empirical cutting mechanisms, overestimates
+erosion conditions, it underpredicts mass loss as it does not ac- erosion at lower intensities but fails to capture severe erosion
+count for plastic deformation energy or mechanical cutting effects behavior, reflecting its omission of thermal processes and limited
+from abrasive aggregates. Similarly, the model by Wen et al. [9], extrapolability beyond its original fitting conditions. The purely
+320
+
+===== PAGE 12 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+Fig. 13. Extrapolation performance of PINN models with different weighting coefficients: (a) λ =0; (b) λ =0.2; (c) λ =0.4; (d) λ =0.6; (e) λ =0.8; (f) λ =1.0.
+closely with the experimental measurements among all the
+models compared, showing excellent agreement both in trend and
+magnitude. Quantitative results summarized in Tables 5 and 6,
+which report performance on the validation and test sets respec-
+tively, confirm that the PINN achieves the lowest mean relative
+error (ε) and the highest proportions of predictions within 10% and
+20% error bounds (α10 and α20), underscoring its superior perfor-
+mance in both interpolation and extrapolation tasks. In summary,
+the PINN framework unifies the physical mechanisms of thermal
+melting and mechanical cutting, thereby overcoming the limita-
+tions of single-mechanism and data-only approaches. With
+demonstrated superior generalization and physical consistency,
+the model provides a robust solution for modeling complex
+thermo-mechanical erosion under high-velocity impact
+conditions.
+5.3. Feature importance analysis based on SHAP
+To quantify the relative influence of input parameters on pro-
+jectile mass erosion predictions, the SHapley Additive exPlana-
+tions (SHAP) method was employed to evaluate each feature's
+Fig. 14. Comparison of projectile mass erosion rate predicted on test set by different
+contribution to the prediction. Fig. 15 ranks the eight input fea-
+models.
+tures by their mean absolute SHAP value, providing a clear hier-
+archy of importance in descending order: projectile initial impact
+data-driven NN model shows good agreement with experimental velocity (v0), projectile diameter (d), projectile initial mass (M0),
+data in low-erosion scenarios but exhibits significant errors under Mohs hardness of the concrete aggregate (H), dynamic yield
+high-erosion conditions. This is because the training data is pre- strength of the projectile material (Yp), projectile caliber-radius-
+dominantly concentrated in the low-erosion regime, with high- head ratio (ψ), concrete compressive strength (fc), and concrete
+erosion scenarios being substantially underrepresented. Conse- density (ρt).
+quently, the model's ability to generalize to these data-sparse re- Further interpretation is provided by the SHAP summary plot in
+gions is inherently limited. Fig. 16. The x-axis represents SHAP values, which quantify both the
+In contrast, the proposed PINN model demonstrates consis- direction and magnitude of each feature's influence on model
+tently high accuracy and robustness across the entire spectrum of output, while the color gradient reflects relative feature values.
+test conditions. As shown in Fig. 14, its predictions align most Features with wider SHAP value distributions, such as v0 and d,
+exert a greater influence on the model predictions. This finding
+321
+
+===== PAGE 13 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+Table 5
+Performance comparison of different models in predicting projectile mass erosion rate on test set.
+Evaluation metrics PINN model Data-driven NN model Jones' model Wen's model
+ε=% 11.7 19.2 25.8 26.4
+α10/% 38.5 30.8 23.1 7.7
+α20/% 84.6 50.8 30.1 38.4
+Table 6
+Performance comparison of different models in predicting projectile mass erosion rate on validation set.
+Evaluation metrics PINN model Data-driven NN model Jones' model Wen's model
+ε=% 14.5 16.3 28.2 25.1
+α10/% 48.1 48.1 24.4 7.1
+α20/% 71.2 67.3 53.3 35.7
+aligns with penetration mechanics theory, which associates higher
+impact velocity and larger diameter with increased friction and
+intensified erosion. Mohs hardness of the concrete aggregates (H)
+predominantly shows positive SHAP values, suggesting that harder
+concrete aggregates correspond to more severe erosion. Mecha-
+nistically, harder aggregates enhance abrasive cutting effects on
+the projectile surface.
+The presence of negative SHAP values in Fig. 16quantitatively
+represents a feature-driven suppression effect on the predicted
+mass erosion. This is most prominently observed for the projectile
+dynamic yield strength (Yp), where high feature values (red) are
+predominantly clustered in the negative SHAP value region,
+demonstrating a clear inhibitory relationship. This model-derived
+relationship provides direct empirical validation of the physical
+principles embedded in the PINN's design: the negative SHAP
+values for Yp align perfectly with the enhanced resistance to me-
+chanical cutting erosion, as explicitly encoded in the physics-
+informed loss term (γphy2 ∝ 1/Yp, Eq. (10)). This demonstrates
+that the model has not only learned this relationship from data but
+also that its predictions are governed by the correct physical
+mechanism. Thus, the SHAP analysis moves beyond post-hoc
+Fig. 15. Feature importance of input variables.
+interpretation, serving as fundamental confirmation that the
+Fig. 16. SHAP summary scatter plot of feature contributions.
+322
+
+===== PAGE 14 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+PINN's embedded physical constraints successfully guide its pre- In summary, this study developed a robust and interpretable
+dictions toward physically plausible solutions. physics-informed neural network (PINN) for predicting projectile
+Other features such as projectile caliber-radius-head ratio (ψ), mass erosion during high-velocity penetration. The model's syn-
+concrete compressive strength (fc), and concrete density (ρt) have ergistic integration of physical principles and data-driven learning
+SHAP values concentrated near zero with relatively small magni- outperformed existing methods in both accuracy and generaliza-
+tudes, reflecting their limited influence on mass erosion pre- tion, highlighting its potential for optimizing penetrator design
+dictions within the investigated parameter space. This and analyzing terminal ballistics in defense engineering. Future
+quantitative analysis clarifies the relative importance of input work will focus on experimental validation using projectiles with
+features, and provides useful guidance for optimizing projectile greater mass to further assess the model's predictive capability for
+design and material selection to reduce mass erosion. large-scale penetrators.
+CRediT authorship contribution statement
+6. Conclusions
+Hengwei Xu: Writing – review & editing, Writing – original
+This study investigated the complex mass erosion behavior of draft, Methodology, Data curation, Conceptualization. Yonggang
+ogive-nosed projectiles during high-velocity penetration into Lu: Visualization, Methodology. Lingmei Guo: Conceptualization.
+concrete, governed by coupled thermal melting and mechanical Junrun Li: Data curation. Xiaowei Feng: Investigation. Zhengcao
+cutting mechanisms. To achieve accurate predictions, a physics- Lu: Writing – review & editing, Methodology, Funding acquisition,
+informed neural network (PINN) was developed, incorporating Conceptualization.
+physics-based constraints from both erosion mechanisms through
+a composite loss function. Complementary strategies of data
+Declaration of competing interest
+augmentation (combining linear interpolation and controlled
+Gaussian noise injection) and input feature dimensionality
+The authors declare that they have no known competing
+reduction (based on the Buckingham Pi theorem) were employed
+financial interests or personal relationships that could have
+to enhance model robustness and generalization capability. Model
+appeared to influence the work reported in this paper.
+validation was conducted using 13 penetration experiments
+involving projectiles of various materials and impact velocities,
+Acknowledgements
+demonstrating that the superior performance of the PINN model
+over conventional theoretical models and purely data-driven
+This work was supported by National Natural Science Foun-
+neural network (NN) model. The key findings are summarized as
+dation of China (Grant No. 12202424).
+follows:
+(1) Compared to the purely data-driven neural network model, Appendix
+the proposed PINN model achieved improvements in pre-
+diction accuracy, reducing the mean relative error on the This appendix provides a concise derivation of the dimen-
+validation set from 16.3% to 15.5%, and increasing the pro- sionless π-groups in Eq. (4) using the Buckingham Pi theorem.
+portion of predictions within a 20% relative error margin
+from 67.3% to 71.2%. On the test set, the mean relative error A.1 Fundamental dimensions and core variables
+decreased from 19.2% to 11.7%, while the proportion of
+predictions within a 20% relative error margin increasing The problem is defined with 8 variables in 3 fundamental di-
+from 50.8% to 84.6%. mensions (M, L, T), indicating that 5 independent dimensionless
+(2) Relative to the theoretical models proposed by Wen et al. [9] π-groups are required.
+and Jones [11], the PINN model achieves the lowest mean
+relative error of 11.7%, reflecting an improvement of A.2 Inherently dimensionless groups
+13.3%–14.7%. Additionally, the proportion of predictions
+within a 10% relative error margin increases to 38.5%, rep- The caliber-radius-head ratio of the projectile (ψ) and the Mohs
+resenting an improvement of 15.4%–30.8%. For predictions hardness of the concrete aggregate (H) are inherently dimen-
+within a 20% error margin, the proportion rises to 84.6%, sionless and are thus directly employed as two independent
+with an improvement of 46.2%–54.5%. dimensionless parameters:
+(3) Within the current dataset, the model trained with the
+mean absolute percentage error (MAPE) base loss function
+πψ =ψ;π
+H
+=H
+exhibited superior stability. Additionally, the proposed data
+augmentation strategy, which combines linear interpolation
+and controlled Gaussian noise injection, effectively miti-
+gated data scarcity and reduced prediction error on the A.3 Step-by-step derivation via Buckingham Pi theorem
+validation set. A.3.1 Derivation for Yp.
+(4) SHAP-based feature importance analysis revealed the [ ]
+dominant factors governing projectile mass erosion within
+Yp =ML(cid:0) 1T(cid:0) 2
+the context of the input features considered in this study. In [ ]
+descending order of influence, these include: initial impact Yp⋅da⋅v
+0
+bMc
+0
+=M1+cL(cid:0) 1+a+bT(cid:0) 2(cid:0) b
+velocity, projectile diameter, initial projectile mass, Mohs
+hardness of the concrete aggregate, dynamic yield strength Setting the exponents equal to zero and solving the resulting
+of the projectile material, projectile caliber-radius-head ra- system of equations gives:
+tio, compressive strength of the concrete, and concrete
+density. a =3, b =(cid:0) 2, c =(cid:0) 1
+323
+
+===== PAGE 15 =====
+H. Xu, Y. Lu, L. Guo et al. Defence Technology 59 (2026) 310–324
+Thus, [9] Wen HM, Yang Y. HeT. Effects of abrasion on the penetration of ogival-nosed
+projectiles into concrete targets. Lat Am J Solid Struct 2010;7:413–22.
+π =
+Yp (d)3 [10]
+a
+Q
+b
+ia
+ra
+n
+s i
+F
+o
+,
+n
+W
+of
+u
+p
+H
+ro
+J
+j
+,
+e
+H
+ct
+u
+il
+a
+e
+n
+.
+g
+K e
+F
+y
+L ,
+E n
+W
+g
+a
+M
+ng
+a t
+Y
+er
+N
+2
+.
+0
+A
+1
+n
+3 ;
+i
+5
+n
+3
+v
+5
+e
+–
+s
+5
+ti
+3
+g
+6
+a
+:
+t
+4
+io
+4
+n
+9 –
+o
+5
+n
+2 .
+the nose mass
+Yp M (v )2 [11] Jones SE, Foster Jr JC, Toness OA, DeAngelis RJ. An estimate for mass loss from
+0 0
+high velocity steel penetrators. ASME Pressure Vessels and Piping Conference
+2002;19469:227–37.
+[12] He LL, Chen XW, He X. Parametric study on mass loss of penetrators. Acta
+Mech Sin 2010;26(4):585–97.
+A.3.2 Derivation for fc: (Same dimensions as Yp). [13] Zhao J, Chen XW, Jin FN, Xu Y. Depth of penetration of high-speed penetrator
+with including the effect of mass abrasion. Int J Impact Eng 2010;37(9):
+π fc = M
+fc
+0
+(
+(
+d
+v
+)
+0
+3
+)2 [14]
+9
+O p
+7
+e u n
+1
+y e
+–
+a
+9
+t n r
+.
+g a t H or , C in h t e o n c X o W nc . r M et o e d t e a l r i g n e g t . o I n n m t J a P ss r o lo t s S s t r a u n c d t n 2 o 0 s 1 e 9 b ;1 lu 0 n (1 ti ) n :3 g – o 2 f 5 h . igh-speed
+[15] Liu JW, Zhang XF, Liu C, Chen HH, Wang JP, Xiong W. Study on mass erosion
+model of projectile penetrating concrete at high speed considering variation
+of friction coefficient. Explos Shock Waves 2021;41(8):114–24.
+[16] Ning JG, Li Z, Ma TB, Xu XZ. Failure behavior of projectile abrasion during
+A.3.3 Derivation for ρt. Using the same Buckingham Pi method as
+high-speed penetration into concrete. Eng Fail Anal 2020;115:104634.
+for Yp, the resulting dimensionless group for ρt is: [17] Li Z, Xu XZ. Theoretical investigation on failure behavior of ogive-nose pro-
+jectile subjected to impact loading. Materials 2020;13:5372.
+ρ(d)3 [18] Guo L, He Y, Zhang XF, He Y, Deng JJ, Guan ZW. Thermal-mechanical analysis
+πρt = t
+M
+0
+o
+m
+n
+e c
+th
+h
+e
+a
+m
+-s
+a
+o
+s
+li
+s
+d
+l o
+2
+s
+0
+s
+1
+o
+7
+f
+; 6
+h
+5
+ig
+:
+h
+15
+-s
+9
+p
+–
+e
+7
+e
+7
+d
+.
+projectiles penetrating concrete targets. Eur J
+[19] Dong K, Jiang K, Wang H, Wang J, Jiang CL, Shi L. An experimental study on
+mass erosion for high speed and high mass projectile penetrate concrete.
+J Vib Shock 2024;43(12):148–55.
+A.4 Physical interpretation and final group selection [20] Ning JG, Feng YB, Ren HL, Xu XZ. Prediction model for the failure behavior of
+concrete under impact loading base on back propagation neural network.
+The dynamic pressure is fundamentally governed by the tar-
+Constr Build Mater 2024;411:134297.
+get's inertia (ρtv0 2). Accordingly, we substitute the mathematical [21] Wadagbalkar P, Liu GR. Real-time prediction of projectile penetration to
+variable ρref with the physical density ρt in all derived groups. Thus, laminates by training machine learning models with finite element solver as
+the trainer. Def Technol 2021;17(1):147–60.
+the penetrator strength group is optimized to its more meaningful
+[22] Thompson S, Teixeira F, Paulino M, Hamilton A. Ballistic response of armour
+form: plates using generative adversarial networks. Def Technol 2022;18(9):
+1513–22.
+π Yp = ρ( Y v p )2 [23] N fr o ag h m D e , n F t a zi v l e y l o P c , i S t e y o d S, i s L t e r e ib J u , t S i e o o n S, u H n u d h er H , e Y xp oo lo n s i J v W e . D lo a a t d a i n d g ri v c e o n n p d r i e ti d o i n ct s i . o n D o e f f
+t 0 Technol 2025;43:109–19.
+[24] Rietkerk R, Heine A, Riedel W. Physics-informed machine learning model for
+The group for fc remains as derived, to maintain a consistent prediction of long-rod penetration depth in a semi-infinite target. Int J
+structure that highlights the role of the reference mass M0. Impact Eng 2023;173:104465.
+[25] Zhang HY, Xu YX, Xiao LH, Zhen CJ. Physics-informed machine learning
+π =
+(d)3fc
+T
+m
+e
+o
+c
+d
+h
+e
+n
+l
+o l
+f o
+2
+r
+0 2
+p
+4
+r
+;
+e
+4
+d
+1
+i
+:
+c
+1
+t
+1
+io
+9
+n
+– 3
+o
+3
+f
+.
+ground reflected wave peak overpressure. Def
+fc M (v )2 [26] Ryan S, Sushma NM, Av AK, Berk J, Hashem T, Rana S, Venkatesh S. Machine
+0 0
+learning for predicting the outcome of terminal ballistics events. Def Technol
+2024;31:14–26.
+[27] Qin S, Liu H, Chen L, Zhang L. Outlier detection algorithms for penetration
+depth data of concrete targets combined with prior knowledge. Explos Shock
+A.5 Final π-groups Waves 2024;44(3):70–9.
+The complete, non-redundant set of independent dimension- [28] Ali I, Long X. Penetration resistance of reinforced concrete slab subjected to
+less π-groups is therefore: rigid projectile impact based on finite element and analytical models. Constr
+Build Mater 2025;473.
+π =ψ;π = Yp ;π = (d)3fc ;π =H [29] t L e o r n c g o nn X e , ct H io u n s Y i , n A b l o i ar I. d - M le e v c e h l a p n a i c c k a a l gi r n e g sp s o t n ru se c tu i r d e e s n t u ifi nd ca e t r i o p n r oj o e f c ti l l o e c a p l en in e- -
+1 2 ρ(v )2 3 M (v )2 4 tration using Bayesian regularization. Def Technol 2025;49:79–95.
+t 0 0 0 [30] Wang YN. The mechanism of high-speed kinetic energy projectile penetra-
+tion into concrete. Beijing Institute of Technology; 2010.
+[31] Shan Y. Investigation on the mass abrasion and motion of the projectile non-
+normal penetrating into concrete. Beijing Institute of Technology; 2015.
+References [32] Guo L, He Y, Pan XC, He X, Tu J, Qiao L, Pang CX. Experimental study on mass
+loss of projectile subjected to high-velocity penetration into concrete target.
+J Exp Mech 2020;35:82–90.
+[1] Liu C, Zhang XF, Chen HH, Wang JP, Wei HY, Xiong W. Experimental and
+[33] Mu ZC, Zhang W. An investigation on mass loss of ogival projectiles pene-
+theoretical study on steel long-rod projectile penetration into concrete tar-
+trating concrete targets. Int J Impact Eng 2011;38:770–8.
+gets with elevated impact velocities. Int J Impact Eng 2020;138:103482.
+[34] Lv YQ, Chen NX, Wu HJ, Zhao HY, Zhang XY. Mechanism of high-velocity
+[2] Li J, Wang MY, Cheng YH, Qiu YY. Analytical model of hypervelocity pene-
+projectile penetrating into ultra-high performance concrete target. Acta
+tration into rock. Int J Impact Eng 2018;122:384–94.
+Armamentarii 2022;43(1):37–47.
+[3] Wu HJ, Qian F, Huang FL. Investigation on the model of mass abrasion based
+[35] Zhang XY, Wu HJ, Lin JZ, Pi AG, Huang FL. Comparative study of projectiles
+on the microscopic analysis. Sci Sin 2016;46(4):415–24.
+penetrating into two kinds of concrete targets at high velocity. Acta Arma-
+[4] Yao ZY, Huang FL, Li JZ. Research on mass loss and nose shape evolution of
+mentarii 2019;40(2):276–83.
+kinetic energy projectiles penetrating concrete at high velocity. Acta Mech
+[36] Yang JC, Zuo XJ, He X, Jin DL. Experimental study of projectile mass loss in
+Sin 2024;40(7):423410.
+high velocity penetration of concrete target. J Exp Mech 2012;27(1):122–7.
+[5] Forrestal MJ, Frew DJ, Hanchak SJ, Brar NS. Penetration of grout and concrete
+[37] Li M, Wu HJ, Dong H, Ren G, Zhang P, Huang FL. Machine learning based
+targets with ogive-nose steel projectiles. Int J Impact Eng 1996;18(5):465–76.
+models for predicting the penetration depth of concrete. Acta Armamentarii
+[6] Frew DJ, Hanchak SJ, Green ML, Forrestal MJ. Penetration of concrete targets
+2023;44(12):3771–82.
+with ogive-nose steel rods. Int J Impact Eng 1998;21(6):489–97.
+[38] Buckingham E. On physically similar systems; illustrations of the use of
+[7] Silling SA, Forrestal MJ. Mass loss from abrasion on ogive-nose steel pro-
+dimensional equations. Phys Rev 1914;4(4):345–76.
+jectiles that penetrate concrete targets. Int J Impact Eng 2007;34(11):
+[39] Zhang YD, Lu ZC, Wen HM. On the penetration of semi-infinite concrete
+1814–20.
+targets by ogival-nosed projectiles at different velocities. Int J Impact Eng
+[8] Wu HJ, Huang FL, Wang YN, Duan ZP, Shan Y. Mass loss and nose shape
+2019;129:128–40.
+change on ogive-nose steel projectiles during concrete penetration. Int J
+Nonlinear Sci Numer Stimul 2012;13(3–4):273–80.
+324

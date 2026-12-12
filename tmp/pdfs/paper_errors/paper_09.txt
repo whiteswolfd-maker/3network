@@ -1,0 +1,9984 @@
+
+
+===== PAGE 1 =====
+Neurocomputing 657 (2025) 131440
+ContentslistsavailableatScienceDirect
+Neurocomputing
+journalhomepage:www.elsevier.com/locate/neucom
+Surveypaper
+Challenges and advancements in modeling shock fronts with
+physics-informed neural networks: A review and benchmarking study
+Jassem Abbasia,∗iD, Ameya D. JagtapbiD, Ben MoseleyciD, Aksel Hiortha,
+Pål Østebø AndersenaiD
+a Department of Energy Resources, University of Stavanger, Stavanger, Norway
+b Aerospace Engineering Department, Worcester Polytechnic Institute, Worcester, MA 01609, USA
+c Department of Earth Science and Engineering, Imperial College London, London, UK
+A R T I C L E I N F O A B S T R A C T
+CommunicatedbyQ.Ni Solvingpartialdifferentialequations(PDEs)withdiscontinuoussolutions—suchasshockwavesinmultiphase
+viscousflowinporousmedia—iscriticalforawiderangeofscientificandengineeringapplications,astheyrep-
+resentsuddenchangesinphysicalquantities.Physics-InformedNeuralNetworks(PINNs),anapproachproposed
+Keywords:
+forsolvingPDEs,encountersignificantchallengeswhenappliedtosuchsystems.AccuratelysolvingPDEswith
+Deeplearning
+Multi phase flo w discontinuities using PINNs requires specialized techniques to ensure effective solution accuracy and numerical
+Porousmedia stability.Variousmethodshavebeendevelopedtoaddressthechallengesofmodelingdiscontinuitieswithin
+Physics-informedneuralnetworks(PINNs) thePINNsframework.Thisworkreviewsandbenchmarkstheseapproachesacrossproblemsofvaryingcomplex-
+Buckley-Leverett ity,categorizingthemintothreebroadgroups,influencingsolutionaccuracydifferently.(1)Physics-modification
+Shock modeling (PM) methods improve accuracy by modifying the system’s physics, such as adding artificial viscosity or enforcing
+entropyconstraints.(2)Lossandtrainingmodification(LM)techniquesfocusonregularizingthelosslandscape,
+oftenbyrefiningthelossterminhigh-errorregions.(3)Architecture-modification(AM)approaches,ontheother
+hand,proposeadvancednetworkdesignstohandlediscontinuitiesbetter.Abenchmarkingstudywasconducted
+ontwomultiphaseflowproblemsinporousmedia:theclassicBuckley-Leverett(BL)problemandafullycoupled
+systemofequationsinvolvingshockwavesbutwithvaryinglevelsofsolutioncomplexity.Thefindingsshow
+thatPMandLMapproachescanprovideaccuratesolutionsfortheBLproblembyeffectivelyaddressingtheinfi-
+nitegradientsassociatedwithshockoccurrences.Incontrast,AMmethodsfailedtoeffectivelyresolvetheshock
+waves.WhenappliedtofullycoupledPDEs(withmorecomplexlosslandscapes),thegeneralizationerrorin
+thesolutionsquicklyincreased,highlightingtheneedforongoinginnovation.Thisstudyprovidesacomprehen-
+sivereviewofexistingtechniquesformanagingPDEdiscontinuitiesusingPINNs,offeringinformationontheir
+strengthsandlimitations.TheresultsunderscorethenecessityforfurtherresearchtoimprovePINNs’abilityto
+handlecomplexdiscontinuities,particularlyinmorechallengingproblemswithcomplexlosslandscapes.This
+includesproblemsinvolvinghigherdimensionsormultiphysicssystems,wherecurrentmethodsoftenstruggle
+tomaintainaccuracyandefficiency.
+1. Introduction in materials [48,68], and multiphase flow in porous media [87,106].
+Inthecontextoffluidflowinporousmedia,discontinuitiesarisedueto
+DiscontinuitiesinsolutionsofPDEs,characterizedbyabruptchanges
+thecomplexinterplayofviscous,capillary,andinertialforces,leadingto
+in system properties such as velocity, pressure, or phase volume frac-
+suddenvariationsinfluidpropertiesthatchallengetraditionalmodeling
+tions, are ubiquitous in scientific and engineering applications. These
+andsimulationapproaches[71].
+discontinuities often manifest as shock waves, contact discontinuities,
+Mathematically,discontinuitiesinPDEsolutionsareassociatedwith
+orcusps,andtheyplayacriticalroleinphenomenasuchashigh-speed
+thebreakdownofsmoothnessinthesolutionprofile,oftenresultingfrom
+aerodynamics[29],astrophysicalexplosions[62],moleculartransport
+nonlinearities in the governing equations. For instance, in multiphase
+∗ Corresponding author.
+Emailaddress:jassem.abbasi@uis.no(J.Abbasi).
+https://doi.org/10.1016/j.neucom.2025.131440
+Received13March2025;Receivedinrevisedform25June2025;Accepted30August2025
+Available online 1 September 2025
+0925-2312/© 2025 Published by Elsevier B.V.
+
+===== PAGE 2 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+flowinporousmedia,thegoverningequationsarederivedfrommass nearshocks,domaindecompositionisolatesdiscontinuitiesforspecial-
+conservation laws and Darcy’s law, which relate the volumetric flow izedtreatment,andartificialviscosityintroducescontrolleddiffusionto
+ratetofluidviscosity,permeability,andpressuregradients[8].When stabilizesolutionsnearsharpgradients.Althoughtheseadvanceshave
+viscousforcesdominate—suchasinhigh-pressuregradientsorcoarse- shownpromise,acompleteunderstandingoftheirstrengthsandlimi-
+grainedporousmaterials—thesystemexhibitsshockfronts,whichare tationsremainsincomplete,particularlyforcomplexproblemssuchas
+discontinuitiesinthesolution.Theseshocksareinherentlydifficultto multiphaseflowinporousmedia,wheretheinterplayofphysicalforces
+resolvenumericallyduetotheirnon-smoothnatureandthepotentialfor complicatestheresolutionofdiscontinuities[3].
+nonphysicaloscillationsornumericaldiffusionwhenusingconventional Inthisstudy,wecomprehensivelyreviewthevariousstrategiesfor
+discretization methods. Traditional numerical techniques for solving addressingPDEdiscontinuitiesusingPINNs.Then,webenchmarkthese
+PDEs, such as Finite-Difference (FD), Finite-Element (FE), and Finite- strategies on two problems: a coupled two-phase flow problem and
+Volume(FV)methods,havebeenextensivelyemployedtomodelsuch a simplified formulation of the same problem, both of which feature
+systems [32]. However, capturing discontinuities accurately requires varyinglevelsofconvexityinthelosslandscape.Byevaluatingrecent
+specializedshock-capturingschemes,suchastotalvariationdiminishing advancesinshock-capturingtechniquesforPINNs,weaimtoidentify
+(TVD)methods,weightedessentiallynon-oscillatory(WENO)schemes, practicalmethodsthatenhancetheirapplicabilitytoproblemsinvolving
+oradaptivemeshrefinement(AMR).Thesemethodsaimtostabilizethe shockwaves.Ouranalysisprovidesinsightsintothetrade-offsbetween
+numerical solution near discontinuities while maintaining high-order accuracy, computational cost, and robustness, offering guidance for
+accuracyinsmoothregions.Despitesignificantprogressoverthepast futureresearchinthisarea.
+decades, challenges remain in balancing computational efficiency, ac- The remainder of this paper is organized as follows. Section 2
+curacy,androbustness,particularlyforcomplexmultiphysicsproblems provides an overview of discontinuities and shock waves in PDEs,
+[85]. highlightingtheirmathematicalandphysicalcharacteristics.Section3
+Recently,Physics-InformedNeuralNetworks(PINNs)haveemerged discussesthegoverningequationsformultiphaseflowinporousmedia,
+as a promising alternative for solving PDEs, leveraging the universal emphasizingthe roles of viscousand capillaryforces. Section4 intro-
+approximationcapabilitiesofneuralnetworkstoencodephysicallaws duces the concept of PINNs and their application to PDEs. Section 5
+directlyintothelossfunction[83].PINNsofferseveraladvantages,in- reviewsexistingshock-capturingstrategiesforPINNs,whileSection6
+cludingmesh-freediscretization,seamlesshandlingofhigh-dimensional presents a comparative benchmarking of these strategies across two
+problems,andtheabilitytoincorporateexperimentalorobservational exampleproblems.Finally,Section7concludeswithadiscussionofkey
+data.However,vanilla-PINNsstruggletoresolvediscontinuitieseffec- findingsandfutureresearchdirections.
+tively, often leading to inaccurateor oscillatorysolutionsnear shocks
+[59,100].Thislimitationstemsfromthesmoothnessofneuralnetwork
+representa tions and the difficu lty of op timizing the lo ss land scape in 2. Discontinuities in PDEs: an overview
+thepresenceofsharpgradients.Ingeneral,[17]demonstratedthatthe
+Discontinuities in PDEs occur when the solution or its derivatives
+estimatederrorofphysics-informedmachinelearningmethodscanbe
+exhibitabruptchanges(jumps)acrossspecificregionsorinterfacesin
+significantly impacted by the stability of the underlying PDEs (PDEs
+the domain [55]. These discontinuities are inherent to many physical
+changewithrespecttoperturbations).Toaddressthesechallenges,sev-
+processes and pose significant challenges for both analytical and nu-
+eralstrategieshavebeenproposed,includingadaptiveweightingofloss
+merical solutions of PDEs. Fig. 1 provides an overview of the major
+terms[60],domaindecomposition[40],andtheuseofartificialviscos-
+typesofdiscontinuitiesinPDEsandtheirreal-worldimplications,while
+ity[28].Eachofthesemethodsoffersuniqueadvantagesforresolving
+Table 1 summarizes their key characteristics. Discontinuities can be
+discontinuities.Forinstance,adaptivelossweightingprioritizesregions
+classified into two broad categories: strong discontinuities, where the
+Fig.1.VarioustypesofPDEdiscontinuities,includingjumpsandkinkswithreal-worldphysicalexamples.
+2
+
+===== PAGE 3 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+Table1
+ClassificationofDiscontinuitiesandSingularitiesinHyperbolicPDEs:Strongdiscontinuitiesinvolveabrupt
+jumps([⋅]≠0)inflowvariables,andweakdiscontinuitiesinvolvesmoothvariationsorweakerjumps[55].
+Here,𝐮isvelocity,𝐧isthenormalvector,and𝑝,𝜌,𝑠arepressure,density,andentropy,respectively.
+Type Pressure Velocity Density/Entropy
+Discontinuity(Abruptchange)
+Shockwave [𝑝]≠0 [𝐮]≠0 [𝜌]≠0,[𝑠]≠0
+Contactdiscontinuity [𝑝]=0 [𝐮⋅𝐧]=0 [𝜌]≠0,[𝑠]≠0
+Tangentialdiscontinuity [𝑝]=0 [𝐮⋅𝐧]=0,[𝐮 ]≠0 [𝜌]≠0,[𝑠]≠0
+Slipline [𝑝] = 0 [𝐮 ⋅ 𝐧] = 0,[𝐮
+tang
+]≠0 [𝜌] ≠ 0, [𝑠] ≠ 0
+Curr entsheet [𝑝] ≠ 0 [𝐮 ] ≠0
+tang
+[𝜌] ≠ 0, [𝑠] ≠ 0
+Cavitationfront [𝑝]≠0 [𝐮]≠0 [𝜌]≠0,[𝑠]≠0+phasechange
+Weakdiscontinuity [∇𝑝]≠0 [∇𝑢]≠0 [∇𝜌]≠0,[∇𝑠]≠0
+Quasi-Discontinuity(Smoothchange)
+Rarefactionwave ∇𝑝≠0 ∇𝐮≠𝟎 ∇𝜌≠0,[𝑠]=0
+solution itself exhibits abrupt jumps, and weak discontinuities, where eithersideoftheshockdiscontinuity,𝜌representsthefluiddensity,𝑣
+thesolu tionre mainsc ontinuo us,but itsd erivat ivesexperience abrupt isthev eloc ity com ponen tnormaltoth ed iscontinui ty,a ndℎ denotest he
+𝑥
+changes [52]. Additionally, quasi-discontinuities involve smooth yet specificenthalpyofthefluid.
+rapidvariationsinsystemvariablesoverafiniteregion,which,while For shock waves,in a stationaryreference frame, massflux across
+not true discontinuities, still present significant computational chal- the discontinuity is nonzero, i.e., 𝑝 𝑣 = 𝑝 𝑣 ≠ 0. Here, variables
+1 1 2 2
+lenges.Moreover,arbitraryorinitial-statediscontinuities,whichoften such as density, velocity, and pressure can change abruptly due to
+arise as initial/boundary conditions (unrelated to conservation laws), non-linearwaveinteractions.Theseinteractionsrenderthesystemin-
+cancomplicatetheanalysisandsolutionofPDEs. herentlynon-linearandresultinanirreversibleincreaseinentropy[64].
+Shockwavesarethemostprominenttypeofstrongdiscontinuities, Mathematically,ashockwavecanberepresentedasamovingsurface
+characterizedbyabruptjumpsinfieldproperties(e.g.,density,velocity, 𝑆(𝑡) in space-time across which the solution 𝑢(𝑥,𝑡) experiences a dis-
+and pressure) across an interface. They commonly arise in hyperbolic continuousjump.Incavitationfronts,shockscaninducephasechanges,
+PDEsthatgovernconservationlawsinfluiddynamics[55].Toanalyze increasing the susceptibility of computations to errors [23]. In shock
+thebehavioracrossashock,areferenceframefixedtothediscontinuity waves,despitethediscontinuousnatureofthephysicalsolution,itsat-
+surfaceisoftenused,withthex-axisorientednormaltothesurface(see isfiestheintegralformofconservationlaws,leadingtowhataretermed
+Fig.2).Forinviscidflows,theconservationlawsacrossthediscontinuity weaksolutions[69].
+areexpressedbytheRankine-Hugoniotconditions: Inadditiontoshockwaves,theremaybeothertypesofstrongdis-
+continuitiesincludingcontactdiscontinuities,tangentialdiscontinu-
+𝜌 1 𝑣 1 = 𝜌 2 𝑣 2 , (1) ities, and w eak discon tinuitie s. For instance, ta ngential di scontinuities
+occur where the field properties change abruptly without any normal
+𝜌 1 𝑣2 1 + 𝑝 1 = 𝜌 2 𝑣2 2 +𝑝 2 , (2) m
+iti
+a
+e
+s
+s
+s
+a
+fl
+re
+u
+a
+x
+s
+a
+p
+c
+e
+r
+c
+o
+i
+s
+a
+s
+l
+t
+t
+h
+y
+e
+p e
+in
+o
+t
+f
+e
+d
+rf
+i
+a
+sc
+c
+o
+e
+n
+(
+t
+𝑝
+i
+1
+n
+𝑣
+u
+1
+i t
+=
+y,
+𝑝
+s
+2
+u
+𝑣
+c
+2
+h
+=
+a s
+0
+c
+)
+u
+[
+s
+3
+p
+8
+s,
+].
+w
+W
+he
+e
+r
+a
+e
+k
+t h
+d
+e
+is
+f
+c
+u
+o
+n
+n
+c
+t
+t
+in
+io
+u
+n
+-
+2 1 𝑣 2 1 + ℎ 1 = 1 2 𝑣 2 2 + ℎ 2 . (3) p re h m en a o in m s e c n o a n , t c in o u m o m us o , n b ly u t o i b t s s e d rv e e ri d v a in ti v s e o s l u e t x io h n ib s it t o a b m r e u c p h t a c n h ic a a n l g e p s r . o b T l h e e m se s
+(suchasfracturepropagationinsolidmaterials),introducesingularities
+Theequationsaboverepresenttheconservationofmass,momentum,
+inmathematicalmodelingandresultinalossofaccuracyinnumerical
+andenergy,respectively.Here,subscripts1and2indicatethestateson
+computations[72].
+Each type of discontinuity—e.g., shock waves, tangential disconti-
+nuities,andweakdiscontinuities—introducesdistinctdifficultiesinthe
+analysisandcomputationofPDEs,suchasnumericalinstabilities,con-
+servationerrors,andincreasedcomputationalcostduringthesolution
+process[55].
+Inadditiontotheaforementioneddiscontinuities,problemsinvolv-
+ing quasi discontinuities—such as rarefaction and deflagration com-
+bustion waves (Table 1)—present challenges in computational fluid
+dynamics.Resolvingquasi-discontinuitiesnumericallyisparticularlyde-
+manding due to the need for high spatial and temporal resolution to
+accuratelycapturethesteepgradientswithoutintroducingexcessivenu-
+mericaldissipationordispersion.Advancedcomputationaltechniques,
+such as adaptive mesh refinement (AMR), high-order schemes, and
+shock-capturing methods, are often employed to address these chal-
+lenges effectively. For an overview of weak discontinuities and their
+properties,refertoTable1.
+In numerical analysis, various mathematical techniques have been
+developed to address these challenges in the last decades, including
+weak formulation, entropy conditions, flux limiters, upwind schemes,
+artificial viscosity, and high/adaptive resolution schemes [31,80]. In
+theory, the thickness of the shock wave is usually on the order of a
+Fig. 2. A simplified visualization of a 1D shock-wave frame at the interface few mean free paths of the fluid molecules, resulting in an extremely
+of two fields (e.g., flowing fluids), (a) a continuum-scale perspective, (b) a thin layer compared to the overall flow field [51]. There is a general
+molecular-scaleperspective[78].
+3
+
+===== PAGE 4 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+interestinresolvingthesharpestpossibleshockprofileswhileavoiding
+nonphysicaloscillations.However,thesetwoobjectivesoftenconflict,
+asreducingtheshockwidthcanintroducenumericalinstabilities,while
+excessivesmoothingdiminishestheaccuracyofthesolution.Thereisa
+consensusthatthereisnosingle“correct”shapeforanumericalsolution
+ofthemathematicallydiscontinuousshockprofile;rather,therepresen-
+tation of shocks varies based on the numerical method employed, as
+discussedbyMargolinandLloyd-Ronning[67].Forinstance,artificial
+viscositymethodsoftentradesomeaccuracyinfavorofsmootherpro-
+files,effectivelydampingsharpgradients[10].High-resolutionschemes,
+ontheotherhand,minimizenumericalartifactsandbettercapturesharp
+transitions, though they may result in reduced differentiability at the
+shock[93].Theanalysisrevealsthatinhigherspatialdimensions,com-
+plexityrisessignificantlyduetomultidimensionalphenomenasuchas
+shockcurvatureandcomplexwaveinteractions[26,36].
+Inthiswork,wereviewthevariousmethodologiesproposedforcap-
+t
+t
+o
+u
+i
+f
+p
+r
+t
+h
+i
+h
+n
+a
+e
+g
+s e
+m
+sh
+fl
+o
+o
+o
+s t
+c
+w
+k
+p r
+i
+f
+n
+o
+r
+m
+o
+p
+n
+i
+o
+t
+n
+r
+s
+e
+o
+n
+u
+u
+t
+s
+s
+i
+a
+n
+m
+p
+g
+p
+e
+P
+r
+d
+o
+I
+ia
+N
+ac
+N
+(
+h
+h
+s
+e
+o
+s
+a
+w
+,
+n
+b
+e
+d
+a
+v
+s
+e
+p
+e
+r
+r
+d
+,
+o
+t
+v
+o
+h
+i
+n
+e
+d e
+t
+c
+h
+o
+a
+e
+n
+a
+b
+c
+n
+e
+lu
+a
+n
+s
+l
+c
+i
+y
+h
+o
+s
+m
+n
+is
+s
+a
+o
+c
+r
+f
+a
+k
+c
+n
+a
+co
+s
+b
+e
+m
+e
+s
+a
+p
+o
+p
+a
+f
+p
+r
+m
+i
+l
+s
+i
+u
+o
+e
+l
+d
+n
+-
+(
+F
+𝜇
+W
+i
+𝑖
+=
+g
+e
+.
+l
+1
+g
+3
+.
+e
+0
+. A
+m
+cP
+e
+g
+.
+t
+r
+h
+a
+o
+p
+d
+h
+)
+i
+.
+c
+T
+al
+h e
+v i
+a
+su
+p
+a
+p
+l
+l
+i
+i
+z
+e
+a
+d
+t i
+p
+o
+r
+n
+o p
+o
+e
+f
+r
+f
+t
+r
+ie
+a
+s
+c t
+a
+io
+re
+n a
+a
+l
+s
+fl
+fo
+o
+l
+w
+lo w
+𝑓
+𝑤 s:
+v
+𝑘
+s
+𝑚
+𝑟
+.
+𝑖
+𝑎 𝑥
+𝑠
+= 𝑤 1
+an
+.0
+d
+, 𝑛
+ta
+𝑖
+=
+ng
+2
+e
+.
+n
+0
+t
+,
+l
+a
+i
+n
+n
+d
+e
+toothershock-frontphenomena).Inthecontextofmultiphaseflowin
+porousmedia,floodingofonephasebyanotherphasecangeneratea
+d
+c
+s
+d
+h
+a
+i
+i
+s
+c
+o
+l
+c
+c
+t
+c
+i
+o
+u
+o
+k
+n
+l
+n
+a
+w
+t
+s
+t
+i
+i
+n
+,
+a
+o
+u
+v
+t
+n
+h
+e
+i
+s
+t
+e
+,
+i
+.
+e
+w
+p
+s
+r
+h
+e
+c
+i
+c
+c
+a
+i
+h
+n
+s e
+l
+h
+e
+l
+a
+a
+o
+d
+v
+c
+e
+s
+a t
+t
+a
+i
+o
+o
+a
+c
+n
+r
+n
+i
+o
+t
+a
+f
+i c
+b
+t
+a
+r
+h
+l
+u
+e
+p
+e
+f
+t
+ff
+r
+c
+o
+e
+h
+c
+n
+a
+t
+t ,
+n
+o
+g
+a
+n
+n
+e
+d
+t
+i
+h
+n
+t
+e
+h
+p
+e
+h
+a
+a
+c
+r
+c
+s
+e
+e
+u
+li
+r
+p
+a
+a
+b
+r
+c
+o
+i
+y
+l
+p
+i t
+e
+o
+y
+r
+f
+t
+o
+i
+fl
+e
+f
+o
+s
+i
+.
+w
+n
+T
+v
+h
+e
+p
+e
+r
+r
+s
+s
+e
+e
+e
+-
+e
+𝑝
+p
+(
+q
+r
+𝑥
+e
+u
+s
+U
+a
+=
+s
+t
+n
+u
+i
+0
+o
+d
+r
+,
+e
+n
+e
+𝑡
+,
+r
+)
+f
+t
+=
+u
+h
+c
+r
+e
+o
+𝑝
+t h
+𝑖
+n
+b
+𝑛
+e
+𝑙
+s
+o
+𝑒
+r
+t
+𝑡
+u
+a
+,
+s
+n
+n
+i
+a
+m
+t
+d
+n
+a
+d
+p
+i
+r
+l
+n
+y
+𝑝
+ifi
+j
+(
+e
+c
+𝑥
+e
+c
+o
+s
+t
+=
+n
+i
+t
+o
+d
+h
+𝐿
+n
+i
+e
+t
+,
+i
+𝑡
+s
+o
+)
+r
+y
+n
+a
+=
+s
+t
+s
+t
+e
+e
+𝑝
+a
+m
+𝑜
+r
+𝑢
+c
+e
+𝑡
+o
+𝑙
+b
+𝑒
+g
+n
+𝑡
+y
+.
+i
+d
+v
+e
+i
+e
+t
+l
+i
+i
+n
+o
+m
+n
+b
+i
+s
+n
+y
+,
+a
+:
+t
+𝑠
+t
+i
+h
+𝑤
+n
+e
+g
+(𝑥
+t
+B
+h
+=
+e
+u c
+0
+p
+k
+,
+r
+l
+𝑡
+e
+e
+)
+s
+y
+s
+=
+-
+u
+L
+r
+e
+𝑠
+e
+v
+𝑤
+v
+e
+,𝑖
+r
+a
+𝑛
+e
+𝑙
+r
+𝑒
+t
+i
+𝑡
+t
+-
+,
+ableandintroducingthefractionalflowfunction𝑓 (𝑠 ).Theresulting
+𝑤 𝑤
+3. Theoryofmultiphaseflowinporousmedia hyperbolicequationis:
+Multiphase flow in porous media may be investigated on several
+scales, such a s por e s cale an d cont inuum s cale. We foc us on the
+𝜕𝑠
+𝑤 +
+𝑣
+𝑡
+𝑑𝑓
+𝑤
+𝜕𝑠
+𝑤 =0, (𝑖=𝑤,𝑛𝑤) (7)
+𝜕𝑡 𝜙 𝑑𝑠 𝜕𝑥
+continuum-scaleinwhichflowisdescribedbyDarcy’slaw.Forphase 𝑤
+𝑖,theDarcyvelocity(𝑣)is[75]:
+𝑖
+where𝑣 =𝑣 +𝑣 isthetotalDarcyvelocity,and𝑓 (𝑠 )isthefrac-
+𝑡 𝑤 𝑛𝑤 𝑤 𝑤
+𝐾𝑘 tionalflowfunctionofthewettingphase.Thisequationdescribesthe
+𝑣 =−𝜆(∇𝑝 −𝜌𝑔), 𝜆 = 𝑟 𝑖, (4)
+𝑖 𝑖 𝑖 𝑖 𝑖 𝜇
+𝑖
+formation of a shock front followed by a rarefaction wave, character-
+isticofdisplacementprocessesinporousmedia.Moredetailsonthese
+w
+i
+a
+s
+n
+h
+t
+d
+h
+e r
+e
+𝜌
+e
+𝑖
+a
+i
+𝜆
+b
+s
+𝑖
+s
+t
+o
+i
+h
+s
+l
+e
+u
+t
+t
+h
+p
+e
+e
+h
+p
+a
+m
+e
+s
+r
+e
+o
+m
+b
+d
+i
+e
+e
+l
+a
+i
+n
+t
+b
+s
+y
+i
+i
+l
+t
+o
+i
+y
+t
+f
+.
+y
+p
+M
+t
+h
+e
+o
+a
+n
+r
+s
+s
+e
+e
+o
+o
+r
+𝑖
+v
+,
+e
+a
+𝑘
+r
+n
+𝑟
+,
+𝑖
+d
+𝑔
+i s
+𝑝
+i
+𝑖
+t
+s
+h
+i
+t
+s
+e
+h
+t
+e
+p
+h
+h
+g
+e
+a
+r
+p
+a
+se
+v
+h
+i
+a
+r
+t
+e
+s
+a
+e
+l
+t
+a
+i
+p
+o
+ti
+r
+n
+v
+e
+a
+e
+s
+l
+s
+p
+a
+u
+e
+c
+r
+r
+c
+e
+m
+e
+.
+l
+A
+e
+e
+a
+r
+ls
+b
+a
+o
+i
+t
+l
+i
+,
+i
+o
+t
+𝐾
+n
+y
+e
+u
+L
+q
+e
+n
+v
+u
+d
+e
+a
+e
+r
+t
+r
+e
+i o
+t
+c
+t
+n
+o
+s
+p
+n
+r
+a
+s
+o
+n
+t
+b
+a
+d
+l
+n
+e
+t
+t
+m
+h
+p
+e
+)
+r
+i
+a
+r
+e
+r
+s
+a
+e
+s
+p
+u
+d
+p
+r
+i
+e
+l
+s
+i
+c
+c
+d
+u
+at
+r
+s
+i
+o
+s
+o
+e
+p
+n
+d
+s
+a
+i
+t
+n
+n
+o
+d
+A
+o
+p
+n
+c
+p
+o
+e
+e
+n
+-d
+n
+s
+i
+d
+t
+m
+a
+ic
+n
+e
+e
+t
+n
+s
+s
+i
+A
+i
+n
+o
+j
+n
+e
+a
+c
+a
+n
+t
+l
+d
+i o
+fl
+B
+n
+o
+,
+o
+r
+r
+d
+e
+a
+i
+s
+t
+n
+p
+e
+g
+e c
+(
+s
+B
+t
+c
+i
+u
+e
+v
+n
+c
+e
+k
+a
+ly
+r
+le
+.
+io
+y
+s
+-
+vector.Foreachphase,wedefineamassconservationlawtoconstrain
+thespatiotemporalphasetransport:[8], 4. Physics-informedneuralnetworks(PINNs)
+𝜕 ( 𝜙𝜌𝑠 ) =−∇⋅ ( 𝜌𝑣 ) , 𝑥∈Ω (5) As an emerging techniquefor solvingPDEs, PINNs integratephys-
+𝑡 𝑖 𝑖 𝑖 𝑖
+ical p rinc iples into the neura l ne twork’s traini ng proc ess, by a dding
+where 𝜙 referstotherockporosity,and 𝑠 referstothephasesatura- the differential equations to a composite loss function [83]. Although
+tion(fl ui dvolu me fra ction ofthepo resp ac
+𝑖
+e).The eq uat ionabo veisa PIN Nsworkfor anyPDEi ng en eral,herew eco nsidera physic alsystem
+hype rbolic conserv ationlaw t hat relate stheun kno wnstatev ariable s 𝑠 describ edby ah ype rboli cP DEDin thed om ainΩ:
+and𝑝 toth eindependen tspa tiote mporal var iables𝑡an d𝑥.T hePDEsf or
+𝑖
+𝑖
+thedifferentphasesarecoupledwithaconstraintthatthephasevolume 𝜕𝑢
+frac tionsadd upto 1,i. e., ∑𝑁 𝑠 =1 , andthatth eph ase sloca llyhave D(𝑢) ∶= 𝜕𝑡 + ∇ ⋅ 𝑓 (𝑢) = 0, 𝐱 ∈ Ω, 𝑡 ∈ [0, 𝑇 ], (8)
+apressur ediff ere nc ed efin ed
+𝑖=
+b
+1
+ya
+𝑖
+ca pi llary pres sure functi on𝑝 [8 ].
+Foratw o-phasesy stem(w ett in gphase𝑤 andnon- wettingp h
+𝑐
+a se𝑛𝑤), andwiththeinitialcondition
+themassconservationequationssimplifyundertheassumptionsofin-
+compressiblefluids,horizontalflow(neglectinggravity),andnegligible
+capillarypres sure(𝑝 =𝑝 ).T here sultingsyst emofequ atio nsis:
+𝑢 = 𝑢
+0
+, 𝐱 ∈ Ω, 𝑡 ∈ [0], (9)
+𝑤 𝑛 𝑤
+⎧ ⎪
+⎨
+⎪ ⎩
+𝜙
+𝜙
+𝜕
+𝜕 𝜕 𝑠
+(1
+𝑡 𝑤
+−
+𝜕𝑡
+𝑠
+−
+𝑤 )
+𝜇 𝐾
+−
+𝑤 𝑑
+𝜇
+𝑑
+𝐾
+𝑥
+𝑛 𝑤
+(
+𝑑
+𝑘
+𝑑
+𝑥
+𝑟𝑤 ( 𝑑
+𝑘
+𝑑 𝑝
+𝑟
+𝑛 𝑥
+𝑛
+𝑤
+𝑤
+)
+𝑑
+𝑑
+𝑝
+=
+𝑛
+𝑥
+𝑤
+0 ) ,
+= 0,
+𝑥 ∈ Ω (6) T s
+N
+o h l
+𝜃
+e u
+(
+n t
+𝑢
+i ,
+𝜃
+o
+(
+n w
+𝐱 ,
+e o
+𝑡
+f
+) )
+d t
+,
+h efi e n
+𝐱
+a e b
+∈
+o N
+Ω
+ve
+,
+𝜃
+𝑡
+sy a
+∈
+s s t
+[
+e
+0
+a m
+, 𝑇
+n
+]
+o
+,
+n-linear neural network that gives
+(1
+th
+0
+e
+)
+Theseequationsmustbesolvedsimultaneouslyasacoupledsystem
+to capture the interdependencies between the phases. The independent where 𝑢 𝜃 (𝐱, 𝑡) is the neural solution of the problem, 𝐱 is the spatial co-
+variablesofthesystemare𝑥and𝑡,andthedependent(state)variables ordinate(s) of the system, and 𝑡 represents time in the range [0,𝑇]. A
+are𝑠 and𝑝 .Thestatevariablescanbedeterminedbysettingappro- neural network is used to approximate the solution 𝑢(𝐱,𝑡). Let 𝑢(𝐱,𝑡)
+pria te
+𝑤
+initia l
+𝑛
+a
+𝑤
+n dbou ndar yconditio ns.T he initialcond itio nrefers tothe bethe truesolu tio noft he PDED,then the goalisto trai n the neura l
+values of saturation and pressure at the starting time, i.e., 𝑡 = 0. These network such that 𝑢 𝜃 (𝐱, 𝑡) ≈ 𝑢(𝐱, 𝑡). To this end, we define the general-
+arewrittenas𝑠 (𝑥,𝑡=0)and𝑝 (𝑥,𝑡=0).Forasystemunderconstant izationerrorasthedifferencebetweenthetruesolutionandtheneural
+𝑤 𝑛 𝑤
+4
+
+===== PAGE 5 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+solution, 5. Shockcapturingtechniques
+𝜀
+𝐺
+= ‖𝑢 𝜃 − 𝑢‖ (11)
+of P
+V
+I
+a
+N
+ri
+N
+o
+s
+us
+w
+a
+h
+p
+e
+p
+n
+roa
+d
+c
+e
+h
+a
+e
+li
+s
+n g
+ha
+w
+ve
+i th
+bee
+d
+n
+is c
+p
+o
+r
+n
+op
+ti
+o
+n
+s
+u
+e
+i
+d
+ti e
+t
+s
+o a
+in
+dd
+t
+r
+h
+e
+e
+ss
+P
+th
+D
+e
+E s
+l
+.
+im
+T
+it
+a
+a
+b
+t
+l
+i
+e
+on
+2
+s
+Also,withrespecttotheinvestigatedPDEandtheunderlyingboundary
+summarizes a range of proposed techniques that aim to enhance the
+conditions,wemaydefinethefollowingresiduals:
+performance of PINNs in capturing discontinuities. This review pri-
+𝜕𝑢𝜃 marily focuses on search keywords related to the investigationof key
+R D(𝑥, 𝑡) =
+𝜕𝑡
++ ∇ ⋅ 𝑓(𝑢 𝜃 ) (12)
+mathem atical con cepts fo r improvi ng the pe rform ance of PIN Ns, in-
+cluding shock waves/fronts, PDE discontinuities, and stiff PDEs, within
+R (𝑥)=𝑢𝜃(𝑥,0)−𝑢 (𝑥) (13) thetimerangeof2018–2024.Theproposedmethodsaretestedacross
+IC 0
+var ious types of discontinuit ies i n PDEs, i ncluding sho ck fro nts in
+R
+BC
+(𝑦, 𝑡) = 𝑢𝜃 (𝑦, 𝑡) − 𝑔(𝑦, 𝑡), (14)
+r
+c
+a
+o
+r
+n
+e
+s
+f
+e
+a
+r
+c
+v
+t
+a
+io
+ti
+n
+on
+w a
+eq
+ve
+u
+s
+ati
+(
+o
+o
+n
+b
+s
+li q
+(
+u
+su
+e
+ch
+o r
+a
+e
+s
+x
+m
+pa
+u
+n
+l
+s
+t
+i
+i
+o
+p
+n
+has
+w
+e
+a v
+fl
+e
+o
+s
+w
+),
+i
+B
+n
+u r
+p
+g
+o
+e
+r
+r
+o
+s’
+us
+e q
+m
+ua
+ed
+ti
+i
+o
+a
+n
+),
+,
+w
+at
+h
+io
+e
+n
+re
+s
+,
+a
+R
+t
+D
+the
+re
+i
+p
+n
+r
+i
+e
+ti
+s
+a
+e
+l
+nt
+c
+s
+o n
+th
+d
+e
+it i
+r
+o
+e
+n
+s
+s
+id
+(
+u
+I
+a
+C
+l
+) ,
+o
+a
+f
+n
+t
+d
+he
+R
+PDE
+i
+,
+n
+R
+di
+I
+c
+C
+a t
+d
+e
+e
+s
+n
+t
+o
+h
+t
+e
+es
+d
+t
+e
+h
+v
+e
+ia
+d
+ti
+e
+o
+v
+n
+i
+s
+-
+m
+an
+o
+d
+d e
+S
+l
+o
+’s
+d
+a
+s
+b
+h
+i
+o
+li
+c
+ty
+k
+t
+t
+o
+ub
+r
+e
+e s
+p
+o
+r
+l
+o
+v
+b
+e
+le
+d
+m
+is
+s
+c
+.
+o n
+T
+t
+h
+i
+e
+n
+s
+u
+e
+i ti
+t
+e
+e
+s
+ch
+w
+n
+i
+i
+t
+q
+h
+u
+o
+e
+u
+s
+t
+a
+s
+i
+a
+m
+c ri
+t
+fi
+o
+c
+e
+in
+n
+g
+ha
+p
+n
+h
+c
+y
+e
+s i
+t
+c
+h
+a
+e
+l
+at the bo und ary con ditions (BC ). To train th
+B C
+e neural ne two rk N 𝜃 , the accuracy . In th is work, w e focus on rev iewing a nd compari ng these
+residualsdefinedabovearecomputedatspecificcollocationpointsdis- proposed techniques, with particular attention to their performance
+tributedacrossvariousspatiotemporallocationswithinthedomainof in capturing shock fronts in problems of multiphase flow in porous
+interest.Thesepointsincludetheinitialconditionregionandthespatial media.
+boundariesofthesystem.Then,itleadstothedefinitionoftheaverage First,weprovideabriefoverviewofthehistoricaldevelopmentof
+trainingerroras, modelingshocksusingPINNs.[5,28]wereamongthefirsttoidentify
+thechallengesthatPINNsencounterinaccuratelycapturingshockfronts
+𝜀 𝑇 ∶= 𝑤 D ( 𝑁 1 ∑
+𝑛
+𝑁
+=1
+| R D | 𝑝 ) 1 𝑝 + 𝑤 𝑡𝑏 ( 𝑁 1
+𝑡 𝑏
+∑
+𝑛
+𝑁
+=
+𝑡 𝑏
+1
+| R 𝐼𝐶| 𝑝 )1 𝑝 i
+t
+i n n
+o
+t n
+s
+w
+m
+u o m
+o
+-
+o
+p e
+t
+h r
+h
+i a c s a
+o
+e l
+u
+fl m
+t
+o
+d
+e w t
+i
+h
+s c
+i o n
+o
+d
+n
+s p
+t
+, o
+i n
+[ ro 2
+u
+u 8
+it
+s ]
+i e
+m a
+s.
+p e p
+T
+d l i
+h
+i a e
+i
+.
+s
+d B
+s
+t u
+t
+h
+r
+i e l
+a
+d
+t
+c
+e
+in o
+g
+g n
+y
+c o
+l
+e n
+a
+p
+i
+t
+d
+e s o t
+t
+f a
+h
+b
+e
+a l r i t
+g
+s i h
+r
+fi
+o
+e c
+u
+d i
+n
+a t l
+d
+e
+w
+c d h i
+o
+ff n
+r
+u i
+k
+q s u i
+f
+o
+o
+e n s
+r
++ 𝑤 𝑠𝑏 ( 𝑁 1
+𝑥𝑏
+𝑁 ∑
+𝑛=
+𝑥
+1
+𝑏 | R 𝐵𝐶 | 𝑝 )1 𝑝 (15) h s
+s
+u
+h
+a b
+a
+v
+r
+s e
+p
+e q b
+g
+u e
+r
+e e
+a
+n n
+d
+t
+i
+i
+e
+i n m
+n
+t
+t
+r p
+s
+o
+.
+r d o
+[
+u v
+8
+c e
+6
+e m
+]
+d e
+a
+t n
+n
+o t
+d
+s e .
+[
+n I
+2
+n h
+0
+a m
+]
+n o
+a
+ce r
+p
+e
+p
+P
+l
+r I
+i
+e
+e
+N c
+d
+N en
+d
+s t ’
+i s
+w p
+c
+e
+r
+o
+e
+r r f
+t
+k o
+iz
+s r ,
+e
+m
+d
+a a tt
+a
+n e
+t
+c n
+t
+e
+e
+t
+n
+i i o n
+t
+n
+i o
+r m
+n
+eg e
+a
+i c
+n
+o h
+d
+n a s n
+a
+w i
+d
+s
+a
+m it
+p
+h s
+-
+wherepisapositiverealnumber(typically𝑝≥1)thatdefinesthetype tivemechanismstofocusoncriticalareasnearshocks,helpingimprove
+ofnormbeingappliedtotheresiduals. theaccuracyofthesolutioninthesechallengingregions.Otherstrate-
+Inthetrainingprocess,wedefinethetrainingerrorasthelossfunc- gies,suchasIntegralPINNs[84]andweakformulations[12,19],have
+tion, i.e., L = 𝜀 in which we are looking for minimizing it, by been employed to address discontinuities in a broader range of PDEs
+optim izin gth
+𝑇
+ene tw
+𝑇
+o rk’ straina ble para metersin aw aythat, beyo ndtheBuck le y-Levere ttproblem.The sem e thodslev erage the inte-
+gralformorweakformulationsofthegoverningequations,improving
+𝜃 = 𝑎𝑟𝑔𝑚𝑖𝑛(L 𝑇 ). (16) the h andli ng of sho ck waves, rar efa ctio n waves, an d other dis continuous
+phenomena.Morerecentinnovationsincludegradient-weightedPINNs
+The minimization of the loss function is achieved through itera-
+[59],relaxationneuralnetworks[108],andextendedPINNs(XPINNs)
+tivetuningofthenetworkparameters𝜃,typicallyusinggradient-based
+with entropy conditions [45], which are designed to handle more
+optimizationmethodssuchasSGD,Adam,ortheirvariants.
+complex flow behaviors and shock interactions in multidimensional
+Shock fronts present challenges for PINNs due to their discontinu-
+problems.
+ous nature. In problems like two-phase flow in porous media, where
+Next,weprovideadetailedreviewoftheproposedshockmodeling
+sharpinterfacesformbetweenphases,abruptchangesinfluidproperties
+methods.Wewillclassifythemintothreesubgroups,
+(e.g.,pressure,saturation)violatethesmoothnessassumptionsinherent
+inPINNs.Thekeychallengesinclude:
+• Loss function limitations: The objective functions (e.g., 𝐿 2 -norm), 1. Physics modification methods (PM), which modify the solved
+used in PINNs to quantify residuals, are inherently biased toward PDEtoremovetheshock;
+smoothsolutionsandstruggletoresolvehigh-frequencyorsteepgra- 2. Loss and training modification methods (LM) which modify
+dients.Asaresult,thelossfunctiontendstopenalizeextremelysharp thelosslandscapeofthenetworkduringthetrainingand(or)the
+changes, leading to overly smooth predictions that fail to capture trainingalgorithmtopromoteconvergence;
+shockfrontsaccurately[50]. 3. Architecture modification methods (AM), which modify the
+• Gradient-basedoptimization:Discontinuitiesprovidenon-smooth network architecture to improve its ability to capture non-
+losslandscapes,whichrestrictconvergenceandleadtopoorshock linearitiesinthesolution.
+frontapproximation[97].Trainingofneuralnetworksreliesongra-
+dient computations, which require continuity in both the neural
+network N 𝜃 and the PDEs D being modeled. This continuity assump- These subgroups are visualized in Fig. 4. The final section of this
+tionposesafundamentallimitationfortrainingPINNs,particularly reviewprovidesadetailedbenchmarkcomparisonofthemostpromising
+forproblemsinvolvingdiscontinuitiessuchasshockfronts[16,18]. methodsforaddressingtheshockwaveissueintwo-phaseflowproblems
+• Spectral bias: Neural networks are typically biased toward low- inporousmedia.
+frequency characteristics, making it challenging to adequately de-
+scribehigh-frequencyphenomenasuchasdiscontinuities(strongor 5.1. Physicsmodificationmethods
+quasidiscontinuities)[82,99].
+A more scientific approach to addressing the issue of shock waves
+To address these issues, techniques such as adaptive loss weight- is to fundamentallyreformulate the physical problem, to mitigate the
+ing,shock-capturingschemes,andhybridapproachescombiningPINNs inherent challenge of gradient explosion, which often arises in such
+withtraditionalnumericalmethodshavebeenproposed.Inthefollow- scenarios.Ithelpstoreducethelikelihoodofabruptnumericalinstabil-
+ingsection,weexplorethesemethods,focusingontheirapplicationto itiesandimprovestheoverallreliabilityofthesolution,atthepotential
+theproblemoftwo-phaseflowinporousmedia. expenseofreducingmodelingaccuracy.
+5
+
+===== PAGE 6 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+Fig.4.AclassificationofshockmanagementtechniquesforPINNs.
+5.1.1. Artificialviscosity However, in the case of solving full form PDEs of flow in porous
+The concept of using artificial viscosity to handle shock waves media,i.e.,Eq.(6),theconservationlawisrewrittenas:
+was first introduced by Godunov and Bohachevsky [31], who pro-
+p
+in
+os
+fl
+e d
+u id
+a fi
+fl
+n
+o
+i
+w
+te-d
+p
+i
+r
+ff
+o
+e
+b
+r
+l
+e
+e
+n
+m
+c
+s
+e
+.
+a
+T
+p
+h
+p
+i
+r
+s
+oa
+te
+ch
+ch
+t
+n
+o
+i q
+a
+u
+d
+e
+dr
+l
+e
+a
+s
+t
+s
+e r
+di
+b
+s
+e
+c
+c
+o
+a
+n
+m
+t in
+e
+uo
+a
+us
+fu
+s
+n
+o
+d
+l
+a
+u
+m
+tio
+e
+n
+n
+s
+-
+𝜙
+𝜕(𝜌
+𝜕
+𝑖
+𝑡
+𝑠
+𝑖
+)
++
+𝜕(𝜌
+𝜕
+𝑖
+𝑥
+𝑣
+𝑖
+)
+− 𝜖
+𝑖
+𝜕
+𝜕
+2
+𝑥
+𝑠
+2
+𝑖 = 0 (19)
+i
+t
+n
+al
+v
+t
+a
+o
+r
+o
+i
+l
+o u
+i
+s
+n
+f
+C
+o
+o
+rm
+m
+s
+pu
+t
+t
+o
+ati
+i
+o
+m
+n
+p
+al
+r o
+F
+v
+l
+e
+uid
+n um
+Dy
+e
+n
+ri
+a
+c
+m
+al
+ics
+s ta
+(
+b
+C
+i
+F
+li
+D
+ty
+)
+a
+so
+n
+l
+d
+ver
+a
+s
+c
+,
+c u
+e
+r
+v
+a
+o
+c
+l
+y
+vin
+o
+g
+f
+where 𝜖
+𝑖
+is separately defined for each phase. As an alternative approach,
+theDarcyvelocityequationwasmodifiedtoaccountforthespatialgra-
+the solutions. Artificial viscosity is applied to convert frontal ki-
+dientofwatersaturation,incorporatinganadditionalterm(gradientof
+netic energy into internal energy, serving as an efficient mecha-
+watersaturation)thatinfluencesthesystem’sbehavior[14]:
+nism to induce the required increase in entropy across shock waves
+[
+it
+4
+y
+].
+c a
+M
+n
+o r
+a
+e
+l so
+rec
+e
+e
+n
+n
+h
+t
+a
+ly
+n
+,
+c e
+it
+th
+h
+e
+as
+p e
+b
+r
+e
+f
+e
+o
+n
+rm
+d
+a
+e
+n
+m
+c e
+on
+o
+s
+f
+tra
+P
+t
+I
+e
+N
+d
+N s
+t h
+w
+at
+h e
+a
+n
+rt i
+d
+fi
+e
+c
+a
+ia
+li
+l
+n g
+vis
+w
+co
+it
+s
+h
+- 𝑣⃗
+𝑖
+= −𝑘𝜆
+𝑖
+[
+∇⃗ 𝑝̄
+𝑖
+− 𝜖
+𝑖
+∇⃗ 𝑠
+𝑖
+]
+(20)
+discontinuities. Thesemodificationsmimictheeffectofacapillarypressuretermin
+One of the earliest applications in this context was by Fuks and the system, which adds stabilization by smoothing out the gradients in
+Tchelepi [28], who applied PINNs to solve the Buckley-Leverett (BL) water saturation and pressure. The artificial viscosity method was then
+problem, a one-dimensional hyperbolic PDE. Their results revealed sig- expanded in the later studies:
+nificantlimitationsintheabilityofvanilla-PINNs,whichreferstothe
+a
+b
+t
+s
+s
+h
+o
+t
+t
+e
+a
+e
+l
+t
+v
+n
+e
+y
+h
+e
+d
+x
+e
+p
+p
+a
+t
+r
+f
+r
+r
+h
+r
+o
+d
+e
+o
+e
+p
+s
+n
+v
+s
+o
+p
+e
+t
+e
+s
+s
+d
+r
+e
+r
+,
+o
+s
+d
+b
+t
+i
+b
+h
+o
+y
+a
+l
+n
+u
+e
+d
+e
+m
+s
+d
+o
+x
+e
+i
+f
+t
+n
+n
+a
+e
+P
+g
+n
+n
+a
+I
+b
+d
+d
+a
+N
+l
+i
+i
+d
+N
+n
+r
+n
+e
+i
+g
+s
+g
+ff
+p
+t
+p
+u
+l
+m
+h
+i
+r
+s
+c
+e
+o
+i
+o
+a
+o
+p
+r
+E
+t
+n
+e
+o
+e
+q
+s
+t
+a
+.
+fl
+e
+e
+c
+(
+d
+r
+u
+c
+7
+m
+i
+u
+)
+b
+d
+r
+,
+y
+a
+a
+w
+f
+s
+t
+R
+r
+,
+e
+h
+o
+a
+i
+n
+s
+i
+c
+o
+s
+t
+h
+s
+s
+lu
+.
+i
+s
+t
+m
+e
+T
+i
+t
+o
+o
+o
+n
+a
+o
+a
+s
+l
+t
+.
+.
+d
+h
+[
+T
+d
+s
+8
+h
+r
+t
+3
+e
+i
+h
+s
+]
+s
+e
+s
+,
+t e
+d
+t
+t
+o
+c
+i
+h
+s
+h
+e
+a
+c
+n
+s
+o
+c
+e
+i
+c
+n
+q
+u
+t
+u
+i
+i
+r
+s
+e
+n
+a
+s
+u
+u
+t
+c
+e
+i
+e
+a
+t
+l
+s
+n
+y
+y
+,
+• A
+e
+u
+v
+o
+In
+n
+a
+f
+n
+d
+l
+t
+i
+t
+P
+a
+u
+q
+h
+s
+I
+p
+e
+u
+i
+N
+y
+t
+s
+e
+f
+s
+i
+N
+o
+t
+v
+t
+a
+e
+e
+r
+s
+e
+n
+m
+,
+c
+𝜖
+d
+h
+a
+b
+n
+r
+i
+g
+a
+p
+n
+t
+i
+l
+s
+a
+i
+q
+o
+e
+fi
+w
+r
+u
+b
+d
+a
+c
+h
+e
+a
+m
+i
+,
+o
+l
+i
+a
+c
+e
+n
+v
+a
+l
+h
+t
+a
+v
+e
+t
+t
+l
+t
+r
+r
+h
+i
+u
+h
+a
+s
+s
+e
+e
+e
+c
+i n
+w
+o
+o
+c
+v
+a
+o
+s
+f
+a
+a
+b
+i
+m
+s
+𝜖
+l
+t
+l
+u
+.
+y
+e
+p
+d
+S
+e
+.
+l
+e
+v
+o
+e
+R
+i
+t
+a
+,
+s
+x
+e
+e
+l
+[
+i
+r
+u
+l
+a
+t
+1
+m
+e
+i
+e
+c
+e
+5
+a
+h
+i
+s
+r
+f
+]
+n
+i
+o
+n
+n
+e
+p
+i
+r
+e
+n
+d
+g
+r
+d
+o
+𝜖
+r
+t
+n
+p
+h
+a
+e
+i
+o
+o
+s
+l
+d
+e
+i
+t
+s
+a
+a
+d
+e
+s
+p
+b
+t
+e
+o
+d
+o
+t
+l
+fi
+l
+e
+i
+u
+u
+v
+n
+b
+s
+t
+t
+e
+e
+e
+i
+i
+o
+l
+l
+o
+d
+y
+l
+i
+n
+p
+u
+z
+a
+i
+d
+o
+t
+n
+n
+o
+i
+u
+s
+o
+g
+d
+f
+s
+r
+n
+i
+i
+a
+t
+b
+n
+s
+a
+h
+n
+l
+g
+f
+e
+e
+l
+o
+a
+o
+t
+r
+u
+s
+d
+s
+r
+y
+s
+a
+s
+a
+d
+s
+i
+i
+p
+i
+t
+n
+t
+n
+ff
+e
+t
+e
+g
+i
+i
+r
+e
+m
+n
+v
+m
+r
+g
+a
+e
+-
+.
+𝜕𝑠
+𝑤 +
+𝜕𝑓(𝑠
+𝑤
+)
+=𝜖
+𝜕 2 𝑠
+𝑤, (17)
+b
+va
+a
+l
+s
+u
+e
+e
+d
+f
+o
+o
+n
+r
+t
+𝜖
+h
+.
+at is added to the optimizer to find the smallest possible
+𝜕𝑡 𝜕𝑥 𝜕𝑥2
+• Parametriclocalizedartificialviscosity.Applyingauniquenon-
+Adding the diffusion term 𝜖 𝜕
+𝜕
+2
+𝑥
+𝑠
+2
+𝑤 above helps reduce the hyperbolicity l
+s
+o
+o
+c
+lu
+a
+t
+l
+io
+v
+n
+alu
+[4
+e
+,3
+o
+9
+f
+,8
+𝜖
+1 ]
+ra
+.
+i
+T
+se
+o
+d
+a
+c
+d
+o
+d
+n
+r
+c
+e
+e
+s
+r
+s
+n
+t
+s
+h e
+a
+s
+b
+e
+ou
+c
+t
+o n
+th
+ce
+e
+r n
+a
+s
+c
+,
+cu
+[1
+ra
+5
+c
+]
+y
+e
+o
+x
+f
+p l
+t
+o
+h
+r
+e
+e d
+fi
+t
+n
+h
+a
+e
+l
+ofthesystem,helpingthePINNs solvertofindthesolutionofthesys-
+application of localized 𝜖 values and showed improvements in the
+temmoreeffectively.Thecoefficient𝜖,knownastheartificialviscosity
+finalsolutionoftheBLequation.Themaingoalofthismodification
+coefficient,playsacrucialroleincontrollingtheamountofdiffusionap-
+is to apply artificial viscosity locally, rather than across the entire
+pliedtothesystem.Tomaintainthephysicalaccuracyofthesimulation,
+computationaldomain.Inthismodification,theartificialviscosityis
+𝜖≪1,ensuringthatwhilethediscontinuitiesaresmoothed,theessen-
+onlyappliedinregionswherediscontinuitiesorshocksoccur,leav-
+tialcharacteristicsofthesystem—suchassharpfronts—arenotoverly
+ingsmoothareasunaffected.Themodificationinvolvesconstructing
+smeared. This balance is key to stabilizing the solution process while
+aparametermapthatisinformedbythepriorinformationderived
+preservingthefidelityofthesystem’sdynamics.Innumericalmethods,
+fromtheproblem’ssolution,forinstancespatiotemporallocationof
+𝜖ischosentobeproportionaltothegridspacingΔ𝑥andthemagnitude
+shockinaproblemofmultiphaseflow.TheEq.(19)issubsequently
+ofthegradientofthesolution[67],
+updatedto:
+𝜖 ∝ Δ𝑥 | | | | 𝜕 𝜕 𝑠 𝑥 𝑖| | | | (18) 𝜕 𝜕 𝑠 𝑡 𝑤 + 𝜕𝑓 𝜕 ( 𝑥 𝑠 𝑤 ) = 𝜖 𝑚 𝑎𝑥 𝜖(𝑥, 𝑡) 𝜕 𝜕 2 𝑥 𝑠 2 𝑤 , (21)
+[28]proposed𝜖=0.004,and[5]proposed𝜖=0.001.Thegeneralityof where𝜖 >0isthemaximumallowedamountofartificialviscos-
+𝑚 𝑎𝑥
+thevaluesforvarioussystempropertieshasnotbeendiscussed. ity,and𝜖(𝑥,𝑡)isthespatial-temporalartificialviscositymapthathas
+6
+
+===== PAGE 7 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+Table2
+A summary of the studies relevant to improving the performance of PINNs
+insolvingproblemswithdiscontinuities.Thetablealsoshowswhichtypesof
+shockshavebeeninvestigatedineachwork.Also,theclass(es)oftheproposed
+techniques(PM,LMorAM),basedonclassificationsprovidedinsection5,isde-
+termined.Additionally,thetypesofinvestigateddiscontinuitiesareclarifiedas
+eitherDiscontinuity[D]orQuasi-discontinuity[QD],basedontheclassifications
+providedinTable1.
+Reference Technique[Class] PDE(s) ShockType
+Static Dynamic
+[28] ArtificialDiffusion[PM] Buckley-Leverett[D] ✘ ✓
+[66] Improvedcollocationpoints 1D/2DEulerequations ✓ ✓
+[LM] Expansionwaves2D
+Obliquewaves[D,QD]
+[77] Weighted-PINNs[LM] Sodproblem[D] ✓ ✓
+DomainExtension
+[86] DiscritizedAttention[AM] Buckley-Leverett[D] ✘ ✓
+[20] AttentionMechanism[AM] Buckley-Leverett[D] ✘ ✓
+[78] cvPINNs[PM],Total Buckley-Leverett, ✓ ✓
+Variation Copperhydrodynam-
+ics,Burger’sequation,
+[45] XPINNs, Entropy conditions
+e
+E
+t
+u
+c
+l
+.
+e
+[
+r
+D
+e
+]
+q uations 2D ✓ ✘ v
+F
+i
+i
+s
+g
+c
+.
+o
+5
+s
+.
+i t
+A
+y
+v
+m
+is
+a
+u
+p
+a
+s
+l
+,
+iz
+b
+a
+a
+t
+s
+io
+e
+n
+d
+o
+o
+f
+n
+tw
+[1
+o
+5
+d
+]
+i
+:
+ff
+(
+e
+a
+r
+)
+en
+p
+t
+a
+t
+r
+e
+a
+c
+m
+h
+e
+n
+t
+i
+r
+q
+i
+u
+c
+e
+a
+s
+r
+f
+t
+o
+ifi
+r
+c
+d
+i
+e
+a
+fi
+l
+n
+v
+i
+i
+n
+sc
+g
+o
+a
+s
+d
+it
+a
+y
+pt
+m
+iv
+a
+e
+p
+a
+a
+rt
+n
+i
+d
+fic
+(
+i
+b
+a
+)
+l
+[PM,AM] Expansionwaves2D
+residual-basedartificialviscositymap.
+Obliquewaves[D,QD]
+[53] Fourierfeatures[AM] Inviscidflow ✓ ✘
+[9] CINNs[AM] AdvectionPDE[D] ✓ ✓
+[15] A
+LM
+da
+]
+ptive Viscosity [PM, B
+B
+u
+u
+c
+rg
+k
+e
+le
+r
+y
+s
+-
+E
+L
+q
+e
+u
+v
+a
+er
+ti
+e
+o
+t
+n
+t,
+[D]
+✓ ✓ map corresponding to the residual values of the PDE. This approach
+has been shown to be effective in tracking the location of shocks
+[73] LPINNs[AM,LM] Reaction–diffusion, ✓ ✘
+inmorecomplexstructures,asshownbyStiernströmetal.[89]for
+Convection–diffusion
+Burgers’equation[D, numericalmethods.So,theupdatedPDEiswrittenas,
+QD]
+[
+[
+2
+9
+4
+4
+]
+]
+G
+Cu
+A
+s
+-
+p
+P I
+C
+N
+a
+N
+p
+s
+t u
+[
+r
+L
+i
+M
+ng
+]
+PINNs
+R
+S 2 h D
+ie
+o /
+m
+c 3 k
+a
+D
+n
+T S
+n
+u t b o
+p
+e k
+r o
+e [
+b
+s D
+l
+[ ]
+e
+D
+m
+]
+Sod ✓
+✓
+✓
+✘
+𝜕
+𝜕
+𝑠
+𝑡 𝑤 +
+𝜕𝑓
+𝜕
+(
+𝑥
+𝑠
+𝑤
+)
+= 𝜖 m ax 𝜖(𝑥, 𝑡, 𝜃)
+𝜕
+𝜕
+2
+𝑥
+𝑠
+2 𝑤 , (23)
+[AM]
+[63] PIGAN s[AM] Buckley–Leverett[D] ✓ ✓ where, 𝜖 𝑚 𝑎𝑥 is a learnable parameter, representing the maximum
+[84] Integral PINNs [LM] Shallow Water, B uckley- ✘ ✓ limit of artificial viscosity, and 𝜖(𝑥, 𝑡, 𝜃) is regularizing factor, that de-
+Leverett[D] pendsontheresidualvaluesofthePDEs[89].Thevalueisbounded
+[19] Weak Formulation [PM] S
+S
+t
+h
+a
+o
+n
+c
+d
+k
+i
+,
+n
+R
+g
+a
+s
+r
+h
+e
+o
+f a
+c
+c
+k
+t
+,
+i o
+M
+n
+oving ✓ ✓ with a ma xim um valu e of the r esid uals, a nd al so a norma liz ed value
+oftheinviscidPDEresidual,asdetailedin[15].Anexampleofap-
+Wave,etc.[D,QD]
+[12] Weak Formulation [PM] Standi ng shoc k, Moving ✓ ✓ plying this approach to the Buckley-Leverett problem is shown in
+Shock,Rarefaction Fig.5(b),wheretheresiduallocationsareaccuratelytracked.This
+Wave,etc.[D,QD] strategyisadvantageouscomparedtopreviousmethods,asitpro-
+[59] Gradient-weighted [LM] Burger ’s eq uat ion, 2D ✘ ✓ vides a lar gely unsuperv ised appro ach for accu rately tra cki ng and
+PINNs Riemannproblem,
+smoothingshockfronteffects,specificallyformorecomplexshock
+Transonicflow,etc.
+[D,QD] behaviors.
+[108] RelaxationNNs[AM] Burger’sequation,Sod ✓ ✓
+problem,Shallowwater,
+etc. [D] 5.1.2. Total variation penalization
+[106] Welge’sconstruction[PM] Buckley-Leverett[D] ✘ ✓ Thetotalvariation(TV)ofacontinuousfunctionmeasurestheextent
+[
+[
+7
+9
+9
+6
+]
+]
+G
+Ch
+o
+i
+R
+e
+I
+n
+N
+-P
+N
+I
+s
+N
+[
+N
+A
+s
+M
+[
+,
+A
+L
+M
+M
+]
+] T
+El
+r
+l
+a
+ip
+ffi
+ti
+c
+c
+F
+P
+l
+D
+ow
+Es
+B
+[
+u
+D
+r
+,
+g
+Q
+er
+D
+’s
+] ✓
+✓
+✘
+✘
+of oscill ation s over a s patia l in t erval [𝑎, 𝑏]. It is defin ed as the inte gral of
+theabsolutespatialgradientofthe1Dfunction𝑢(𝑥,𝑡)[35]:
+equation[D]
+𝑇𝑉 𝑎 𝑏(𝑡) = ∫ 𝑏 | | | 𝜕𝑢 𝜕 (𝑥 𝑥 ,𝑡)| | | 𝑑𝑥. (24)
+𝑎 | |
+itsvaluesboundedbetween0and1.Thisequation,requiresanad-
+ditionallosstermtotunethe𝜖 value,thatchangesthetotalloss Incomputationalfluiddynamics(CFD),maintainingconsistencyin
+function to:
+𝑚𝑎𝑥
+TVtre ndsiscrucial. Forex ample,in theinfi nite-actingc ounter-curre nt
+capillarydiffusionproblem,TVisexpectedtoremainconstantovertime
+L 𝑡 = L data + L physics + L initial + L boundary + 𝜔 𝑣 𝑖𝑠𝑐 L v isc , (22) [1]. However, when addressing shock wave problems, TV is expected to
+beconstantordecreaseovertime(in1Dporousmediaflow,thetotal
+where L 𝑣 𝑖𝑠𝑐 (𝜈 m ax ) = 𝜖 m 2 ax . In the Buckley-Leverett problem, the exact var iation re ma ins consta nt un til th e fr ont reaches the ou tlet b oun dary,
+positionoftheshockfrontcanbedeterminedusingEq.(48),while afterwhichitdecreases).Toformalizethisbehavior,theconceptoftotal
+theartificialviscositydistributioncanbemodeledusingaGaussian variationdiminishing(TVD)isintroduced,whichensures:
+probabilitydensityfunctioncenteredatthepositionofshockfront,
+asillustratedinFig.5(a).However,althoughpromising,thismethod 𝑇𝑉(𝑡 )≤𝑇𝑉(𝑡 ), for𝑡 >𝑡 , (25)
+is limitedtos im ple probl emswithp redictab leshockbeh avi or.
+2 1 2 1
+• Residual-based artificial viscosity map. In this strategy, as pro- where the total variation at a later time step 𝑇 𝑉 (𝑢 𝑛+1 ) is less than or
+posed by Coutinho et al. [15], instead of relying on prior information equal to the total variation at the current time step 𝑇 𝑉 (𝑢 𝑛 ). In the con-
+aboutlocationandstructureofshock,itissuggestedtousealocal text of shock discontinuities, [78] proposed incorporating TVD as an
+7
+
+===== PAGE 8 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+additionaltrainingconstrainttoobtainthermodynamicallyvalidsolu- techniques,toachieveviscositysolutionsforsteady-statecompressible
+tions.Foraone-dimensionalsystem,thisconceptcanbeimplemented Eulerequations.
+asanauxiliarylossterm:
+5.1.4. Weakphysics-informedneuralnetworks(wPINNs)
+L = ∑ max ( 0,𝑇𝑉 (𝑢𝑝 )−𝑇𝑉 (𝑢𝑝) )2 , (26) Th e wea k formulation o f a pa rtial diffe rential equation (PDE) is
+𝑇𝑉 𝐷
+𝑛,𝑝
+ℎ 𝑛+1 ℎ 𝑛
+a powe rful m athematical too l t hat refo rmulates th e original equati on
+t
+p
+p
+s
+w
+h
+h
+r
+e
+h
+i
+o
+o
+n
+s
+e
+p
+u
+a
+r
+a
+a
+l
+l
+e
+d
+p
+i
+g
+z
+p
+𝑇
+a
+e
+b
+r
+t
+s
+𝑉
+e
+o
+i o
+n
+ℎ
+a
+c
+n
+o
+c
+o
+r
+,
+n
+h
+e
+m
+p
+p
+p
+a
+r
+b
+h
+r
+l
+o
+i
+e
+o
+y
+n
+m
+s
+s
+n
+e
+e
+i
+o
+e
+c
+d
+n
+t
+a
+t
+m
+i
+w
+s
+l
+n
+o
+a
+g
+i
+t
+t
+y
+h
+s
+h
+s
+c
+e
+t
+n
+i
+a
+o
+l
+o
+d
+l
+b
+t
+a
+t
+i
+h
+i
+s
+t
+l
+f
+e
+i
+c
+i
+u
+o
+t
+r
+r
+y
+l
+n
+e
+l
+m
+t
+y
+s
+a
+e
+e
+i
+n
+r
+n
+t
+a
+e
+d
+h
+p
+s
+p
+a
+o
+o
+p
+h
+c
+d
+l
+r
+a
+v
+c
+s
+o
+s
+e
+u
+x
+e
+f
+r
+o
+i
+t
+a
+s
+m
+h
+r
+a
+c
+e
+a
+i
+t
+y
+m
+u
+t
+e
+i
+i
+r
+r
+n
+o
+p
+a
+r
+n
+r
+o
+t
+t
+o
+i
+h
+r
+o
+o
+v
+s
+e
+n
+f
+e
+a
+s
+d
+T
+d
+o
+t
+V
+u
+l
+e
+s
+u
+r
+h
+ff
+.
+i
+t
+o
+n
+T
+e
+io
+c
+c
+g
+h
+n
+k
+t
+i
+s
+i
+.
+s
+v
+h
+f
+H
+r
+e
+l
+o
+o
+o
+n
+o
+c
+n
+s
+e
+w
+k
+s
+t
+s
+s
+e
+f
+s
+t
+r
+e
+.
+v
+a
+o
+r
+e
+n
+n
+m
+r
+d
+t
+, I
+w
+s
+d
+in
+n
+e
+r
+e
+t
+n
+s
+e
+o
+a
+t
+s
+s
+e
+k
+s
+e
+a
+a
+i
+.
+n
+d
+f
+n
+o
+g
+r
+o
+i
+m
+n
+f
+p
+t
+e
+r
+u
+e
+o
+n
+l
+g
+a
+b
+f
+r
+o
+t
+l
+a
+i
+e
+r
+l
+o
+m
+c
+n
+f
+i
+o
+n
+s
+e
+r
+g
+n
+m
+w
+t
+s
+h
+i
+.
+u
+t
+e
+h
+r
+T
+e
+h
+P
+s
+n
+i
+D
+s
+t
+o
+h
+E
+n
+a
+a
+-
+p
+t
+t
+s
+o
+p
+m
+t
+r
+h
+h
+o
+o
+e
+o
+a
+o
+l
+c
+t
+e
+d
+h
+h
+q
+a
+u
+i
+s
+t
+a
+s
+o
+t
+e
+l
+i
+p
+v
+u
+o
+a
+e
+t
+n
+r
+i
+r
+o
+t
+y
+i
+i
+n
+s
+c
+p
+s
+u
+s
+o
+l
+a
+a
+o
+i
+t
+n
+r
+r
+is
+l
+t
+y
+fi
+i
+i
+r
+e
+n
+b
+r
+d
+e
+e
+t
+g
+h
+n
+in
+u
+e
+e
+l
+fi
+a
+a
+d
+c
+r
+n
+o
+i a
+m
+d
+a
+l
+v
+o
+a
+f
+e
+m
+i
+o
+n
+r
+r
+a
+a
+,
+g
+i
+t
+a
+n
+h
+e
+d
+s
+d
+e
+-
+.
+To derive the weak form, the PDE is multiplied by a smooth test
+5.1.3. Entropycondition function,𝜓(𝑥),andintegratedoverthedomainΩ.Fortheconservation
+Entropy, a measure of disorder or randomness in a system, is a lawexpressedasEq.(8),theweakformiswrittenas:
+key concept in the analysis of shock waves. [54] introduced entropy
+(𝜕𝑢 )
+conditions as necessary constraints for obtaining physically admissi- +∇⋅𝑓(𝑢) 𝜓(𝑥)𝑑Ω=0, ∀𝜓(𝑥)∈Ω, (32)
+∫ 𝜕𝑡
+blesolutionstoquasilinearhyperbolicPDEsderivedfromconservation Ω
+laws.Influidflowsystems,theentropyconditionensurescompliance Usingintegrationbyparts,thedivergencetermistransferredtothe
+with the secondlawof thermodynamicsby requiringthat entropyin- testfunction,reducingthedifferentiabilityrequirementsforthesolution
+creases as particles cross a shock front, reflecting the irreversibility 𝑢(𝑥,𝑡):
+of the process [60]. The entropy conditions can be summarized as
+fo llows [27]:
+∫
+𝑢 𝜕
+𝜕
+𝜓
+𝑡
+𝑑Ω −
+∫
+𝑓 (𝑢) ⋅ ∇𝜓 𝑑Ω = 0, ∀𝜓(𝑥), (33)
+• Entropycondition:Onthedownstreamsideoftheshock(aheadof
+Ω Ω
+thefront),frontvelocitiesshouldbelessthanorequaltoboththe Thistransformationshiftsthesmoothnessrequirementfromtheso-
+shockvelocitiesandthevelocitiesontheupstreamsideoftheshock lution 𝑢(𝑥,𝑡) to the test function 𝜓(𝑥), making it possible to handle
+[70]. discontinuities in the solution. This property makes the weak formu-
+• VelocityConstraint:Raisedfromthefirstcondition,inatwo-phase lation well-suited for problems involving shocks or abrupt changes in
+displacementprocess,thewavevelocitiesmustdecreasesteadilyas solutionbehavior[6].
+upstreamsaturation(behindthefront)increases. InthecontextofPINNs,theweakformulationhasbeenintegrated
+intotheframeworktoformWeakPINNs(wPINNs)[12,19,107].Unlike
+TheseconditionshavebeenintegratedintoPINNsinseveralstudies,
+traditionalPINNs,whichenforcethestrongformofthePDE,wPINNs
+suchas[20,28,37,106],toconstrainphasevelocitiesbymodifyingthe
+leveragetheweakformtoenforceconstraints.Thisisparticularlyuseful
+fractionalflowprofileattheshockfront.Forexample,assumingthewa-
+forproblemswithdiscontinuities,suchasshockwavesinconservation
+tersaturationattheshockfrontisdeterminedusingtheWelgegraphical
+laws.
+method,thefractionalflowprofilealongthex-axiscanbemodifiedto
+Forexample,wPINNshavebeensuccessfullyappliedtosolvenon-
+restrictdisplacementtotheconvexhullofthefractionalflowcurve(for
+linear conservation laws like the Burgers’ equation [19]. Also, [12]
+𝑠 >𝑠 inFig.3):
+𝑤 𝑤𝑓 extended the wPINNs to other discontinuity problems, such as rarefac-
+𝑓̃ 𝑤 (𝑠 𝑤 ) =
+{
+𝑓
+𝑠
+𝑓
+𝑤
+(
+−
+𝑠
+(
+𝑤
+𝑠
+𝑠 𝑤
+𝑠 )
+𝑐
+) i
+i
+f
+f 𝑠
+𝑠
+𝑤𝑐
+>
+≤
+𝑠
+𝑠 ≤ 𝑠
+𝑤𝑠 (27)
+t
+c
+i
+a
+o
+p
+n
+a b
+w
+il
+a
+it
+v
+y
+e s
+o f
+a n
+w
+d
+P I
+c
+N
+o
+N
+m
+s
+p r
+i
+e
+n
+s s
+c
+i
+a
+b
+p
+le
+tu
+E
+ri
+u
+n
+l
+g
+e r
+e n
+eq
+tr
+u
+o
+a
+p
+t
+y
+io n
+so
+s.
+l u
+T
+ti
+h
+o
+e
+n s
+r
+,
+e
+w
+su
+h
+lt
+i
+s
+c h
+r e
+a
+p
+r
+o
+e
+r t
+c r
+t
+i
+h
+ti
+e
+-
+𝑤 𝑤 𝑤 𝑤𝑠 cal for ensuring the physical validity of the results. In these cases, the
+where, 𝑠
+𝑤 𝑠
+represents the water saturation at the shock front and is de- w
+nu
+e
+i
+a
+ti
+k
+e s
+f
+,
+or
+a
+m
+llo
+u
+w
+la
+i
+t
+n
+io
+g
+n
+f o
+a
+r
+id
+m
+s
+o
+i
+r
+n
+e
+a
+r
+d
+o
+d
+b
+r
+u
+e
+s
+s
+t
+s
+a
+in
+p
+g
+p r
+t
+o
+h
+x
+e
+i m
+ch
+a
+a
+ti
+l
+o
+le
+n
+n
+s
+g
+.
+e
+H
+s
+o
+p
+w
+o
+e
+se
+v
+d
+er
+b
+,
+y
+th
+d
+is
+is
+c
+c
+o
+o
+m
+nt
+e
+i
+s
+-
+termined from the fractional flow curve using the Welge rule [101].
+atthecostofincreasedcomputationalcomplexityduetotheneedfor
+SubstitutingthismodifiedfractionalflowintotheBuckley-Leverett(BL)
+numericalintegrationand the additionaloverheadof weak constraint
+equationgives:
+implementation[19]. Additionally,the applicationsremain limited to
+𝜕𝑠 𝑤 + 𝑢 𝜕𝑓̃ 𝑤 𝜕𝑠 𝑤 =0, (𝑖=𝑤,𝑛𝑤) (28) simple 1D proble ms, h ighlighting the nee d for further investig ation, e. g.,
+𝜕𝑡 𝜙𝜕𝑠 𝑤 𝜕𝑥 for 3D problems.
+Building on this, [20] proposed an alternative modification to the
+5.1.5. Locallylinearizedphysics-informedneuralnetworks
+fractionalflow:
+Liu et al. [58] proposes Locally Linearized PINNs to address bidi-
+𝑓̃
+𝑤
+(𝑠
+𝑤
+) =
+{
+𝑓
+𝜎
+𝑤
+𝑠 𝑤
+(𝑠
+,
+𝑤
+),
+i
+i
+f
+f
+𝑠
+𝑠
+𝑤
+𝑤 𝑐
+≥
+≤
+𝑠
+𝑠
+𝑤
+𝑤
+𝑓
+.
+< 𝑠 𝑤𝑓 , (29) r
+u
+fi
+e
+n
+r
+c
+s
+i
+t
+t
+d
+io
+i
+e
+r
+n
+m
+e
+a
+c
+p
+l
+t i
+l
+s
+o
+o
+h
+n
+y
+o
+a
+s
+c
+l
+a
+k
+e v
+s
+w
+h
+o
+a
+o
+lu
+v
+c
+e
+t
+k
+i o
+p
+w
+n
+r o
+a
+o
+v
+p
+f
+e
+a
+h
+g
+d
+a
+y
+e
+t
+p
+i
+t
+e
+o
+e
+r
+n
+c
+b
+t o
+o
+in
+r
+li c
+t
+P
+o
+I
+c
+N
+o
+id
+N
+n
+e
+s
+s
+n
+e
+,
+r
+t
+w
+i
+v
+f
+a
+y
+h
+t
+i
+i
+c
+d
+o
+h
+i
+n
+s c
+m
+l
+o
+a
+i
+n
+w
+s
+t
+a
+i
+s
+l
+n
+.
+i g
+u
+T
+n
+i
+h
+t
+s
+y
+e
+w
+r
+m
+e
+it
+g
+e
+h
+i
+t
+o
+h
+t
+n
+o
+h
+s
+d
+e
+,
+where,𝜎iscalculatedas:
+wherenonlinearPDEsaretransformedintolineartransportequations
+𝑓(𝑠 )−𝑓(𝑠 ) withwavespeedsgovernedbyRankine-Hugoniotconditions.Anequi-
+𝜎 = 𝑓 ′ (𝑠
+𝑤 𝑓
+) =
+𝑠
+𝑤
+𝑤
+𝑓
+𝑓
+− 𝑠
+𝑤𝑖
+𝑤𝑖 (30)
+l
+r
+i
+e
+b
+d
+r
+u
+iu
+c
+m
+es p
+fa
+r
+c
+e
+t
+d
+o
+i
+r
+c ti
+i
+o
+n
+n
+c
+e
+o
+r
+m
+ro
+p
+r
+r
+s
+e
+.
+s
+N
+si
+u
+o
+m
+n
+e
+r
+r
+e
+ic
+g
+a
+io
+l
+n
+re
+s
+s
+f
+u
+u
+lt
+r
+s
+th
+f
+e
+o
+r
+r R
+st
+i
+a
+e
+b
+m
+il
+a
+iz
+n
+e
+n
+s
+p
+t
+r
+r
+o
+a
+b
+i n
+le
+in
+m
+g
+s
+a
+a
+n
+n
+d
+d
+sho
+T
+ck
+hi
+f
+s
+r o
+a
+n
+p
+t
+p
+s
+ro
+[1
+a
+0
+ch
+6 ]
+h
+.
+a
+[
+s
+7 8
+a
+]
+ls
+h
+o
+a
+b
+v
+e
+e
+e
+s
+n
+u g
+e
+g
+x
+e
+te
+s
+n
+te
+d
+d
+ed
+u s
+t
+i
+o
+n g
+pr
+th
+ob
+e
+le
+e
+m
+nt
+s
+r o
+i
+p
+n
+y
+vo
+c
+l
+o
+v
+n
+in
+d
+g
+it i
+t
+o
+w
+n
+o
+s
+the Sod shock tube demons trate impro ved sho ck- capturing performa nce.
+torestrictthePINNssolutionsacrossshockwavesbydefiningasetof 5.1.6. Changeofvariables
+entropyfluxpairs,(𝜂(𝑢),𝑞(𝑢)),inwhichthebelowconditionisneededto Thechangeofvariablesisamathematicaltechniqueusedtotrans-
+besatisfied(apartfromotherconstraints): formaproblem’svariables,reducethecomplexityofPDEs,andenhance
+𝜕
+𝑡
+𝜂 + ∇ ⋅ 𝑞 ≤ 0 (31) s
+tr
+o
+a
+lu
+ns
+ti
+f
+o
+o
+n
+rm
+a
+i
+c
+n
+c
+g
+ur
+v
+a
+a
+c
+r
+y
+ia
+[
+b
+1
+le
+0
+s
+3]
+i
+.
+n t
+A
+o
+b
+m
+ba
+o
+s
+r
+i
+e
+a
+p
+n
+h
+d
+y
+A
+si
+n
+c
+d
+al
+e
+l
+r
+y
+se
+i
+n
+n fo
+[1
+rm
+]
+e
+d
+d
+em
+re
+o
+p
+n
+r
+s
+e
+t
+s
+r
+e
+a
+n
+te
+t
+d
+a ti
+t
+o
+h
+n
+a
+s
+t
+Thisconditionensuresthermodynamicconsistencyacrossshockfronts. canimprovetheaccuracyofPINNsandconvexifythelosslandscape,as
+Similarly,[45]appliedentropyconditions,incombinationwithother illustratedinFig.6.Thisapproachisparticularlyeffectiveinenhancing
+8
+
+===== PAGE 9 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+Fig.6.Acomparisonoftheimpactofchange-of-variablestechniqueinconvexifyingthelosslandscape[1].
+PINNs’performancewhendealingwithdiscontinuities,suchasrarefac- inEq.(12)canberewrittenas:
+tionwaves.Inthebenchmarksection,wealsoshowthepossibilityof
+usingthisapproachfortheproblemoftwo-phaseflowinporousmedia. R (𝑥,𝑡)∶=𝜆 (𝑥,𝑡)R (𝑥,𝑡), (36)
+GA-D 𝐺 𝐴 D
+5.2. Lossandtrainingmodificationmethods Theauthorsalsohighlightedthesignificantinfluenceofactivation
+functions on the overall performance of the calculations, noting that
+Loss and training modifications enhance PINNs’ capability to ad-
+certain functions may enhance or impede the training process. While
+dress discontinuitiesby introducingregularizationto the trainingloss
+theproposedmethodologyshowspromiseinaddressingthechallenges
+function.TechniquessuchasPINNs-WEandGA-PINNsadjustresidual
+posed by discontinuities in PINNs, the authors emphasized the need
+weightingincriticalregionstoimproveshockresolution.Advancedsam-
+for further research on automating hyperparameter selection to opti-
+pling strategies further refine focus on regions with complex solution
+mizeperformance.Thisincludesrefiningmethodstodynamicallyadjust
+dynamics. The following sections provide a detailed review of these
+keyparametersduringtrainingtoimproverobustnessandefficiencyin
+methods.
+handlingcomplexsolutions.
+5.2.1. Weighted-equationsPINNs(PINNs-WE)
+5.2.3. Advancedcollocationpointsampling
+InthismethodthatwasfirstproposedbyLiuetal.[59],thefocus
+Severalstudieshavedemonstratedthepositiveimpactofemploying
+wasonlocalmanipulationoftheresidualloss,sothatthehigh-gradient
+innovative collocation point sampling techniques on the generaliza-
+regionsgetlowerweights.Theweightingoftheresidualpointsisdone
+tionperformanceofPINNs[11,13,102,105].Varioussamplingstrategies
+bymultiplyingafactorthatisformulatedinawaythat,
+havebeenproposedinthiscontext,includinguniformsampling,random
+sampling,movingsampling[104],Sobolsequences,andresidual-based
+1
+𝜆 = (34) adaptiverefinementwithdistribution(RAR-D)[102],whichareamong
+𝑊 𝐸 1 + 𝛼 (|∇𝐮| − ∇𝐮)
+the most validated appro aches. A co mparison of va rious collo cation
+pointsamplingstrategiesisillustratedin Fig.7.Specifically,residual-
+where𝛼 istheadjustingfactor.Theaboveequationisoriginatedfrom
+basedadaptivesamplingstrategiesfocusthesampledpointsonregions
+theintuitivesensethattheshockappearswhen∇𝐮→±∞.Byapplying
+with higher optimization errors, which can be particularly useful for
+thismethod,thePINNs-WEapproacheffectivelyreducesthedistortion
+problemswithlocalizedcomplexitieslikeshocks[33,65].Whilemodi-
+ofthesolutioncausedbysharpgradientsordiscontinuities.Inanother
+fyingsamplingstrategiesalonemaynotcompletelyovercomethechal-
+study, [76] applied a similar approach (in combination with artificial
+lengesofaccuratelycapturingshockfronts,thesemethods—especially
+viscosity)toaddressdiscontinuitiesinproblemssuchastheSodshock
+when combined with other techniques, as discussed in [25]—can en-
+tube. They demonstrated the superiority of the PINNs-based method
+hancetheoverallperformanceofPINNsincomplexscenarios,suchas
+overtraditionalCFDmodelsintermsofsolutionaccuracy.However,this
+thoseinvolvingshockwavesorrarefactionwaves.
+improvementcameattheexpenseofsignificantlyhighercomputational
+costs.
+5.3. Architecturemodificationmethods
+5.2.2. Gradient-annihilatedPINNs(GA-PINNs) Architecture-basedmethodsfocusonenhancingtheflexibilityofthe
+A similar loss modification method was recommended by Ferrer- deeplearningmodelsusedasthebackboneforPINNsolvers.Thesetech-
+Sánchez et al. [25], called Gradient-Annihilated PINNs, in which the niquesaimtodevelopstrategiesthatimprovethenetworks’abilityto
+model learns to ignore the errors in the regions with high gradients. capturestrongnonlinearitiesinthesystemofequations.Althoughnu-
+TheauthorsapproachedsolvingtheshockwavesinRiemannproblems meroustechniquescanbeappliedtoequationswithrapidvaluechanges,
+(referred to as the Euler equation with a piecewise initialization). In this section focuses specifically on methods designed to enhance the
+thismethod,anadaptivemultiplierisdefinedwhichmodifiesthelocal performanceofPINNsinhandlingshockfronts.
+residualsofPDEs,i.e.,R (𝑥,𝑡),
+i nt
+5.3.1. Transformerbasedarchitecture
+∑
+𝐷
+1
+Inspired by the attention mechanisms introduced by Vaswani et al.
+𝜆 (𝑥,𝑡)∶= (35) [95],[97]proposedanarchitectureinwhichthePINNs’performance
+𝐺𝐴 𝑘=1 (1 + 𝛼 𝑘 |𝜕 𝑥 𝑢|)𝛽𝑘 impro ved a cross diffe ren t benchmark pr oblems . In this arc hitecture, the
+inputvariablesarepassedthroughtwotransformernetworks,𝑈 and𝑉,
+where 𝛼 and 𝛽 are the hyper-parameters of the multiplier 𝜆 (𝑥,𝑡), whichprojecttheinletvariablesintoahigh-dimensionalfeaturespace.
+𝑘 𝑘 𝐺 𝐴
+determiningtheimpactlevelofthemultiplier.Then,thePDEresidual Then,theoutputsofeachlatentlayerinthenetworksareupdatedviaa
+9
+
+===== PAGE 10 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+shallowwaterequationsusingPINNs.Amodifiedversionofusingatten-
+tionmechanismswasalsoemployedintheworkofRodriguez-Torradoet
+al.[86].Inasimilarstudy,[21]utilizedaskipconnectiontransformerto
+mitigatethegradientvanishingprobleminPINNswhensolvinganideal
+magnetohydrodynamicsproblem(Dai-Woodwardshocktubeproblem),
+whichischaracterizedbyvarioustypesofdiscontinuities.
+5.3.2. ExtendedPINNs(XPINNs)
+ExtendedPINNs(XPINNs)isatechniquethatproposesageneralized
+spacetimedomaindecompositionapproachforsolvingPDEsviaPINNs
+onarbitrarycomplex/largegeometrydomains[40].InXPINNs,thedo-
+ma inΩispa rtitionedinto𝑁 subdom ainssuc htha tΩ = ⋃𝑁𝐷 Ω. The
+𝐷 𝑖=1 𝑖
+lossfunctionfortheXPINNsisformulatedasthesumoflossesfromeach
+subdomain’s subnetwork, comprising boundary loss and residual loss,
+augmentedbyaninterfaceloss.Theinterfacelossisevaluatedatpoints
+ontheinterface𝜕Ω ∩𝜕Ω ,where𝑖,𝑗∈{1,2,…,𝑁 }and𝜕Ω ∩𝜕Ω ≠∅,
+to enfo rceconti nuit
+𝑖
+ybetw
+𝑗
+eensub n e tw ork s𝑖 an d𝑗
+𝐷
+.
+𝑖 𝑗
+Jagtapetal.[45]proposedtheapplicationofXPINNsforthesolu-
+tion of the inverse problems related to compressible supersonic flow,
+F
+in
+i
+g
+g .
+t h
+7
+e
+. A
+d i
+c
+st
+o
+r
+m
+ib
+p
+u
+a
+ti
+r
+o
+is
+n
+o n
+o f
+o
+5
+f
+0
+v
+0
+a r
+g
+i
+e
+o
+n
+u
+e
+s
+r
+c
+a
+o
+te
+ll
+d
+o c
+p
+a
+o
+t
+i
+i
+n
+o
+t
+n
+s
+p
+in
+o i
+t
+n
+h
+t
+e
+s a
+so
+m
+lu
+p
+t
+l
+i
+i
+o
+n
+n
+g s
+d
+t
+o
+r
+m
+at
+a
+eg
+in
+ie
+.
+s
+T
+,
+h
+il
+e
+l u
+in
+st
+i
+r
+t
+a
+ia
+t-
+l in pa ra llel w ith usin g other re levant t ech niques such a s adaptive a ctiva-
+domainpoints,correspondingto𝑡=0,areshowninred,whiletheinternalcol- tionfunctions[43],dynamicweights[97],andentropyconditions[30].
+locationpoints,wheretheresidualsofthePDEsystemarecalculated,areshown Supersonicflowsoftenexhibitvarioustypesofdiscontinuitiesintheso-
+inblue[25]. lution,includingobliqueshock,expansionwaves,andbowshockwaves.
+Thesediscontinuitiesposesignificantchallengesfortraditionalnumeri-
+calmethods,aswellasvanillaPINNs.Whilethepapershowspromising
+pointwisemultiplication,writtenas: resultsforspatiallystationaryshockinverseproblems,theapplication
+ofXPINNstodynamicallymovingshockproblemswouldrequirefurther
+𝐻(𝑘) =(1−𝐻(𝑘) )⊙𝑈+𝐻(𝑘) ⊙𝑉, 𝑘=1,…,𝐿 (37) researchanddevelopment.
+where 𝐻 𝑘 denotes the (𝑛×ℎ) latent matrix of MLP network at layer 𝑘, and 5.3.3. Fourier features
+⊙ denotes elementwise multiplication (see Fig. 9). The authors found Fourierfeatureshavebeenshowntoimprovetheflexibilityofneu-
+the applied modification improves the performance of PINNs because ralnetworkstomodelhigh-frequencyfunctionsbymappinginputsto
+oftwocharacteristics:1)itspecificallyaddressesthemultiplicativein- ahigher-dimensionalspaceviasinusoidaltransformations[92].Several
+teractions among various input dimensions, and 2) it strengthens the approaches to incorporating Fourier transformations into PINNs have
+hiddenstatesusingresidualconnections.Theauthorsalsoreportedthe beenproposedintheliterature,includingFourierfeatureembeddings
+improvementsintheperformanceofPINNsintermsofconvergencerate, [98]andFourierencoders/decoders[1].AFourierfeaturemapping𝛾is
+accuracy,andstability.Then,thetechniquewasappliedtocalculatethe definedasthetransformationofthelatentvariable𝑣via:
+problem of viscous flow in porous media with shock fronts by Diab et [
+c os(𝐁𝐯)
+]
+al.[20].Theyshowedthetransformer-baseddeeplearningtechnique, 𝛾(𝐯)= , (3.9)
+sin(𝐁𝐯)
+thesameasinEq.(37),canovercometheproblemofcapturingdiscon-
+tinuitiesintheBuckley-Leveretttypeproblem.Theapproachingeneral
+showedi mp rov ementsintheper forma nceofPIN Ns andneura lop erators
+where each entry in 𝐁 is sampled from a Gaussian distribution N (0, 𝜎 2 )
+and 𝜎 > 0 is the hyper-parameter of the method. This mapping helps
+in [7]. [57] integrated the attention mechanism into the Long Short-
+mitigate the smoothness (spectral) bias of standard neural networks,
+TermMemory(LSTM)modelingframeworktoaddressdiscontinuitiesin
+enhancing their capability to capture high-gradient regions in PDEs.
+Fig.8.ExamplesofusingPINNsforCusp-likeproblems.(a)Cusp-capturingPINNsappliedforsolvinganinterfaceproblemdefinedonanirregulardomain(cusp
+discontinuity)[94],(b)Solvinganellipticinterfaceproblemonahalf-sphere[56],(c)UsingPINNsforcapturingextremediscontinuitiesinproblemofflowin
+fracturedporousmedia[3].
+10
+
+===== PAGE 11 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+However, theoretically, there is no guarantee that these methods can
+capturetheinfinitegradientsinshockwaves.
+5.3.4. Relaxationneuralnetworks
+According to the approach proposed by Zhou and Ma [108], the
+use of composite relaxation neural networks can increase the accu-
+racyofPINNsincapturingshockfrontsbyintroducinglocalrelaxation
+approximators. In this approach, separate networks approximate the
+accumulation(𝑠 ),andflux(𝑓 (𝑠 ))intheconservationlaws.Forin-
+𝑤 𝑤 𝑤
+stance,for Eq.(6),wemaydefinetwodifferentneuralnetworks,i.e.,
+N 𝜃 (𝑠𝜃
+𝑤
+(𝐱, 𝑡)), and N 𝜃 (𝑓
+𝑤
+𝜃(𝐱, 𝑡)), in such a way that 𝑓
+𝑤
+(𝑠
+𝑤
+𝜃 ) = 𝑓
+𝑤
+𝜃 (𝑠
+𝑤
+). Then,
+weneedtosolvethefollowingsystemofequations,
+⎧ ⎪ 𝜕 𝜕 𝑠 𝑡 𝜃 𝑤 + 𝜙 𝑣𝜕 𝜕 𝑓 𝑥 𝑤 𝜃 = 0 (38)
+⎨ 𝑓𝜃 −𝑓 (𝑠𝜃)=0
+⎪ 𝑤 𝑤 𝑤
+⎩
+Fig.9.Aschematiccomparisonofthedifferentnetworkarchitecturesproposed
+Thisimpliesthataresidualterm,servingasadissipativecorrection,
+forimprovingthePINNsperformanceincapturingtheshockfrontsefficiently.
+mustbedefinedduringthetrainingprocesstoaccountforerrorsinthe
+localapproximationsoffractionalwatermobility,i.e.,
+R (𝑥,𝑡)=𝑓𝜃 −𝑓 (𝑠𝜃), (39)
+relax 𝑤 𝑤 𝑤 problemsofellipticinterfaceproblems.Thismethodworksbyexplicitly
+definingdiscontinuitiesthroughsolutiondecomposition(𝑢=𝑢 +𝑢 ),
+The proposed technique was demonstrated for different problems
+avoiding thenetwork’ss trugglew ithhigh -gradientvalues ac ro ss
+𝐼 1
+the d
+𝐼2
+i s-
+suchastheEulerequations,andshallowwaterequations,andBurgers’
+continuityinterface.Similarly,[3]employedadomaindecomposition
+equation.ZhouandZheng[108]alsoreportedthatthemethodcanbe
+approachtomodelflowinfracturedporousmedia.Byseparatelysolv-
+usedincombinationwithothershockmanagementtechniques.
+ingthePDEsinthelow-frequency(rock)andhigh-frequency(fracture)
+domains,themethodavoidsspectralbiasarounddiscontinuities(frac-
+5.3.5. LagrangianPINNs(LPINNs)
+tures),enablingPINNstobettercapturethesolutioninbothdomains.
+Mojganietal.[73]introducedLagrangianPINNs(LPINNs)toaddress
+Inanothermethod,[90]recommendedaugmentingthenetwork𝑢 (𝑥,𝑡)
+failure modes in vanilla PINNs in problems involving transport phenom-
+wi thanau xiliaryv ariab le𝑧(𝑥,𝑡),formi nganansatz ne twork𝑢 (𝑥
+𝜃
+, 𝑡,𝑧 ).
+ena. LPINNs reformulate the problem in the Lagrangian framework, i.e.,
+Here ,𝑧r epresents theaugm ente d dimensio n,a ndthe Rankine- H
+𝜃
+u go n iot
+(𝜉,𝑡)—insteadoftheEulerianframework,i.e.,(𝑥,𝑡),invanillaPINNs—to
+conditionisimplicitlyenforced(e.g.,viaaHeavisidestepfunction).In
+align the causality of the problem more carefully. In the Lagrangian
+a recent study, [91] proposed augmenting the neural network 𝑢 (𝐱,𝑡)
+formulation, the PDE is redefined using characteristic curves. The
+w ith an auxilia ry v ariable 𝑧(𝐱 ,𝑡), yielding the ansat z 𝑢 (𝐱,𝑡,𝑧 ).
+𝜃
+The
+characteristic curves are defined by the ODE:
+varia ble 𝑧 parame terizes th e au gm ented dim ens ion, im pl
+𝜃
+ic itl y en forc-
+𝑑𝐗 ing the Rankine-Hugoniot condition (e.g., through a Heaviside-like
+𝑑𝑡
+= 𝐯(𝐗,𝑡), 𝐗(𝑡
+0
+) = 𝐱
+0
+, (40)
+rep resen tation)tohandled iscontinuit ies.
+where𝐗(𝑡;𝐱 ,𝑡 )denotesthepositionofaparticleattime𝑡startingfrom
+𝐱
+0
+at t ime 𝑡
+0
+0
+. A
+0
+schemat ic o f the arc hi te cture of LP INN s compar ed to
+5.3.
+I
+7
+n
+.
+s
+A
+ev
+ct
+e
+iv
+ra
+a
+l
+ti
+w
+on
+o r
+fu
+k
+n
+s,
+ct
+o
+io
+p
+n
+ti
+s
+malselectionofactivationfunctionshasbeen
+vanilla-PINNsisillustratedinFig.9.Theauthorsfoundthatthemoving
+showntoimprovetheoverallperformanceofPINNsinreducingboth
+discontinuitiesintheEuleriandomaingeneratecausalityissues,while
+approximation and generalization errors [2,16,41]. For instance, [42,
+LPINNssolvethisproblembyaligningtheneuralnetwork’sarchitecture
+43,46] introduced adaptive activation functions, which incorporate a
+withthenaturalcausalityofthesystem.Inthisapproach,twoparallel
+trainableparametertodynamicallyadjustthenonlinearityoftheacti-
+n
+ab
+et
+le
+w
+s
+o
+,
+r
+a
+k
+n
+s
+d
+a r
+t
+e
+h e
+d e
+o
+s
+t
+i
+h
+g
+e
+n
+r
+e d
+o n
+in
+e
+w
+(𝑁
+h
+𝑥
+ic
+)
+h
+i s
+o n
+re
+e
+s
+(
+p
+𝑁
+on
+𝑢
+)
+s i
+i
+b
+s
+l
+r
+e
+e s
+f
+p
+or
+o n
+th
+si
+e
+b l
+s
+e
+p
+f
+a
+o
+t
+r
+ia
+t
+l
+h
+c
+e
+o
+s
+o
+ta
+rd
+te
+in
+v
+a
+a
+t
+r
+e
+i
+s
+-
+t
+v
+r
+a
+a
+t
+i
+i
+n
+o
+i
+n
+n g
+fu
+p
+n
+r
+c
+o
+t
+c
+io
+e
+n
+ss .
+an
+T
+d
+h i
+o
+s
+v
+a
+e
+p
+ra
+p
+l
+r
+l
+o
+r
+a
+e
+c
+p
+h
+re
+a
+s
+l
+e
+lo
+n
+w
+ta
+s
+bi
+t
+l
+h
+it
+e
+y
+n
+o
+e
+f
+t w
+th
+o
+e
+r k
+ne
+t
+t
+o
+w
+m
+or
+o
+k
+d i
+d
+f
+u
+y
+r
+t
+in
+h
+g
+e
+t
+d
+h
+e
+e
+-
+ofthesystem.Theproposedmethodseemstoimprovetheperformance
+greeofnonlinearitybasedonthecomplexityoftheproblem,enabling
+ofPINNsinsolvingaseriesofchallengingexamples,suchastheviscous
+better adaptation to challenging features such as sharp gradients or
+Burgersequationandconvection-diffusion.
+discontinuities. Their results—for instance, in the case of the Burgers
+T
+s
+o
+5
+te
+t
+f
+.
+o
+r
+r
+3
+u
+f
+v
+a
+.
+T
+a
+6
+c
+e
+d
+c
+s
+t
+.
+l
+d
+e
+u
+e
+o
+C
+n
+r
+r
+c
+p
+e
+e
+g
+u
+i
+s
+t
+r
+s
+y
+s
+o
+d
+p
+e
+b
+e
+t
+t
+a
+c
+h
+s
+l
+a
+t
+e
+i
+e
+a
+g
+p
+m
+l
+t
+d
+n
+.
+t
+h
+u
+s
+i
+e
+e
+[
+s
+r
+d
+c
+9
+(
+in
+s
+o
+fl
+4
+t
+t
+g
+n
+u
+a
+]
+o
+P
+t
+t
+i
+i
+i
+d
+p
+c
+I
+n
+c
+N
+r
+a
+u
+o
+i
+p
+d
+N
+n
+o
+p
+t
+i
+t
+s
+u
+s
+u
+o
+e
+c
+s
+r
+s
+r
+o
+e
+e
+f
+p
+a
+n
+d
+r
+b
+c
+t
+e
+i
+e
+o
+s
+h
+n
+,
+s
+t
+a
+u
+h
+u
+t
+n
+i
+r
+h
+t
+d
+e
+d
+y
+e
+l
+i
+)
+a
+i
+s
+n
+a
+n
+c
+u
+u
+g
+o
+d
+s
+t
+n
+i
+h
+t
+d
+n
+t
+h
+o
+i
+i
+g
+n
+s
+e
+r
+c
+s
+u
+P
+d
+o
+i
+I
+e
+e
+n
+t
+N
+i
+r
+m
+t
+e
+i
+N
+i
+v
+s
+n
+p
+s
+a
+u
+l
+a
+t
+o
+i
+w
+n
+i
+t
+y
+v
+i
+d
+i
+e
+e
+e
+t
+d
+s
+h
+c
+d
+u
+i
+i
+t
+a
+s
+n
+w
+s
+c
+p
+s
+o
+o
+S
+s
+p
+n
+t
+e
+s
+(
+o
+t
+c
+e
+i
+F
+k
+n
+i
+p
+i
+a
+e
+g
+u
+a
+l
+s
+.
+i
+i
+r
+t
+z
+a
+8
+i
+i
+e
+e
+n
+t
+)
+d
+e
+s
+-
+.
+s
+a
+a
+i
+e
+t
+m
+h
+o
+q
+c
+c
+e
+l
+c
+t
+u
+p
+u
+i
+u
+a
+v
+r
+t
+t
+r
+o
+r
+t
+a
+i
+a
+o
+i
+a
+v
+t
+o
+c
+n
+i
+i
+e
+o
+n
+n
+y
+.
+n
+—
+i
+t
+n
+i
+h
+n
+g
+d
+f
+e
+u
+e
+c
+d
+n
+m
+o
+n
+y
+c
+m
+e
+n
+o
+t
+t
+i
+a
+n
+p
+w
+o
+m
+s
+l
+n
+o
+e
+t
+s
+r
+i
+x
+r
+c
+a
+k
+s
+h
+t
+p
+’
+e
+s
+a
+r
+b
+d
+v
+o
+y
+a
+e
+b
+t
+b
+h
+a
+l
+i
+e
+b
+a
+c
+l
+m
+i
+t
+e
+h
+t
+e
+y
+a
+i
+s
+e
+n
+d
+.
+v
+t
+a
+I
+o
+i
+e
+n
+p
+n
+m
+t
+g
+h
+v
+i v
+p
+a
+a
+f
+e
+l
+n
+a
+r
+o
+i
+s
+d
+a
+o
+y
+t
+c
+l
+e
+u
+e
+e
+t
+r
+d
+s
+i v
+s
+c
+o
+a
+h
+a
+o
+t
+t
+a
+s
+n
+h
+i
+r
+o
+v
+e
+p
+a
+n
+r
+e
+n
+r
+f
+d
+s
+g
+u
+t
+e
+i
+e
+u
+n
+s
+ff
+n
+c
+d
+c
+e
+o
+c
+t
+i
+c
+i
+e
+e
+n
+o
+t
+s
+t
+i
+n
+a
+,
+i
+v
+n
+s
+n
+s
+e
+u
+u
+d
+c
+i
+a
+c
+s
+t
+i
+t
+h
+n
+i
+m
+r
+e
+a
+e
+s
+a
+p
+t
+n
+s
+e
+r
+i
+h
+o
+n
+g
+[
+a
+v
+y
+5
+n
+t
+i
+9
+n
+h
+c
+t
+]
+o
+g
+e
+e
+,
+networks: one for pressure (handling function discontinuity) and an-
+otherforvelocity(handlingderivativediscontinuity).Eachsub-network 5.3.8. Morearchitectures
+utilizes an augmented feature, where a level-set (𝐼) function encodes Inrecentyears,severalstudieshaveintroducedalternativearchitec-
+the position and/or properties of the domain (Fig. 9). This approach turesthatdirectlyorindirectlycanenhancetheperformanceofPINNs
+allows the PINNs to maintain the physical properties of the solution, forstiffPDEs.Forinstance,domaindecomposition-basedmethods,such
+effectively capturing the discontinuous and cusp-like behaviors at the asFinite-BasisPINNs(FBPINNs)introducedbyMoseleyetal.[74]and
+interface,thusofferinganalternativetotraditionalgrid-basedmethods, Conservative PINNs (CPINNs) introduced by Jagtap et al. [44], can
+such as the immersed interface method, while achieving comparable potentially improve PINNs’ performance in capturing high-frequency
+accuracy.Later,[56]expandedthemethodologytothemorecomplex components of solutions. Other architectures, like Binary PINNs [61],
+11
+
+===== PAGE 12 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+Fig.10.ExamplesofapplyingPINNstotheproblemswithdiscontinuities.(a)SolutionofPINNs-WEmodelfora2DRiemannproblem[59];(b)UsingWENO-PINNs
+tosolvenon-linearEulerequation(gasdynamics),(c)UsinganLSTMnetworkarchitecturetocapturethediscontinuitiesinatwo-dimensionaldam-breakproblem
+usingaHyperbolicPDE[57],(d)PINNsappliedtosolvetheexpansionwaveproblem(rarefactionwave),usingXPINNsdomaindecompositionapproach[45].
+Table3 PINNs face in minimizing errors in the frontal region, as shown
+Systempropertiesinthebenchmarkingcasestudy. inFig.11b.
+Table4presentsacomparisonofseveralshockmanagementmeth-
+Property Value Property Value
+ods for addressing the shock front problem in the BL equation, along
+𝜙(-) 0.10 𝑘max 1.0
+𝑟𝑤 withtheirrespectivecomputationaltimes.Inthevanilla-PINNsmodel,
+𝑘
+𝑛 𝑤
+(𝑚2 ) 1
+2
+e
+.0
+-16 𝑘
+𝑛 𝑛
+m
+𝑟𝑛 𝑤
+a
+𝑤
+x 1
+2
+.
+.
+0
+0 a full y-con nected neu ral network wit h a tanh ac tiva tion function w as em-
+𝜇
+𝑠 𝑤
+𝑤
+𝑐
+,𝜇 𝑛 𝑤(cP) 1
+0
+.
+.
+0
+0
+, 1.0 I
+𝑠
+F
+𝑛𝑤
+T
+𝑟
+(𝑁∕𝑚) 0
+0
+.
+.
+0
+0
+0 p
+an
+lo
+d
+y
+4
+ed
+0
+.
+n
+T
+e
+h
+u
+e
+ro
+n
+n
+e
+s
+t
+p
+w
+e
+o
+r
+r
+l
+k
+a y
+a
+e
+r
+r
+c h
+(w
+ite
+id
+c
+t
+t
+h
+u
+)
+r
+.
+e
+F
+c
+o
+o
+r
+n
+t
+s
+h
+is
+e
+t e
+co
+d
+l l
+o
+o
+f
+c a
+4
+t i
+h
+o
+i
+n
+d d
+p
+e
+o
+n
+in
+l
+t
+a
+s
+y
+,
+e
+a
+r
+C
+s
+a
+(
+r
+d
+t
+e
+e
+p
+si
+t
+a
+h
+n
+)
+gridstrategywasapplied,utilizing100pointsinthetemporaldimension
+and200pointsinthespatialdimension.Themodelwastrainedusing
+andPhysics-InformedGenerativeAdversarialNetworks(PIGANs)[63]
+the Adam optimizer with a learning rate of 1 × 10 −4 . For the other cases,
+thevanilla-PINNsmodelchangedaccordingly.Inallthecases,hyperpa-
+mayalsoprovebeneficialinsimilarcontexts(Fig.10).
+rametertestingwasperformedtomakesurethebestpossiblesolutions
+areobtained.
+6. Benchmarking It is clear that none of the architecture-basedtechniquescould re-
+coverthesolutionwithdesiredaccuracy,with𝑠 meanabsoluteerror
+In this section, we compare the performance of the introduced ap-
+(MAE ) of around 0.2. Howeve r, it looks like p
+𝑤
+h ysics-b ased me thods
+proaches across different levels of complexity in the underlying PDE.
+could give reliable solutions, reducing the generalization error to a
+We begin with the Buckley-Leverett (BL) equation (constant flow ve-
+reliable value (with an 𝑠 MAE of around 0.02). Similarly, the loss
+locity), as a special case of the two-phase flow equations. Then, we
+regulari zation techni que s
+𝑤
+c oulds olv ethesh ockissu e,withac cept able
+focusontheperformanceofPINNsforthecoupled1Dtwo-phaseflow
+generalizationerrors.Theadaptivesamplingofcollocationpoints(RAR-
+equationsystemofequations(constantpressuredrop).Toevaluatedif-
+D), aimed at increasing the density of points in regions with higher
+ferentstrategies,weselectedarangeoftechniquesfromeachofthethree
+residuals,wasalsoineffectiveinresolvingtheissue,asdemonstratedin
+categoriesforacomprehensiveevaluation.Asummaryoftheproperties
+Fig.15.Additionally,thecalculationoftotalvariation(TV),asshown
+ofthesystemunderstudyisshowninTable3.
+in Fig. 12(a), demonstrates that the vanilla-PINNs model adheres to
+the expected behavior of TV in the propagation of water saturation.
+6.1. Two-phase1Dfloodinginporousmediaatconstantinjectionrate:the
+Specifically, the TV remains either constant or decreases over time,
+buckley-Leverettproblem
+asrequired,withtheexceptionofnegligibledeviationsduringtheini-
+In this section, we evaluated various shock management strate- tialstagesoftheflow.ThisindicatesthatincorporatingTVconstraints
+gies to address the challenge of capturing the two-phase front in the wouldnotcontributetoreducingcomputationalerrorsinthiscontext.
+Buckley–Leverett (BL) equation, i.e., Eq. (7). Table 3 presents the ap- Although methods such as adaptive activation functions and Fourier
+pliedsystemproperties.Here,theconstantinjectionvelocityof1m/s transformationscontributedtoimprovingnetworkflexibility,theydid
+was assumed. Although the BL equation is a simplified version of the notresolvetheissueofinfinitegradientsatthefronts.
+Eq.(6),theissueofexplodinggradientsremainsasignificantchallenge. The results confirm the relative advantages of physics-based and
+Previousstudieshavedemonstratedthatvanilla-PINNsstruggletosolve training-basedmethodsforimprovingtheperformanceofPINNsinmod-
+thisproblem,asillustratedinFig.11(a)[27,28].WhilethePINNssolu- elingtheproblemswithshockfronts.Inthenextsection,thisstudywill
+tioncanaccuratelycapturethesaturationdistributionbehindthefront, be extended to the full form of the PDE governing two-phase flow in
+it fails to do so at the front itself. Consequently, the predicted trend porousmedia,whichinvolvescoupledconservationlawequationsfor
+ofaveragesaturation(𝑠̄ )isalsoinaccurate,leadingtosignificanter- both wetting and non-wetting phases. These equations are more sim-
+ro rs in the mass-bala nce
+𝑤
+o f the s ystem. The residual tr end along the ilar t o the fo rms commonly so lved in real-w orld applic atio ns suc h as
+x-coordinateexhibitssignificantoscillations,indicatingthedifficulties reservoirsimulators.
+12
+
+===== PAGE 13 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+Fig.11.TheperformanceofPINNsinsolvingtheBuckley-Leverettequationofflowwithdifferentartificialviscositycoefficients.AstandardCartesiancollocation
+pointsamplingstrategyhasbeenused,with100pointsintemporaland200pointsinspatialcoordinates;(a)Thefrontofwatersaturationatthedifferenttimes,(b)
+theresidualofPDEatthedifferenttimes.
+Table4
+Acomparisonoftheperformanceofdifferentmethodsforforwardsimulationof
+Buckley-LeveretttypePDE.Themethodswiththelowesterrorsinthepredicted
+𝑠 trendarehighlighted.
+𝑤
+Group Method Run-time(ms/ep.) 𝐿 𝑡 (MAE) 𝑠 𝑤(MAE)
+VanillaPINNs – 15.8 5.6e+01 0.23
+Physics-Based Artificialviscosity 29.3 7.1e+0 0.02
+Entropy 23.2 1.2e+0 0.007
+Training WENO 21.8 4.1e+0 0.028
+RAR-D 18.1 1.5e+3 0.23
+Architecture Attention 32.9 3.9e-1 0.18
+AdaptiveAF 18.7 7.8e+0 0.22
+FFT 19.8 1.6e+2 0.20
+Fig.13.Theaccuracyofvanilla-PINNsinsolvingthecoupledproblemof1D
+two-phaseflowinporousmedia,inconstantpressureboundaryconditions.The
+solutionisrepeatedforanensembleofrandominitializations.
+Buckley-Leverettproblem,asitinvolvessolvingtwodistinctPDEssimul-
+taneously,eachgovernedbytwostatevariables.Weemployedthesame
+systempropertiesasdescribedintheprevioussection(Table3),except
+thatinsteadofconstantinjectionrate,constantinlet/outletpressuresof
+400/200psiwereused.Also,distinctneuralnetworkswereutilizedto
+model the state variables of the system, specifically for water satura-
+Fig.12.ThetrendofchangesinTVversustimeforVanilla-PINNsmodel,inthe
+tion(𝑠 )andnon-wettingphasepressure(𝑝 ).Forthecasesotherthan
+solution of (a) BL-type PDE and (b) 1D two-phase flow PDE.
+Vani lla
+𝑤
+- P INN s,themodels were changed ac
+𝑛
+c
+𝑤
+o rd ing ly.
+As visualized in Fig. 13, the application of vanilla-PINNs to this
+problemyieldssuboptimalresults,wherePINNsfailtocapturetheex-
+pectedshockfronts,acrucialaspectoftwo-phaseflowdynamics.The
+6.2. Two-phase1Dfloodingatconstantpressuredrop
+PINNs solution smears out the sharp gradients at the fronts, leading
+ThissectionaddressestheperformanceofPINNsinsolvingtheprob- tosignificanterrorsinthepredictionandanearlypredictionofwater
+lemoftwo-phaseflowinporousmediawithconstantpressuredrop(Eq. breakthrough(thiscanalsobeseeninthecalculatedTV,inFig.12(b),in
+(6)),whichrequiresacoupledsolutionofPDEsgoverningbothphases. whichtheTVvaluestartstoreducequickly).However,afterthebreak-
+Thecomplexityofthisproblemliesinaccuratelycapturingthedynamics through point—where the shock front disappears—the local error in
+ofshockfrontsandbreakthroughbehaviorintheflow.Thelossland- thesolutionbecomesacceptable,indicatingthatvanilla-PINNscanper-
+scapeofthisproblemisexpectedtobemorecomplexthanthatofthe formreasonablywellinpost-shockconditions.Toaddressthelimitations
+13
+
+===== PAGE 14 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+Table5
+Acomparisonoftheperformanceofdifferentmethodsforforwardsimulationof1Dtwo-phaseflowPDE.
+Group Method Run-time (ms/ep.) 𝐿 𝑡 (MAE) RF (MAE) 𝑠 𝑤(MAE)
+VanillaPINNs – 77.25 3.0e+01 0.027 0.080
+Physics-Based ArtificialViscosity 94.4 5.1e+01 0.029 0.055
+Entropy 78.4 3.8e+01 0.029 0.072
+Training WENO 79.1 5.2e+01 0.030 0.068
+RAR-D 90.2 6.0e+01 0.027 0.079
+Architecture Attention 89.1 2.8e+01 0.020 0.064
+Relaxation 61.4 6.88e+01 0.017 0.093
+AdaptiveAF 89.6 2.97e+01 0.020 0.074
+FFT 86.1 2.45e+01 0.028 0.061
+Fig.14.Asensitivityanalysisontheimpactofapplyingartificialviscositywithdifferent𝜖 valuesontheaccuracyoftheobtainedsolutions,forboth𝑠 andRF
+𝑖 𝑤
+parameters.(a)Buckley-Leverett,(b)1DCoupledPDEs.
+Fig.15.Avisualizationoftheperformanceofresidualbasedadaptivecollocationpointrefinement[102]appliedtobothbenchmarkproblems,(a)thedistribution
+ofPDEresiduals,(b)theadditionalcollocationpointschosenbasedontheRAR-Dstrategy,(c)thefinalsolutionofPINNs.
+ofvanilla-PINNsincapturingshockfronts,severalimprovementswere acceptable accuracy. However, certain approaches, such as the addi-
+tested.Table5presentsabenchmarkcomparisonoftheaccuracyofso- tionofanartificialviscosityterm(seeFig.14forthesensitivitytothe
+lutionsachievedbythesetechniques.Eachmethodisevaluatedbased coefficientvalues)ortheuseoftheWENO(WeightedEssentiallyNon-
+onitsabilitytoresolvetheshockfrontanditsoverallperformancein Oscillatory)technique,demonstrateaslightreductionintheerrorlevels
+solving the 1D two-phase flow problem. The results indicate that the forthecalculatedwatersaturation(𝑠 ),whichistheparameterofpri-
+𝑤
+appliedtechniquesstruggletoeffectivelycapturetheshockfrontwith maryinterest.Thesemethodsshowpromiseinimprovingthesolution
+14
+
+===== PAGE 15 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+accuracy,particularlyinmitigatingerrorsassociatedwithshockfront • Thechallengesposedbythedimensionality,nonlinearity,hy-
+resolution. perbolicity, and multiscale structure of the governing PDEs
+significantlyhindertheeffectivenessofcurrentshock-capturing
+strategiesinPINNs.Whileexistingapproachesperformadequately
+7. Discussionandconclusions
+onreducedoridealizedformulations,theirrobustnessandaccuracy
+Inthisreviewpaper,wesurveyedvariousapproachesproposedfor maydegradeinreal-worldPDEs.
+addressingdiscontinuousPDEs(e.g.,shock-waves)inPhysics-Informed
+Neural Network (PINN)-based solutions. In addition, for some of the At the end, like traditional numerical methods, PINNs face chal-
+mostcommonapproaches,weappliedbenchmarkstudiestoevaluatethe lenges when dealing with discontinuities in PDEs. While significant
+performanceofthesemethodsintwodifferentcasesoftwo-phaseflowin improvementshavebeenmadeinnumericalmethodsoverthepastfew
+porousmedia,whichincludetwolevelsofcomplexityintheunderlying decades,PINNsarestillintheirearlystagesofdevelopment.Manytech-
+PDEs..TheliteraturereviewandbenchmarkstudyshowedthatVanilla niques used for shock modeling in PINNs, such as artificial viscosity
+PINNs struggle to accurately capture shock phenomena, leading to or WENO methods, were originally developed for traditional numeri-
+significantmassconservationerrors.Byreviewingtheliterature,wecat- calmethods.However,thenatureoferrorsaroundshockfrontsdiffers
+egorizedtheproposedshockmanagementtechniquesintothreeprimary betweenthetwo:PINNstendtosmearoutshockfronts,whereasnumer-
+groups:(1)physics-basedmodifications,(2)lossfunctionandtraining ical methods often exhibit oscillations near these fronts. Recognising
+modifications,and(3)architecturemodifications.Thebenchmarkstudy thesedifferencesiscrucialforfosteringknowledgeexchangebetween
+demonstrated varying levels of effectiveness among these methods in thetwofields.Movingforward,insightsandadvancementsfromeither
+addressing discontinuities, highlighting their respective strengths and familyof methodscan contributetothe refinementof shockmanage-
+limitations. menttechniques,ultimatelyenhancingtherobustnessandaccuracyof
+Physics-based techniques, such as incorporating artificial viscosity PINNs.
+terms or using weak formulations (e.g., wPINNs), modify the govern- Inconclusion,whilesignificantprogresshasbeenmadeinimprov-
+ingPDEstoreducetheirsusceptibilitytoshock-relatedissues(infinite ingPINNs’abilitytohandlediscontinuities,challengesremaininscaling
+gradients).Thesemethodssmoothdiscontinuitiesandmitigatetheef- these methods to complex, high-dimensionalsystems. Future research
+fectsofinfinitegradients,improvingnumericalstabilityandaccuracy. shouldfocusonaddressingthecurseofdimensionality,improvingcom-
+However,theycomewithincreasedcomputationalcosts,particularlyin putational efficiency, and validating these techniques in real-world
+high-dimensionalsystems,andtheireffectivenessincomplex,real-world applications.Bybridgingthegapbetweentraditionalnumericalmeth-
+problemsremainsunproven.Although,inthecaseofPINNs,thesetech- odsandPINNs,wecanunlocktheirfullpotentialtosolvethecomplex
+niqueshaveshownpromiseinsimplerPDEsliketheBuckley-Leverett PDEswithdiscontinuities.
+(BL)equation,ourfindingsindicatetheystruggletohandlefullycoupled
+two-phaseflowequationseffectively.
+7.1. Futuredirections
+Lossfunctionandtrainingmodificationtechniquesfocusonimprov-
+ingtheoptimizationprocesstohandleshocksanddiscontinuitiesbetter Lookingahead,futureresearchcouldbenefitfromadeeperexplo-
+by overlooking the high-gradient zones. Techniques such as residual rationofhybridmethodologiesthatcombinemultipletechniques—for
+weighting, gradient annihilation, and adaptive collocation point sam- example,integratingweakformulationswithadaptivearchitecturesor
+pling redistribute computational effort to more/less critical regions, residual-basedadaptivesampling—tofurtherenhancePINNs’stability
+reducingerrorsnearshocks.However,thesemethodsrequirecarefulhy- andprecisioninaddressingcomplexshockdynamics.Additionally,em-
+perparametertuningandoftenstrugglewithaccurateshockpositioning beddingdomain-specificconstraintsandadvancingreal-timeadaptive
+incomplexscenarios.Despitethesechallenges,theyarecomputation- strategiesmaysignificantlyextendPINNs’potentialtohigh-dimensional
+allyefficientandrelativelystraightforwardtoimplement,makingthem orhighlynonlinearscenarios.Automatedparametertuningalsoholds
+suitableforavarietyofproblems. promiseforreducingcomputationaloverhead,acceleratingthedeploy-
+Architecture-basedtechniques,suchasdomaindecomposition(e.g., mentofPINNsinreal-worldsimulations,anddecision-makingprocesses.
+XPINNs),attentionmechanisms,andFourierfeatureembeddings,aim Multilevel or multiscale frameworks (e.g., multilevel FBPINNs)
+to improve the neural network’s ability to handle high gradients and may further enhance resolution in regions of high local complexity.
+quasi-discontinuities. Although these methods improve flexibility and Enhancing the adaptability of the proposed approaches—particularly
+mitigate issues like spectral bias, they fail to fully resolve challenges in recognising the formation of shocks and dynamically allocating
+suchasinfinitegradients.Additionally,theaddedcomputationalover- or adjusting computational resources through modifications in the
+head limits their scalability to high-dimensional problems. Domain physicsformulation,lossfunction,and/ornetworkarchitecture—could
+decompositionapproachesareeffectiveforstaticdiscontinuitiesbutface significantly improve their effectiveness. For instance, many existing
+significant challenges when applied to dynamic (e.g., spatiotemporal) techniquesrely on hard-coded meta-parameters,which limit their ap-
+discontinuities. plicabilityandeaseofuseinmoregeneralordiversescenarios.
+Ourreviewhighlightsseveralkeypoints: From a broader perspective, moving toward hybrid methods that
+combine data-driven models with classical numerical schemes could
+• VanillaPINNsareinadequateforhandlingdiscontinuities,but enhancerobustnessandcomputationalefficiency.Forexample,[49]in-
+significant progress has been made through physics-based, loss troduced a Deep Smoothness WENO method, where neural networks
+function,andarchitecture-basedmodifications.Theseadvancements learnsmoothnessindicatorsinWENOschemesfortwo-dimensionalhy-
+have enabled PINNs to better capture sharp features and reduce perbolicconservationlaws.Suchmethodsexemplifyhowdeeplearning
+errors. can complement rather than replace traditionalsolvers, providing en-
+• Physics-based modifications improve stability and accuracy of hanced accuracy in regions with strong gradients or discontinuities.
+PINNs but come with increased computational costs and limited Similarly, using differentiable computations (as a backbone theory of
+scalabilityforcomplexsystems. PINNs) with numerical techniques, such as mixed PINNs [34] or dis-
+• Lossfunctionmodificationsenhanceoptimizationbutrequirecare- cretelossterms[47,88],offersapromisingroutetointegratingproven
+fultuningandstrugglewithshockpositioningincomplexproblems. numerical strategies within physics-informed frameworks, especially
+• Architecture-based techniques improve the network’s ability to for handling shock-front complexities. In addition, a greater focus on
+handlehighgradientsbutintroducecomputationaloverheadandfail physics-informedoperatorlearningmodels[17]mayyieldmorereliable
+tofullyresolveinfinitegradients. andgeneralizablesolutions.
+15
+
+===== PAGE 16 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+Mostimportantly,futureeffortsshouldprioritizescalingsuchmod- therelativepermeabilityfunctioncanbedeterminedusingtheequation
+elstohigher-dimensionalproblemswithmoreintricatelosslandscapes, below,
+whereconventionalPINNframeworksstillfacenotablelimitations.
+𝑘
+𝑟𝑖
+= 𝑘 𝑚
+𝑟𝑖
+𝑎𝑥𝑆
+𝑖
+𝑛𝑖 (44)
+CRediTauthorshipcontributionstatement
+Jass em Abbas i: Writing – original draft, Visualization, s
+w
+a
+h
+tu
+e
+r
+r
+a
+e
+t i
+𝑘
+o
+𝑚
+𝑟
+n
+𝑖
+𝑎𝑥
+e x
+is
+p o
+t
+n
+h
+e
+e
+n
+p
+t.
+h
+A
+as
+ls
+e
+o
+m
+,𝑆
+ax
+i
+i
+s
+m
+t
+u
+h
+m
+e m
+re
+o
+l
+b
+a
+i
+t
+l
+i
+e
+ve
+p h
+p
+a
+e
+s
+r
+e
+m
+s
+e
+a
+a
+t
+b
+u
+i
+r
+l
+a
+it
+t
+y
+io
+a
+n
+n
+,
+d 𝑛
+𝑖
+is the
+𝑖
+Methodology,Investigation,Formalanalysis,Conceptualization.Ameya
+𝑠 −𝑠
+D
+Be
+.
+n
+J a
+M
+gt
+o
+a
+s
+p
+e
+:
+l e
+W
+y
+r
+:
+it
+W
+in
+r
+g
+it i
+–
+n
+r
+g
+e v
+–
+i e
+r
+w
+ev i
+&
+e w
+ed
+&
+it i
+e
+n
+d
+g
+i
+,
+t
+S
+in
+u
+g
+p
+,
+e
+S
+rv
+u
+i
+p
+s
+e
+io
+r
+n
+vi
+,
+s
+C
+io
+o
+n
+n
+,
+c
+M
+ep
+e
+t
+t
+u
+h
+a
+o
+li
+d
+z
+o
+a
+l
+t
+o
+io
+g
+n
+y.
+. 𝑆
+𝑖
+=
+1 − 𝑠
+𝑖
+𝑛 𝑤 𝑟 −
+𝑤𝑐
+𝑠 𝑤𝑐
+; (45)
+Aksel Hiorth: Writing – review & editing, Supervision, Project ad-
+minist ration,M ethodolo gy .PålØ ste bøAnde rsen:Writing –revie w&
+where 𝑠
+𝑤𝑐
+and 𝑠
+𝑛𝑤𝑟
+are connate wetting phase saturation, and irreducible
+non-wettingphasesaturation,respectively.
+editing, Supervision, Resources, Project administration, Methodology,
+Fundingacquisition,Conceptualization.
+AppendixB. Two-phase1Dfloodinginporousmediaatconstant
+injectionrate:thebuckley-Leverettproblem
+Declarationofcompetinginterest
+Basedonthesameassumptionsasabove,BuckleyandLeverett(BL)
+The authors declare that they have no known competing financial
+[22]combinedthephaseequationsinEq.(41),andeliminatedthepres-
+interestsorpersonalrelationshipsthatcouldhaveappearedtoinfluence
+the work re ported in this paper.
+s
+c
+d
+u
+a
+it
+r
+n
+i
+e
+o
+b
+v
+n
+e
+a
+s
+r
+s
+𝜕
+i
+h
+a
+𝑣
+o
+b
+w
+le
+=
+n
+b
+0
+y
+to
+(
+i
+i
+n
+n
+b
+t
+s
+e
+r
+t
+o
+e
+u
+d
+a
+n
+u
+d
+i
+c
+f
+o
+o
+in
+f
+r
+g
+m
+c o
+t
+,
+h
+n
+𝜕
+e
+s
+𝑥
+t
+t
+𝑣
+a
+o
+𝑡
+n
+ta
+t
+=
+l
+p
+D
+0
+re
+)
+a
+.
+s
+r
+s
+c
+A
+u
+y
+t
+r
+v
+e
+c
+e
+o
+d
+l
+n
+o
+ro
+s
+c
+t
+p
+i
+a
+t
+)
+y
+n
+,
+t
+𝑣
+t h
+𝑡
+r a
+e
+=
+t
+n
+e
+𝑣
+u
+𝑤
+i
+m
+n
++
+j
+b
+e
+𝑣
+c
+e
+𝑛
+t
+r
+𝑤
+io
+o
+(
+n
+f
+w
+s
+h
+c
+t
+o
+a
+ic
+n
+t
+h
+e
+-
+Acknowledgments
+variabl es
+𝑡
+i
+𝑡
+sre d ucedto one (𝑠 )an dwecan expres sth eflowe qu ation
+𝑤
+Abbasi,Andersen,andHiorthacknowledgetheResearchCouncilof as:
+Norway and the industry partners of NCS2030 (RCN project number
+331644) for thei rsupport. Abbasia nd Andersen exten dtheirg ratitude
+𝜕𝑠
+𝑤 +
+𝑣
+𝑡
+𝑑𝑓
+𝑤
+𝜕𝑠
+𝑤 =0, (𝑖=𝑤,𝑛𝑤) (46)
+𝜕𝑡 𝜙 𝑑𝑠 𝜕𝑥
+totheResearchCouncilofNorwayforfundingthe“Pisces-AI:Physics- 𝑤
+InformedAIforSubsurfaceCharacterizationExperiments”project(RCN where𝑓 (𝑠 )isthefractionalflowfunctionofthewettingphase,defined
+projectnu m ber 354776). as
+𝑤 𝑤
+𝑣 𝜆
+A
+pr
+p
+e
+p
+s
+e
+s
+n
+u
+d
+re
+ix
+d
+A
+ro
+.
+p
+Two-phase 1D flooding in porous media at constant 𝑓
+𝑤
+=
+𝑣 𝑤 +
+𝑤
+𝑣 𝑛𝑤
+=
+𝜆 𝑤 +
+𝑤
+𝜆 𝑛𝑤
+(47)
+To arrive at the classic problem describing flooding to displace a TheEq.(46)ishyperbolic,producingwave-likesolutionsthatinclude
+fluidfroma1Dporousmedium,welimitthenumberofphasestotwo: theformationofashockfrontfollowedbyararefactionwavebehind
+a
+th
+ss
+e
+u
+i
+m
+nv
+e
+a
+d
+d
+t
+in
+o
+g
+b
+p
+e
+h
+n
+a
+o
+se
+n
+,
+- w
+as
+e
+s
+t
+u
+ti
+m
+ng
+e d
+( 𝑛
+to
+𝑤 )
+b
+.
+e
+W
+w
+e
+e t
+a
+ti
+s
+n
+su
+g
+m
+(𝑤
+e
+)
+t
+,
+h
+a
+e
+n
+d
+d
+o
+t
+m
+he
+a i
+i
+n
+n v
+t
+a
+o
+d
+b
+e
+e
+d
+h
+p
+o
+h
+m
+as
+o
+e
+-
+, t
+w
+h
+h
+e
+i c
+fr
+h
+o
+t
+n
+h
+t
+e
+. T
+sh
+h
+o
+e
+c
+s
+k
+h
+f
+o
+r
+c
+o
+k
+n t
+e
+a
+x
+p
+te
+p
+n
+e
+d
+a
+s
+r s
+b
+)
+e
+a
+t
+n
+w
+d
+e e
+th
+n
+e
+a
+i n
+sa
+it
+t
+i
+u
+a
+r
+l
+a
+s
+t
+a
+i
+t
+o
+u
+n
+r a
+𝑠
+t
+𝑤
+io
+𝑠
+n
+(t
+𝑠
+h
+𝑤
+e
+𝑖 .
+s
+T
+at
+h
+u
+e
+r a
+m
+ti
+e
+o
+t
+n
+h o
+a
+d
+t
+geneous,withconstantporosity(𝜙)andpermeability(𝐾),andconsider ofcharacteristicsprovidesthepositionofeachwatersaturationlocated
+thefluidstobeincompressible.Consideringthesystemtobehorizontal, behindthefront:
+gravitycanbeeliminatedandfinallywenotethatcapillarypressureis
+settoz eroo nl argescales (e.g. ,interw ell dista nces of100’st o1000m ), 𝑥=
+𝑣
+𝑡
+𝑑𝑓
+𝑤 𝑡 (48)
+𝜙 𝑑𝑠
+suchthat𝑝 =𝑝 .Themassconservationequations,aftereliminating 𝑤
+𝑤 𝑛𝑤
+twovariableswiththeconstraints,simplifyto: The saturation profile 𝑠 (𝑥) is identical for the two systems Eq.
+𝑤
+(41) and Eq. (46) when the same amount of water has been injected.
+⎧
+⎪
+⎨
+⎪ ⎩
+𝜙
+𝜙
+𝜕
+𝜕
+𝜕
+𝑠
+(1
+𝑡
+𝑤
+−
+𝜕𝑡
+𝑠
+−
+𝑤 )
+𝜇
+𝐾
+−
+𝑤 𝑑
+𝜇
+𝑑
+𝐾
+𝑥
+𝑛 𝑤
+(
+𝑑
+𝑘
+𝑑
+𝑥
+𝑟𝑤 (
+𝑑
+𝑘
+𝑑
+𝑝
+𝑟
+𝑛
+𝑥
+𝑛
+𝑤
+𝑤
+)
+𝑑
+𝑑
+𝑝
+=
+𝑛
+𝑥
+𝑤
+0
+)
+,
+= 0,
+𝑥 ∈ Ω (41) t
+t
+H
+i
+i
+o
+m
+o
+n
+w
+e
+s
+,
+e
+i
+v
+w
+m
+e
+h
+u
+r
+i
+,
+l
+l
+t
+e
+i
+a
+n
+n
+i n
+e
+th
+o
+t
+e
+u
+h
+s
+e
+fi
+l y
+r
+s
+s
+e
+t
+t
+c
+o
+o
+s
+d
+y
+n
+e
+s
+d
+t
+t
+e
+e
+s
+r
+m
+y
+m
+s t
+w
+i
+e
+n
+m
+e
+e
+,
+t
+n
+h
+t
+e
+h
+e
+e
+e
+d
+a m
+a
+t
+m
+o
+o u
+o
+so
+n
+u
+l
+t
+n
+v
+o
+t
+e
+f
+o
+f
+w
+f
+o
+a
+w
+r
+t
+a
+p
+e
+t
+r
+r
+e
+e
+i
+r
+n
+s s
+j
+i
+u
+e
+n
+c
+r
+j
+e
+e
+te
+c
+a
+d
+te
+n
+a
+d
+d
+t
+f
+a
+s
+o
+a
+g
+l
+t
+l
+i
+u
+o
+v
+r
+w
+e
+a
+n
+s
+-
+directlyfromtherateandtimeandthesaturationprofilecanbesolved
+Theseequationsmustbesolvedsimultaneouslyasacoupledsystem independently.
+o
+b
+v
+t
+𝑠
+a
+o
+o
+𝑤
+r
+a
+u
+f
+o
+e
+,
+r
+u
+t
+c
+i
+w
+n
+i
+l
+a
+n
+𝑠
+a
+e
+it
+e
+p
+𝑤
+i
+d
+t
+b
+a
+t
+t
+l
+l
+a
+t
+(
+u
+,
+e
+a
+i
+r
+𝑥
+n
+s
+r
+n
+w
+i
+e
+e
+g
+d
+o
+e
+=
+s
+t
+f
+.
+p
+𝑝
+h
+s
+t
+h
+𝑛
+e
+o
+𝐿
+h
+𝑤
+a
+l
+e
+)
+i
+v
+.
+s
+n
+e
+e
+s
+A
+d
+t
+y
+e
+r
+a
+s
+i
+s
+r
+i
+n
+s
+t
+v
+-
+u
+w
+e
+j
+d
+e
+e
+m
+m
+e
+a
+n
+c
+p
+t
+t
+i
+e
+i
+n
+a
+e
+b
+o
+r
+r
+n
+g
+y
+n
+e
+d
+fl
+a
+a
+e
+𝑥
+a
+o
+n
+n
+,
+t
+o
+c
+c
+i
+a
+d
+t
+o
+n
+i
+n
+h
+i
+e
+n
+i
+n
+d
+e
+t
+s
+s
+i
+g
+t
+a
+b
+𝑡
+i
+a
+,
+n
+l
+c
+e
+n
+a
+a
+l
+t
+c
+t
+e
+w
+n
+s
+o
+t
+e
+d
+p
+n
+e
+(
+r
+d
+e
+w
+t
+𝑥
+e
+n
+h
+i
+s
+i
+t
+e
+t
+i
+s
+=
+t
+h
+o
+u
+h
+d
+n
+r
+e
+b
+0
+e
+e
+)
+(
+p
+o
+p
+,
+I
+d
+u
+e
+h
+C
+f
+n
+i
+n
+a
+)
+r
+ff
+d
+s
+d
+e
+w
+e
+e
+e
+e
+a
+r
+s
+n
+r
+h
+e
+.
+p
+y
+t
+e
+n
+T
+r
+r
+(
+c
+c
+o
+h
+s
+e
+e
+o
+d
+t
+e
+a
+n
+𝑠
+u
+b
+i
+t
+𝑤
+d
+c
+n
+e
+e
+(
+i
+t
+d
+)
+t
+t
+𝑥
+i
+w
+i
+o
+e
+v
+,
+o
+p
+n
+𝑡
+a
+e
+n
+e
+r
+e
+=
+s
+a
+i
+n
+n
+a
+t
+(
+d
+0
+b
+B
+t
+e
+t
+)
+l
+h
+h
+C
+n
+e
+=
+e
+e
+s
+)
+t
+s
+𝑠
+a
+t
+m
+t
+a
+h
+t
+𝑤
+n
+r
+n
+e
+e
+𝑖
+c
+a
+.
+t
+g
+A
+e
+t
+i
+h
+T
+e
+n
+e
+a
+o
+n
+s
+d
+o
+i
+n
+d
+t
+e
+t
+i
+d
+m
+i
+d
+a
+d
+m
+n
+e
+l
+v
+e
+i
+t
+e
+-
+w
+e
+F
+t
+e
+a
+t
+e
+l
+i
+r
+h
+a
+n
+o
+g
+r
+m
+t
+m
+o
+a
+c
+.
+e
+i
+l
+d
+i
+3
+r
+t
+i
+y
+n
+n
+y
+.
+t
+[
+s
+e
+e
+i
+1
+a
+c
+T
+c
+s
+t
+t
+o
+0
+a
+h
+h
+u
+t
+n
+1
+l
+e
+h
+e
+r
+t
+]
+g
+a
+e
+i
+,
+s
+s
+r
+n
+t
+a
+s
+h
+a
+b
+i
+u
+o
+h
+t
+p
+o
+a
+u
+i
+n
+o
+h
+s
+t
+c
+r
+y
+c
+e
+k
+i
+p
+a
+k
+c
+d
+(
+t
+o
+a
+s
+b
+i
+f
+i
+o
+a
+o
+l
+r
+e
+n
+t
+n
+o
+n
+a
+t
+t
+u
+w
+n
+p
+t
+r
+t
+i
+t
+h
+p
+o
+n
+a
+e
+s
+e
+r
+t
+e
+t
+a
+i
+f
+o
+n
+h
+o
+r
+R
+t
+a
+o
+u
+e
+n
+t
+a
+c
+h
+n
+r
+n
+h
+f
+𝑠
+a
+e
+t
+r
+k
+𝑤
+t
+a
+t
+f
+o
+i
+i
+o
+𝑠
+c
+r
+o
+n
+f
+,
+t
+o
+n
+e
+s
+i
+t
+t
+n
+o
+o
+-
+h
+h
+b
+H
+t
+n
+l
+e
+e
+y
+v
+a
+a
+u
+i
+n
+c
+l
+d
+s
+g
+n
+h
+o
+d
+fl
+r
+o
+g
+a
+o
+n
+o
+n
+c
+w
+c
+E
+d
+o
+w
+i
+k
+o
+i
+q
+n
+i
+t
+n
+t
+.
+c
+i
+t
+w
+o
+g
+i
+c
+u
+(
+n
+n
+7
+a
+o
+r
+a
+u
+v
+s
+v
+)
+n
+t
+o
+e
+e
+d
+i
+o
+a
+u
+s
+,
+i
+n
+f
+i
+t
+s
+a
+t
+s
+g
+i
+m
+h
+s
+s
+o
+e
+e
+o
+e
+n
+d
+a
+n
+q
+l
+s
+s
+e
+W
+u
+t
+u
+.
+s
+m
+t
+f
+a
+T
+i
+r
+e
+b
+l
+o
+o
+o
+l
+h
+a
+g
+n
+n
+t
+m
+i
+l
+o
+e
+s
+)
+-
+-
+resultinthefollowingequation:
+𝑝(𝑥=0,𝑡)=𝑝 , 𝑠 (𝑥=0,𝑡)=𝑠 , (42)
+inlet 𝑤 𝑤 ,inlet 𝑑𝑓 𝑤|
+| =
+𝑓 𝑤 (𝑠 𝑤 𝑓 ) − 𝑓 𝑤 (𝑠 𝑤𝑖 )
+(49)
+𝑑𝑠 | 𝑠 −𝑠
+𝑤 | 𝑠𝑤 =𝑠𝑤 𝑠 𝑤𝑠 𝑤𝑖
+𝑝(𝑥=𝐿,𝑡)=𝑝 , (43)
+o utlet
+Dataavailability
+visc
+W
+ou
+it
+s
+h
+m
+ca
+u
+p
+lt
+i
+i
+l
+p
+la
+h
+r
+a
+y
+s e
+an
+fl
+d
+o
+g
+w
+ra
+i
+v
+n
+it
+p
+a
+o
+ti
+r
+o
+o
+n
+u
+a
+s
+l
+m
+fo
+e
+rc
+d
+e
+ia
+s
+.
+ig
+T
+n
+h
+o
+e
+re
+in
+d
+j
+,
+e
+t
+c
+h
+t
+e
+io
+r
+n
+es
+r
+u
+a
+l
+t
+t
+e
+re
+w
+p
+i
+r
+l
+e
+l
+s
+v
+e
+a
+n
+r
+t
+y
+s Data will be made available upon request.
+withtimeaccordingtohowthemobilityinthesystemchanges.Here,the References
+wettingphasedisplacesthenon-wettingphase,formingasharpinterface
+[1] J.Abbasi,O.Andersen,Simulationandpredictionofcountercurrentspontaneous
+betweenthetwophasesaspartofthesolution.Thisinterfaceappearsas
+ashockw ave ,com monly k nown a sas hockfron t.Int heabove equation s,
+i
+h
+m
+tt
+b
+p
+i
+s
+b
+:/
+it
+/
+i
+d
+o
+o
+n
+i .
+a
+o
+t
+r g
+ea
+/1
+rl
+0
+y
+. 1
+a
+0
+n
+2
+d
+1
+l
+/
+a
+a
+t
+c
+e
+s
+t
+.e
+im
+ne
+e
+r g
+u
+y
+si
+f
+n
+u
+g
+e ls
+p
+.
+h
+3
+y
+c
+s
+0
+i
+2
+c
+2
+s-
+7
+in
+1
+f
+.
+ormed neural networks, (2023)
+16
+
+===== PAGE 17 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+[2] J.Abbasi,P.OstebøAndersen,Physicalactivationfunctions(PAFS):anapproach [27] C.G.Fraces,H.Tchelepi,Physicsinformeddeeplearningforflowandtransport
+for more efficient induction of Physics into physics-informed neural networks inporousmedia,in:SPEReservoirSimulationSymposiumProceedings,Oct2021,
+(PINNS),Neurocomputing608(Dec2024)128352.ISSN0925-2312,https://doi. https://doi.org/10.2118/203934-MS.
+org/10.1016/J.NEUCOM.2024.128352. [28] O.Fuks,H.A.Tchelepi,Limitationsofphysicsinformedmachinelearningfornon-
+[3] J. Abbasi, B. Moseley, T. Kurotori, A.D. Jagtap, A.R. Kovscek, A. Hiorth, P. lineartwo-phasetransportinporousmedia,J.Mach.Learn.Model.Comput.1(1)
+ØstebøAndersen,History-matchingofimbibitionflowinfracturedporousme- (2020)19–37,www.begellhouse.com.
+dia Using Physics-Informed Neural Networks (PINNs), Comput. Methods Appl. [29] V.G.Datta,Progressinshockwave/boundarylayerinteractions,Prog.Aerosp.
+Mech.Eng.437(2025)117784.https://www.sciencedirect.com/science/article/ Sci.72(Jan2015)80–99.ISSN0376-0421.https://doi.org/10.1016/J.PAEROSCI.
+pii/S0045782525000568. 2014.09.002.
+[4] J. Albright, M. Shashkov, Locally adaptive artificial viscosity strategies for la- [30] E.Godlewski,P.-A.Raviart,Numericalapproximationofhyperbolicsystemsof
+grangianhydrodynamics,Comput.Fluids205(Jun2020)104580.ISSN0045-7930, conservationlaws118(1996)https://doi.org/10.1007/978-1-4612-0713-9.http:
+https://doi.org/10.1016/J.COMPFLUID.2020.104580. //link.springer.com/10.1007/978-1-4612-0713-9.
+[5] M.M. Almajid,M.O. Abu-Al-Saud,Predictionof porousmedia fluid flow using [31] S.K.Godunov,I.Bohachevsky,Finitedifferencemethodfornumericalcomputation
+Physicsinformedneuralnetworks,J.Pet.Sci.Eng.208(Jan2022)109205.ISSN ofdiscontinuoussolutionsoftheequationsoffluiddynamics.https://hal.science/
+0920-4105,https://doi.org/10.1016/J.PETROL.2021.109205. hal-01620642.
+[6] V.R.Ambati,O.Bokhove,Space–timediscontinuousgalerkindiscretizationofro- [32] D. Vaughan Griffiths, I.M. Smith, Numerical methods for engineers, Numer.
+tatingshallowwaterequations,J.Comput.Phys.225(2)(Aug2007)1233–1261. Methods Eng. (Jun 2006) https://doi.org/10.1201/9781420010244. https:
+ISSN0021-9991,https://doi.org/10.1016/J.JCP.2007.01.036. //www.taylorfrancis.com/books/mono/10.1201/9781420010244/numerical-
+[7] S.J.Anagnostopoulos,J.D.Toscano,N.Stergiopulos,G.E.Karniadakis,Residual- methods-engineers-vaughan-griffiths-smith.
+based attention in physics-informed neural networks, Comput. Methods Appl. [33] J.M.Hanna,J.V.Aguado,S.Comas-Cardona,R.Askri,D.Borzacchiello,Residual-
+Mech.Eng.421(Mar2024)116805.ISSN0045-7825,https://doi.org/10.1016/ basedadaptivityfortwo-phaseflowsimulationinporousmediausingphysics-
+J.CMA.2024.116805. informedneuralnetworks,Comput.MethodsAppl.Mech.Eng.396(Jun2022)
+[8] J.Bear,DynamicsofFluidsinPorousMedia,CourierCorporation,2013.ISBN 115100.ISSN0045-7825.https://doi.org/10.1016/J.CMA.2022.115100.
+0486131807. [34] A.Harandi,A.Moeineddin,M.Kaliske,S.Reese,S.Rezaei,Mixedformulationof
+[9] U.Braga-Neto,Characteristics-informedneuralnetworksforforwardandinverse physics-informedneuralnetworksforthermo-mechanicallycoupledsystemsand
+hyperbolicproblems,Dec2022.https://arxiv.org/abs/2212.14012v2. heterogeneousdomains,Int.J.Numer.MethodsEng.125(4)(Feb2023)https:
+[10] M.H.Carpenter,J.H.Casper,Computationalconsiderationsforthesimulationof //doi.org/10.1002/nme.7388.http://arxiv.org/abs/2302.04954.
+discontinuousflows,(1998)63–78,https://doi.org/10.1007/978-94-011-5169-6_ [35] A.Harten,Highresolutionschemesforhyperbolicconservationlaws,J.Comput.
+4.https://link.springer.com/chapter/10.1007/978-94-011-5169-6_4. Phys.49(3)(Mar1983)357–393.ISSN0021-9991.https://doi.org/10.1016/0021-
+[11] A.Celaya,D.Fuentes,B.Riviere,anadaptivecollocationpointstrategyforPhysics 9991(83)90136-5
+informedneuralnetworksviatheQRdiscreteempiricalinterpolationmethod,Jan [36] H. Lijun, X. Wang, A shock-stable numerical scheme accurate for contact dis-
+2025.https://arxiv.org/pdf/2501.07700v2. continuities: applications to 3D compressible flows, Commun. Nonlinear Sci.
+[12] A.Chaumet,J.Giesselmann,ImprovingweakPINNSforhyperbolicconservation Numer.Simul.128(Jan2024)107602.ISSN1007-5704.https://doi.org/10.1016/
+laws:dualnormcomputation,boundaryconditionsandsystems,SMAIJ.Comput. J.CNSNS.2023.107602.
+Math.10(2024)373–401.ISSN24268399.https://doi.org/10.5802/SMAI-JCM. [37] A.J.Huang,S.Agarwal,U.Lab,Onthelimitationsofphysics-informeddeeplearn-
+116/. ing:illustrationsusingfirstorderhyperbolicconservationlaw-basedtrafficflow
+[13] X.Chen,J.Cen,Q.Zou,AdaptivetrajectoriessamplingforsolvingPDESwithdeep modelsapreprint.
+learningmethods,Appl.Math.Comput.481(Nov2024)128928.ISSN0096-3003. [38] F.Huang,Y.Wang,T.Yang,FluiddynamiclimittotheRIEMANNsolutionsof
+https://doi.org/10.1016/J.AMC.2024.128928. Eulerequations:i.superpositionofrarefactionwavesandcontactdiscontinuity3
+[14] D.A.Cogswell,M.L.Szulczewski,Simulationofincompressibletwo-phaseflowin (4)(2010)685–728,https://doi.org/10.3934/krm.2010.3.685.
+porousmediawithlargetimesteps,J.Comput.Phys.345(Sep2017)856–865.ISSN [39] W.Huang,Y.X.Ren,T.Guohua,Y.Xianxu,C.Jianqiang,anadaptiveartificial
+0021-9991.https://doi.org/10.1016/J.JCP.2017.06.007. viscositymethodforquinticsplinereconstructionscheme,Comput.Fluids240
+[15] E.J.R.Coutinho,M.Dall’aqua,L.McClenny,M.Zhong,U.Braga-Neto,E.Gildin, (May 2022) 105435. ISSN 0045-7930. https://doi.org/10.1016/J.COMPFLUID.
+Physics-informedneuralnetworkswithadaptivelocalizedartificialviscosity,J. 2022.105435.
+Comput.Phys.489(Sep2023)112265.ISSN0021-9991.https://doi.org/10.1016/ [40] A.D. Jagtap, G.E. Karniadakis, Extended physics-informed neural networks
+J.JCP.2023.112265. (xpinns): a generalized space-time domain decomposition based deep learning
+[16] T.DeRyck,S.Mishra,Erroranalysisforphysics-informedneuralnetworks(PINNS) frameworkfornonlinearpartialdifferentialequations,Commun.Comput.Phys.28
+approximatingKolmogorovPDES,Adv.Comput.Math.48(6)(Dec2022)1–40. (5)(Nov2020).2002–2041.ISSN19917120.https://doi.org/10.4208/CICP.OA-
+ISSN15729044.https://doi.org/10.1007/S10444-022-09985-9/METRICS.https: 2020-0164.
+//link.springer.com/article/10.1007/s10444-022-09985-9. [41] A.D. Jagtap, G.E. Karniadakis, How important are activation functions in re-
+[17] T.DeRyck,S.Mishra,Numericalanalysisofphysics-informedneuralnetworksand gression and classification? a survey, performance comparison, and future
+relatedmodelsinphysics-informedmachinelearning,(2024). directions,J.Mach.Learn.Model.Comput.4(1)(2023).21–75.ISSN2689-3967.
+[18] T.DeRyck,A.D.Jagtap,S.Mishra,Errorestimatesforphysics-informedneural https://doi.org/10.1615/JMACHLEARNMODELCOMPUT.2023047367. https:
+networksapproximatingthenavier–stokesequations,IMAJ.Numer.Anal.44(1) //www.dl.begellhouse.com/journals/558048804a15188a,01cca90e1b73210a,
+(2024)83–119. 665860ae3e324171.html.
+[19] T.DeRyck,S.Mishra,R.Molinaro,WPINNS:weakPhysicsinformedneuralnet- [42] A.D.Jagtap,K.Kawaguchi,G.E.Karniadakis,Locallyadaptiveactivationfunctions
+worksforapproximatingentropysolutionsofhyperbolicconservationlaws62(2) withsloperecoveryfordeepandphysics-informedneuralnetworks,in:Proceedings
+(Mar2024).811–841.ISSN00361429.https://doi.org/10.1137/22M1522504. oftheRoyalSocietyA,vol.476,2020(2239):20200334.
+[20] W. Diab, O. Chaabi, W. Zhang, M. Arif, S. Alkobaisi, M.A. Kobaisi, [43] A.D.Jagtap,K.Kawaguchi,G.E.Karniadakis,Adaptiveactivationfunctionsaccel-
+Data-free and data-efficient physics-informed neural network approaches to erateconvergenceindeepandphysics-informedneuralnetworks,J.Comput.Phys.
+solve the buckley–leverett problem, Energies 15 (21) (Oct 2022) 7864. 404(2020)109136.
+ISSN1996-1073.https://doi.org/10.3390/EN15217864.https://www.mdpi.com/ [44] A.D.Jagtap,E.Kharazmi,G.E.Karniadakis,Conservativephysics-informedneural
+1996-1073/15/21/7864/htm. networksondiscretedomainsforconservationlaws:applicationstoforwardand
+[21] G.Dong,SolvingmagnetohydrodynamicsequationsbaseonimprovedPINNS,in: inverseproblems,Comput.MethodsAppl.Mech.Eng.365(June2020)113028.
+20239thInternationalConferenceonControlScienceandSystemsEngineering, ISSN0045-7825.https://doi.org/10.1016/J.CMA.2020.113028.
+ICCSSE 2023, 2023, pp. 141–145, https://doi.org/10.1109/ICCSSE59359.2023. [45] A.D.Jagtap,Z.Mao,N.Adams,G.E.Karniadakis,Physics-informedneuralnetworks
+10244930. forinverseproblemsinsupersonicflows,J.Comput.Phys.466(Oct2022)111402.
+[22] S.E.B.By,M.C.Leverett,M.Aime,Mechanismoffluiddisplacementinsands,Trans. ISSN0021-9991.https://doi.org/10.1016/J.JCP.2022.111402.
+AIME146(1)(Dec1942).107–116.ISSN0081-1696.https://doi.org/10.2118/ [46] A.D.Jagtap,Y.Shin,K.Kawaguchi,G.E.Karniadakis,DeepKroneckerneuralnet-
+942107-G. works:ageneralframeworkforneuralnetworkswithadaptiveactivationfunctions,
+[23] E.Ezzatneshan,H.Vaseghnia,Simulationofcollapsingcavitationbubblesinvar- Neurocomputing468(2022)165–180.
+iousliquidsbylatticeboltzmannmodelcoupledwiththeRedlich-Kwong-Soave [47] P.Karnakov,S.Litvinov,P.Koumoutsakos,Optimizingadiscreteloss(ODIL)to
+equationofstate,Phys.Rev.E102(5)(2020)11.ISSN24700053.https://doi.org/ solveforwardandinverseproblemsforpartialdifferentialequationsusingmachine
+10.1103/PHYSREVE.102.053309/FIGURES/18/MEDIUM. learningtools,PNASNexus3(1)(May2022)https://doi.org/10.1093/pnasnexus/
+[24] A.Ferrer-Sánchez,J.D.Martín-Guerrero,R.R.DeAustri,A.Torres-Forné,A.T.Es, pgae005,http://arxiv.org/abs/2205.04611.
+J.A.Font,G.-A.Pinns,forsolvingriemannproblems:applicationtorelativistic [48] T.Kodama,A.G.Doukas,M.R.Hamblin,Shockwave-mediatedmoleculardelivery
+hydrodynamicsapreprint,(2023). intocells,Biochim.Biophys.ActaMol.CellRes.1542(1–3)(Jan2002).186–194.
+[25] A.Ferrer-Sánchez,J.D.Martín-Guerrero,R.R.deAustri-Bazan,A.Torres-Forné, ISSN0167-4889.https://doi.org/10.1016/S0167-4889(01)00177-X.
+J.A.Font,Gradient-annihilatedPINNSforsolvingriemannproblems:application [49] T.Kossaczká,A.D.Jagtap,M.Ehrhardt,Deepsmoothnessweightedessentially
+torelativistichydrodynamics,Comput.MethodsAppl.Mech.Eng.424(May2024) non-oscillatory method for two-dimensional hyperbolic conservation laws: a
+116906.ISSN0045-7825.https://doi.org/10.1016/J.CMA.2024.116906. deep learning approach for learning smoothness indicators, Phys. Fluids. 36
+[26] N.Fleischmann,S.Adami,N.A.Adams,Ashock-stablemodificationoftheHLLC (3)(Mar2024).ISSN10897666.https://doi.org/10.1063/5.0199322/3268290.
+Riemannsolverwithreducednumericaldissipation,J.Comput.Phys.423(Dec /aip/pof/article/36/3/036603/3268290/Deep-smoothness-weighted-essentially-
+2020)109762.ISSN0021-9991.https://doi.org/10.1016/J.JCP.2020.109762. non.
+17
+
+===== PAGE 18 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+[50] A.S.Krishnapriyan,A.Gholami,S.Zhe,R.M.Kirby,M.W.Mahoney,Characterizing [75] J.C.Muccino,W.G.Gray,L.A.Ferrand,Towardanimprovedunderstandingof
+possible failure modes in physics-informed neural networks. Adv. Neural Inf. multiphaseflowinporousmedia,Rev.Geophys.36(3)(1998)401–422.ISSN
+Process.Syst.32(Sep2021)26548–26560.ISSN10495258.https://arxiv.org/abs/ 87551209.https://doi.org/10.1029/98RG00878.
+2109.01050v2. [76] G.S.K.ArunGovindNeelan,V.Paramanantham,Physics-informedneuralnetworks
+[51] P. Kundu, I. Cohen, D. Dowling, Fluid mechanics, Fluid Mech. (2012) https: andhigher-orderhigh-resolutionmethodsforresolvingdiscontinuitiesandshocks:
+//doi.org/10.1016/C2009-0-63410-3.http://www.sciencedirect.com:5070/book/ acomprehensivestudy,J.Comput.Sci.83(Dec2024)102466.ISSN1877-7503.
+9780123821003/fluid-mechanics. https://doi.org/10.1016/J.JOCS.2024.102466.
+[52] L.D. Landau, E.M. Lifshitz, L.D. Landau, E.M. Lifshitz, [14] chapter VI – dif- [77] A.Papados,Solvinghydrodynamicshock-tubeproblemsusingweightedphysics-
+fusion.,1987.ISBN9780080339337.http://www.sciencedirect.com:5070/book/ informedneuralnetworkswithdomainextension.DOI:https://doi.org/10.13140/
+9780080339337/fluid-mechanics. RG,2(29724.00642):1,2021.
+[53] R.Laubscher,P.Rousseau,C.Meyer,Modelingofinviscidflowshockformation [78] R.G. Patel, I. Manickam, N.A. Trask, M.A. Wood, M. Lee, I. Tomas, E.C. Cyr,
+inawedge-shapeddomainusingaphysics-informedneuralnetwork-basedpartial Thermodynamicallyconsistentphysics-informedneuralnetworksforhyperbolic
+differentialequationsolver,in:ProceedingsoftheASMETurboExpo,vol.10-C, systems,J.Comput.Phys.449(Jan2022)110754.ISSN0021-9991.https://doi.
+2022,pp.10,https://doi.org/10.1115/GT2022-81768. org/10.1016/J.JCP.2021.110754.
+[54] D.L.Peter,Hyperbolicsystemsofconservationlawsandthemathematicaltheory [79] D.G.Patsatzis,M.diBernardo,L.Russo,C.Siettos,GORINNS:Godunov-Riemann
+ofshockwaves,HyperbolicSyst.Conserv.LawsMath.TheoryShockWaves(Jan informedneuralnetworksforlearninghyperbolicconservationlaws,Oct2024.
+1973).https://doi.org/10.1137/1.9781611970562. https://arxiv.org/abs/2410.22193v2.
+[55] J.L.Randall,Numericalmethodsforconservationlaws,Numer.MethodsConserv. [80] S.Pirozzoli,Numericalmethodsforhigh-speedflows,Annu.Rev.FluidMech.43
+Laws(1992).https://doi.org/10.1007/978-3-0348-8629-1. (Jan2011)163–194.ISSN00664189.https://doi.org/10.1146/ANNUREV-FLUID-
+[56] L.Hongji,H.Fan,Z.Tan,Twonoveldiscontinuity-removingPINNSforsolvingvari- 122109-160718/CITE/REFWORKS. https://www.annualreviews.org/content/
+ablecoefficientellipticinterfaceproblemsoncurvedsurfaces,Comput.Methods journals/10.1146/annurev-fluid-122109-160718.
+Appl.Mech.Eng.435(Feb2025)117637.ISSN0045-7825.https://doi.org/10. [81] I.Popov,S.Sukov,Modifiedmethodofadaptiveartificialviscosityforsolution
+1016/J.CMA.2024.117637. ofgasdynamicsproblemsonparallelcomputersystems,https://doi.org/10.1051/
+[57] L. Yanling, Q. Sun, J. Wei, C. Huang, an improved PINN algorithm for shal- epjconf/201817303020.
+low water equations driven by deep learning, Symmetry 16 (10) (Oct 2024) [82] N.Rahaman,A.Baratin,D.Arpit,F.Draxler,M.Lin,F.A.Hamprecht,Y.Bengio,
+1376. ISSN 2073-8994. https://doi.org/10.3390/SYM16101376. https://www. A.Courville,onthespectralbiasofneuralnetworksMay2019.ISSN2640-3498.
+mdpi.com/2073-8994/16/10/1376/htm. https://proceedings.mlr.press/v97/rahaman19a.html.
+[58] J. Liu, S. Zheng, X. Song, X. Doudou, Locally linearized physics-informed [83] M.Raissi,P.Perdikaris,G.E.Karniadakis,Physics-informedneuralnetworks:adeep
+neural networks for riemann problems of hyperbolic conservation laws, learningframeworkforsolvingforwardandinverseproblemsinvolvingnonlin-
+Phys. Fluids. 36 (11) (Nov 2024). ISSN 10897666. https://doi.org/10.1063/5. earpartialdifferentialequations,J.Comput.Phys.378(Feb2019)686–707.ISSN
+0238865/3320776./aip/pof/article/36/11/116135/3320776/Locally-linearized- 10902716.https://doi.org/10.1016/j.jcp.2018.10.045.
+physics-informed-neural. [84] M.P.Rajvanshi,D.I.Ketcheson,IntegralPINNSforhyperbolicconservationlaws,
+[59] L.Liu,S.Liu,H.Xie,F.Xiong,Y.Tengchao,M.Xiao,L.Liu,H.Yong,Discontinuity https://numerics.kaust.edu.sa/index.html.
+computing using physics-informed neural networks, J. Sci. Comput. 98 (1) [85] P.S.Rawat,X.Zhong,onhigh-ordershock-fittingandfront-trackingschemesfor
+(Jan2024) 1–38. ISSN 15737691. https://doi.org/10.1007/S10915-023-02412- numericalsimulationofshock–disturbanceinteractions,J.Comput.Phys.229(19)
+1/FIGURES/25.https://link.springer.com/article/10.1007/s10915-023-02412-1. (Sep2010)6744–6780.ISSN0021-9991.https://doi.org/10.1016/J.JCP.2010.05.
+[60] T.-P.Liu,Shockwaves.page437,2021.https://books.google.com/books/about/ 021.
+Shock_Waves.html?hl=no&id=PFr6zgEACAAJ. [86] R. Rodriguez-Torrado,P. Ruiz, L. Cueto-Felgueroso,M.C. Green, T. Friesen, S.
+[61] Y.Liu,W.Ruifan,Y.Jiang,Binarystructuredphysics-informedneuralnetworks Matringe,J.Togelius,Physics-informedattention-basedneuralnetworkforhyper-
+forsolvingequationswithrapidlychangingsolutions,J.Comput.Phys.518(Dec bolicpartialdifferentialequations:applicationtothebuckley–leverettproblem,
+2024)113341.ISSN0021-9991.https://doi.org/10.1016/J.JCP.2024.113341. Sci.Rep.12(1)(May2022).1–12.ISSN2045-2322. https://doi.org/10.1038/
+[62] M.S. Longair, High energy Astrophysics. (Feb 2011) https://doi.org/10.1017/ s41598-022-11058-2.https://www.nature.com/articles/s41598-022-11058-2.
+CBO9780511778346. https://www.cambridge.org/core/books/high-energy- [87] M. Sahimi, Flow and transport in porous media and fractured rock:
+astrophysics/CF25E2E5FC0EDFC51FCD7846A262C0AE. from classical methods to modern approaches. page 709, 2011. https:
+[63] M.Xianlin,L.Chengde,J.Zhan,Y.Zhuang,Physics-informedgenerativeadver- //books.google.com/books/about/Flow_and_Transport_in_Porous_Media_and_
+sarialnetworksolutiontobuckley–leverettequation,Mathematics.12(23)(Dec F.html?hl=no&id=0c7GbqfBv10C.
+2024) 3833. ISSN 2227-7390. https://doi.org/10.3390/MATH12233833. https: [88] S.Saqlain,W.Zhu,E.G.Charalampidis,P.G.Kevrekidis,Discoveringgoverning
+//www.mdpi.com/2227-7390/12/23/3833/htm. equationsindiscretesystemsusingPINNS,Commun.NonlinearSci.Numer.Simul.
+[64] T.W.Maltby,B.Hafskjold,D.Bedeaux,S.Kjelstrup,Ø.Wilhelmsen,Localequi- 126 (Nov 2023) 107498. ISSN 1007-5704. https://doi.org/10.1016/J.CNSNS.
+librium in liquid phase shock waves, Phys. Rev. E 107 (2023) 35108, https: 2023.107498.
+//doi.org/10.1103/PhysRevE.107.035108. [89] V.Stiernström,L.Lundgren,M.Nazarov,K.Mattsson,Aresidual-basedartificial
+[65] Z.Mao,X.Meng,Physics-informedneuralnetworkswithresidual/gradient-based viscosityfinitedifferencemethodforscalarconservationlaws,J.Comput.Phys.
+adaptivesamplingmethodsforsolvingpartialdifferentialequationswithsharp 430(Apr2021)110100.ISSN0021-9991.https://doi.org/10.1016/J.JCP.2020.
+solutions, Appl. Math. Mech. (engl. Ed.). 44 (7) (Jul 2023) 1069–1084. ISSN 110100.
+15732754. https://doi.org/10.1007/S10483-023-2994-7/METRICS. https://link. [90] Q.Sun,Z.Liu,J.Lili,X.Xuejun,Lift-and-embedlearningmethodforsolvingscalar
+springer.com/article/10.1007/s10483-023-2994-7. hyperbolicequationswithdiscontinuoussolutions.
+[66] Z.Mao,A.D.Jagtap,G.E.Karniadakis,Physics-informedneuralnetworksforhigh- [91] Q.Sun,Z.Liu,J.Lili,X.Xuejun,Lift-and-embedlearningmethodsforsolvingscalar
+speedflows,Comput.MethodsAppl.Mech.Eng.360(2020)112789. hyperbolicequationswithdiscontinuoussolutions,Nov2024.https://arxiv.org/
+[67] L.G.Margolin,N.M.Lloyd-Ronning,Artificialviscosity–thenandnow,Meccanica pdf/2411.05382.
+58(6)(Feb2022).1039–1052.ISSN15729648,https://doi.org/10.1007/s11012- [92] M. Tancik, P.P. Srinivasan, B. Mildenhall, S. Fridovich-Keil, N. Raghavan, U.
+022-01541-5.https://arxiv.org/abs/2202.11084v1. Singhal,R.Ramamoorthi,J.T.Barron,N.Ren,Fourierfeaturesletnetworkslearn
+[68] K.Mattila,T.Puurtinen,J.Hyväluoma,R.Surmas,M.Myllys,T.Turpeinen,F. highfrequencyfunctionsinlowdimensionaldomains,Adv.NeuralInf.Process.
+Robertsén,J.Westerholm,J.Timonen,Aprospectforcomputinginporousma- Syst.2020-December,(June2020).ISSN10495258.https://arxiv.org/abs/2006.
+terialsresearch:verylargefluidflowsimulations,J.Comput.Sci.12(Jan2016) 10739v1.
+62–76.ISSN1877-7503.https://doi.org/10.1016/J.JOCS.2015.11.013. [93] F.T. Eleuterio, Riemann solvers and numerical methods for fluid dynamics: a
+[69] S.Mishra,U.S.Fjordholm,R.Abgrall,Numericalmethodsforconservationlaws practicalintroduction,pages1–724,2009.https://doi.org/10.1007/B79761.
+andrelatedequations.https://github.com/ulriksf/compack. [94] Y.-H.Tseng,M.-C.Lai,A.A.Math,AdiscontinuityandcuspcapturingPINNfor
+[70] U.F.SiddharthaMishra,R.Abgrall,Numericalmethodsforconservationlawsand stokesinterfaceproblemswithdiscontinuousviscosityandsingularforces,Ann.
+relatedequations,in:LectureNotesForNumericalMethodsForPartialDifferential Appl.Math.(Jul2023)1,https://doi.org/10.4208/aamm.https://arxiv.org/abs/
+Equations,57,2019,p.58. 2307.09236v2.
+[71] K.Mitra,T.Köppl,I.S.Pop,C.J.vanDuijn,R.Helmig,Frontsintwo-phaseporous [95] A.Vaswani,N.Shazeer,N.Parmar,J.Uszkoreit,L.Jones,A.N.Gomez,Ł.Kaiser,
+mediaflowproblems:theeffectsofhysteresisanddynamiccapillarity,Stud.Appl. I. Polosukhin, Attention is all you need, Adv. Neural Inf. Process. Syst. 2017-
+Math.144(4)(May2020)449–492.ISSN1467-9590.https://doi.org/10.1111/ December(June2017)5999–6009.ISSN10495258.https://arxiv.org/abs/1706.
+SAPM.12304.https://onlinelibrary.wiley.com/doi/full/10.1111/sapm.12304. 03762v7.
+[72] H.K.Moffatt,Singularitiesinfluidmechanics,Phys.Rev.Fluids4(11)(Jul2019). [96] L. Wang, L. Zhang, H. Guowei, Chien-physics-informed neural networks for
+ISSN2469990X.https://doi.org/10.1103/PhysRevFluids.4.110502.https://arxiv. solving singularly perturbed boundary-layer problems, Appl. Math. Mech.
+org/abs/1907.06400v1. (engl.Ed.).45(9)(Sep2024)1467–1480.ISSN15732754.https://doi.org/10.
+[73] R.Mojgani,M.Balajewicz,P.Hassanzadeh,Kolmogorovn–widthandlagrangian 1007/S10483-024-3149-8/METRICS. https://link.springer.com/article/10.1007/
+physics-informedneuralnetworks:acausality-conformingmanifoldforconvection- s10483-024-3149-8.
+dominatedPDES,Comput.MethodsAppl.Mech.Eng.404(Feb2023)115810.ISSN [97] S.Wang,Y.Teng,P.Perdikaris,Understandingandmitigatinggradientpatholo-
+0045-7825.https://doi.org/10.1016/J.CMA.2022.115810. gies in physics-informed neural networks, SIAM J. Sci. Comput. 43 (5) (Jan
+[74] B. Moseley, A. Markham, T. Nissen-Meyer, Finite basis physics-informed neu- 2020).3055–3081.ISSN10957197.https://doi.org/10.1137/20M1318043.https:
+ral networks (fbpinns): a scalable domain decomposition approach for solv- //arxiv.org/abs/2001.04536v1.
+ing differential equations, Adv. Comput. Math. 49 (4) (Aug 2023) 1–39. ISSN [98] S.Wang,H.Wang,P.Perdikaris,OntheeigenvectorbiasofFourierfeaturenet-
+15729044.https://doi.org/10.1007/S10444-023-10065-9/METRICS.https://link. works:fromregressiontosolvingmulti-scalePDESwithphysics-informedneural
+springer.com/article/10.1007/s10444-023-10065-9.
+18
+
+===== PAGE 19 =====
+J.Abbasi,A.D.Jagtap,B.Moseleyetal. Neurocomputing 657 (2025) 131440
+networks,Comput.MethodsAppl.Mech.Eng.384(Dec2020).https://doi.org/10. AmeyaD.JagtapisanAssistantProfessorintheDepartment
+1016/j.cma.2021.113938.http://arxiv.org/abs/2012.10047. ofAerospaceEngineeringatWorcesterPolytechnicInstitute
+[99] S.Wang,Y.Xinling,P.Perdikaris,whenandwhyPINNSfailtotrain:aneural (WPI).PriortojoiningWPI,heservedforoverthreeyears
+tangentkernelperspective,J.Comput.Phys.449(Jan2022)110768.ISSN0021- asanAssistantProfessorofAppliedMathematicsatBrown
+9991.https://doi.org/10.1016/J.JCP.2021.110768. University. He earned his Ph.D. and master’s degrees in
+[100] T. Wang, B. Zhao, S. Gao, A.A. Rose Yu, K. Margellos, A. Papachristodoulou, aerospace engineering from the Indian Institute of Science
+Understanding the difficulty of solving cauchy problems with PINNS, in: (IISc), India. Dr. Jagtap’s research lies at the intersection
+ProceedingsofMachineLearningResearch,vol.242,2024b,pp.1–14. of scientific computing and deep learning. He focuses on
+[101] H.J.Welge,Asimplifiedmethodforcomputingoilrecoverybygasorwaterdrive, the development of data-driven and physics-informed ma-
+J.Pet.Technol.4(4)(1952)91–98.ISSN0149-2136. chine learningalgorithmsfor a wide range of problems in
+[102] W.Chenxi,M.Zhu,Q.Tan,Y.Kartha,L.Lu,Acomprehensivestudyofnon-adaptive computationalphysics.
+and residual-based adaptive sampling for physics-informed neural networks,
+Comput.MethodsAppl.Mech.Eng.403(Jan2023)115671.ISSN0045-7825.
+DrBenMoseleyisanAssistantProfessorinAIatImperial
+https://doi.org/10.1016/J.CMA.2022.115671.
+CollegeLondonandanEricandWendySchmidtFellowatthe
+[103] J.Wu,Y.Wu,G.Zhang,Y.Zhang,Variablelineartransformationimprovedphysics-
+ImperialI-XCenterforAIinScience.HeleadstheScalable
+informed neural networks to solve thin-layerflow problems, J. Comput. Phys.
+ScientificMachineLearningLabatImperial.Hisresearchfo-
+500(Mar2024)112761.ISSN0021-9991.https://doi.org/10.1016/J.JCP.2024.
+cusesondevelopingrobust,scalablescientificmachinelearn-
+112761.
+ingalgorithmsandapplyingthemtosimulation,inverse,and
+[104] Y.Yang,Q.Yang,Y.Deng,H.Qiaolin,Movingsamplingphysics-informedneural
+modeldiscoveryproblemsacrossscience.Hehasworkedon
+networksinducedbymovingmeshPDE,NeuralNetw.180(Dec2024)106706.
+methods such as physics-informed neural networks, hybrid
+ISSN0893-6080.https://doi.org/10.1016/J.NEUNET.2024.106706.
+ML-numericalmethods,andphysics-basedcomputervision,
+[105] S. Zeng, Z. Zhang, Q. Zou, Adaptive deep neural networks methods for high-
+andhasappliedthemtoimprovetheaccuracyofmulti-scale
+dimensional partial differential equations, J. Comput. Phys. 463 (Aug 2022)
+simulation,de-noiselow-lightlunarimages,andextractnew
+111232.ISSN0021-9991.https://doi.org/10.1016/J.JCP.2022.111232.
+insightsaboutquantumtheories.PreviouslyhewasaPostdoctoralFellowattheETH
+[106] J.Zhang,U.Braga-Neto,E.Gildin,Physics-informedneuralnetworksformul-
+ZurichAICenter,andhecompletedhisPhDattheUniversityofOxford.
+tiphase flow in porous media considering dual shocks and interphase sol-
+ubility, Energy Fuels. (2024). ISSN 15205029. https://doi.org/10.1021/ACS.
+E
+//
+N
+p
+E
+u
+R
+b
+G
+s.
+Y
+ac
+F
+s
+U
+.o
+E
+r
+L
+g
+S
+/
+.
+d
+4
+o
+C
+i
+0
+/
+2
+fu
+8
+l
+8
+l /
+8
+1
+/
+0
+A
+.
+S
+1
+S
+0
+E
+2
+T
+1
+/
+/
+I
+a
+M
+cs
+A
+.e
+G
+n
+E
+e
+S
+rg
+/L
+y
+A
+fu
+R
+e
+G
+ls
+E
+.4
+/
+c
+E
+0
+F
+2
+4
+8
+C
+8
+0
+8
+2
+.
+888_0025.JPEG. https: A
+U
+k
+n
+s
+iv
+e
+e
+l
+rs
+H
+it
+i
+y
+o r
+o
+t
+f
+h
+S
+i
+t
+s
+a v
+a
+a n
+P
+g
+r
+e
+o
+r
+f e
+a
+s
+n
+so
+d
+r
+C
+o
+h
+f
+i e
+R
+f
+e
+S
+s
+c
+e
+i
+r
+e
+v
+n
+o
+t
+i
+i
+r
+s t
+T
+a
+e
+t
+c
+N
+hn
+O
+o
+R
+lo
+C
+g
+E
+y
+, w
+at
+i t
+t
+h
+h
+a
+e
+[107] Z
+i
+1
+n
+0
+.
+g
+.
+Z
+1
+h
+a
+0
+n
+a
+9
+n
+d
+3
+g
+/
+o
+,
+p
+p
+J
+n
+t
+.
+i
+-
+a
+m
+H
+sn
+.
+i z
+e
+L
+a
+x
+e
+t
+u
+e
+io
+s
+,
+/
+n
+L
+p
+.
+f
+g
+S
+o
+a
+u
+r
+e
+n
+h
+1
+,
+e
+8
+X
+t
+6
+e
+.
+.
+G
+ro
+.
+g
+G
+e
+r
+n
+a
+e
+c
+o
+e
+u
+,
+s
+W
+d
+e
+ig
+ak
+it
+-
+a
+f
+l
+o r
+m
+m
+a
+u
+te
+la
+r
+t
+ia
+ed
+ls ,
+p
+(
+h
+2
+y
+0
+s
+2
+ic
+4
+s
+)
+- i
+h
+n
+t
+fo
+tp
+r
+s
+m
+:/
+e
+/
+d
+d
+m
+oi
+o
+.o
+d
+r
+e
+g
+l
+/
+-
+s
+a
+P
+e
+c
+h
+a
+r
+D
+o
+rc
+s
+i
+h
+s
+n
+s
+c
+t
+c
+e
+h
+a
+n
+e
+le
+t
+o
+e
+s
+r
+,
+r
+e
+s
+f
+t
+r
+i
+o
+o
+c
+n
+m
+a l
+a
+p
+p
+d
+o
+h
+v
+r
+y
+a
+e
+s
+n
+i
+t
+c
+c
+o
+e
+s
+fi
+d
+fr
+e
+m
+o
+ld
+m
+o
+,
+d
+t
+t
+o
+e
+h
+l
+e
+e
+in
+l
+U
+u
+g
+c
+n
+o
+i
+i
+d
+f
+v
+a
+e
+s
+t
+u
+r
+e
+s
+b
+i
+c
+s
+t
+o
+y
+u
+m
+r
+o
+f
+p
+a
+f
+l
+c
+O
+e
+e
+x
+s l
+fl
+t
+o
+r
+u
+.
+a
+i
+H
+d
+n s
+i
+fl
+s
+p
+o
+o
+re
+w
+rt
+-
+[108] N
+20
+.
+2
+Z
+4
+h
+.
+o
+h
+u
+t
+,
+t p
+M
+:/
+.
+/ a
+Z
+r
+h
+x
+e
+iv
+n
+.
+g
+o
+,
+r g
+C
+/
+a
+a
+p
+b
+t
+s
+u
+/
+r
+2
+in
+4
+g
+0 4
+s
+.
+h
+0
+o
+1
+c
+1
+k
+6 3
+w
+.
+aves by relaxation neural networks, Apr
+l
+m
+o
+i
+i
+s
+l
+e
+h
+c
+r
+i
+h
+e
+n
+c
+a
+g
+o
+n
+t
+v
+i
+h
+s
+e
+m
+e
+ry
+N
+s
+a
+a
+in
+n
+ti
+d
+o
+p
+n
+g
+o
+a
+e
+r
+l
+o
+o
+u
+c
+IO
+h
+s
+e
+R
+m
+m
+C
+e
+i
+d
+e
+st
+n
+i
+r
+a
+t
+y
+,
+r
+.
+e
+w
+H
+o
+i
+e
+t
+f
+h
+N
+p
+a
+l
+o
+a
+p
+r
+y
+p
+w
+e
+l
+d
+a
+ic
+y
+a
+a
+t
+i
+k
+n
+io
+e
+n
+2
+y
+s
+0
+r
+1
+i
+o
+n
+3
+l e
+e
+a
+i
+n
+n
+n
+h
+d
+e
+a
+l
+s
+n
+e
+t
+c
+a
+a
+e
+d
+b
+d
+s
+-
+innovativeprojectsintegratingdata-drivenandphysics-based
+approachesforreservoiroptimization.Hispublicationrecord
+spansmultiphaseflow,non-Newtonianfluiddynamics,and
+Authorbiography
+geochemicalinteractions.
+Jassem Abbasi is a Researcher and Scientific Machine
+b
+L
+U
+P
+d
+m
+4
+e
+o
+i
+h
+n
+e
+c
+y
+a
+t
+y
+i
+t
+d
+h
+e
+r
+v
+i
+s
+i
+n
+a
+o
+i
+e
+a
+r
+c
+r
+i
+n
+r
+e
+.
+n
+s
+s
+s
+s
+,
+B
+g
+i
+e
+o
+t
+I
+h
+e
+y
+a
+f
+n
+D
+f
+e
+r
+f
+o
+c
+c
+o
+e
+o
+r
+w
+o
+h
+v
+r
+f
+e
+m
+e
+m
+o
+e
+r
+j
+S
+l
+r
+p
+o
+e
+o
+k
+t
+a
+i
+d
+l
+a
+p
+e
+n
+e
+n
+v
+e
+d
+x
+i
+d
+a
+r
+N
+n
+n
+w
+e
+g
+p
+e
+i
+g
+n
+r
+n
+u
+i
+t
+e
+t
+o
+g
+h
+r
+h
+r
+c
+i
+a
+D
+e
+.
+n
+e
+l
+d
+e
+e
+s
+U
+H
+i
+p
+s
+e
+N
+ff
+e
+n
+r
+e
+a
+e
+e
+s
+i
+r
+i
+v
+t
+r
+t
+n
+f
+w
+e
+o
+m
+e
+o
+n
+r
+d
+f
+c
+o
+e
+s
+t
+i
+u
+r
+i
+m
+n
+ff
+k
+t
+s
+i
+t
+y
+e
+n
+e
+s
+u
+r
+s
+s
+l
+o
+o
+e
+t
+t
+i
+f
+f
+i
+i
+n
+n
+o
+t
+p
+t
+u
+S
+n
+E
+h
+t
+t
+t
+i
+n
+a
+a
+m
+i
+e
+t
+o
+e
+s
+v
+c
+h
+p
+e
+n
+r
+h
+a
+e
+g
+r
+s
+n
+n
+o
+y
+/
+fl
+g
+i
+a
+v
+c
+o
+e
+c
+p
+R
+i
+a
+w
+r
+o
+n
+p
+l
+,
+e
+m
+g
+l
+d
+s
+f
+i
+i
+o
+o
+c
+p
+i
+n
+s
+t
+a
+u
+r
+a
+h
+c
+t
+r
+n
+p
+a
+i
+e
+i
+c
+p
+o
+i
+o
+l
+e
+e
+m
+l
+n
+r
+i
+p
+s
+s
+o
+n
+o
+r
+u
+a
+e
+o
+a
+e
+s
+s
+s
+s
+t
+t
+f
+-
+S
+s
+e
+a
+C
+P
+i
+x
+u
+t
+å
+e
+m
+a
+p
+t
+d
+l
+v
+h
+u
+e
+r
+Ø
+a
+o
+r
+i
+l
+c
+n
+a
+i
+r
+s
+m
+t
+e
+g
+t
+K
+i
+d
+e
+e
+o
+e
+b
+r
+F
+n
+n
+o
+ø
+e
+t
+,
+a
+v
+s
+r
+n
+s
+e
+,
+A
+g
+p
+r
+d
+m
+u
+n
+e
+1
+s
+h
+c
+d
+a
+0
+o
+i
+o
+c
+e
+a
+0
+n
+h
+l
+r
+l
+d
+t
+i
+s
+M
+c
+e
+s
+n
+e
+o
+c
+e
+e
+n
+a
+r
+h
+d
+e
+l
+n
+P
+e
+a
+i s
+i
+a
+h
+a
+l
+c
+.
+n
+r
+D
+A
+a
+n
+H
+a
+l
+s
+i
+l
+i
+i
+s
+p
+n
+y
+n
+s
+o
+a
+g
+s
+c
+m
+i
+P
+p
+i
+s
+a
+e
+a
+e
+,
+a
+n
+r
+t
+t
+i
+d
+r
+e
+d
+s
+n
+o
+e
+a
+P
+t
+s
+l
+r
+n
+h
+e
+i
+e
+r
+g
+u
+d
+e
+o
+s
+n
+e
+m
+f
+r
+e
+e
+a
+e
+a
+n
+s
+r
+c
+T
+n
+s
+e
+c
+e
+o
+e
+d
+h
+r
+i
+g
+r
+c
+v
+i
+i
+h
+y
+e
+n
+a
+n
+n
+d
+t
+t
+t
+t
+e
+o
+e
+r
+t
+U
+a
+r
+r
+l
+h
+o
+p
+e
+n
+n
+e
+g
+s
+r
+s
+i
+t
+e
+v
+i
+y
+2
+s
+t
+t
+e
+.
+0
+i
+a
+i
+o
+r
+H
+2
+n
+t
+s
+n
+i
+1
+i
+c
+e
+o
+.
+t
+l
+y
+n
+S
+u
+h
+P
+d
+a
+o
+o
+E
+e
+s
+f
+f
+suchasreservoirengineering,reservoirsimulation,enhanced
+oilrecovery(EOR),reservoirfluidproperties,andsoftware
+development.
+19

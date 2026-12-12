@@ -1,0 +1,937 @@
+
+
+===== PAGE 1 =====
+DefenceTechnology41(2024)119e133
+ContentslistsavailableatScienceDirect
+Defence Technology
+journal homepage: www.keaipublishing.com/en/journals/defence-technology
+Physics-informed machine learning model for prediction of ground
+reflected wave peak overpressure
+Haoyu Zhang a, Yuxin Xu a,b,c,* , Lihan Xiao d, Canjie Zhen d
+aStateKeyLabofExplosionScienceandTechnology,BeijingInstituteofTechnology,Beijing100081,China
+bChongqingInnovationCenter,BeijingInstituteofTechnology,Chongqing404100,China
+cTangshanResearchInstitute,BeijingInstituteofTechnology,Tangshan442000,China
+dShandongSpecialIndustryGroupCo.Ltd.,Zibo255000,China
+a r t i c l e i n f o a b s t r a c t
+Articlehistory: The accurate prediction of peak overpressure of explosion shockwaves is significant in fields such as
+Received29March2024 explosion hazard assessment and structural protection, where explosion shockwaves serve as typical
+Receivedinrevisedform destructiveelements.Aimingattheproblemofinsufficientaccuracyoftheexistingphysicalmodelsfor
+8May2024 predicting the peak overpressure of ground reflected waves, two physics-informed machine learning
+Accepted12June2024
+modelsareconstructed.Theresultsdemonstratethatthemachinelearningmodels,whichincorporate
+Availableonline13June2024
+physical information by predicting the deviation between the physical model and actual values and
+adding a physical loss term in the loss function, can accurately predict both the training and out-of-
+Keywords:
+training dataset. Compared to existing physical models, the average relative error in the predicted
+Blastshockwave
+Peakoverpressure
+trainingdomainisreducedfrom17.459%e48.588%to2%,andtheproportionofaveragerelativeerrorless
+Machinelearning than20%increasedfrom0%to59.4%tomorethan99%.Inaddition,therelativeaverageerroroutsidethe
+Physics-informedmachinelearning prediction training set range is reduced from 14.496%e29.389% to 5%, and the proportion of relative
+averageerrorlessthan20%increasedfrom0%to71.39%tomorethan99%.Theinclusionofaphysicalloss
+termenforcingmonotonicityinthelossfunctioneffectivelyimprovestheextrapolationperformanceof
+machinelearning.Thefindingsofthisstudyprovidevaluablereferenceforexplosionhazardassessment
+andanti-explosionstructuraldesigninvariousfields.
+©2024ChinaOrdnanceSociety.PublishingservicesbyElsevierB.V.onbehalfofKeAiCommunications
+Co.Ltd.ThisisanopenaccessarticleundertheCCBY-NC-NDlicense(http://creativecommons.org/
+licenses/by-nc-nd/4.0/).
+1. Introduction can withstand [3], with the primary mode of damage to targets
+oftenbeingtheresultofreflectedoverpressure[4].Therefore,the
+Whenexplosivesdetonateintheair,theygenerategasesathigh accurate determination ofreflected overpressure values is crucial
+temperatures and pressures, which vigorously displace the sur- foreffectivehazardassessmentandembodiessignificantimplica-
+rounding stationary air. This displacement initiates a series of tionsforsafetyandprotectivemeasures.
+compression waves that propagate radially, culminating in the When the explosive explodes at a certain height from the
+formationofablastwave.Suchblastwavesrepresentasignificant ground, the reflection of shockwave energy from the ground in-
+mechanism of destruction for both personnel and structural en- creasesthepeakoverpressureatthesamedistance.However,the
+tities.Accordingly,theinvestigationintothecharacteristicsofblast deformationanddamagetothegroundconsumesomeoftheen-
+wavesgeneratedbyexplosivesisofparamountimportanceforthe ergy, leading to significant errors in the empirical formulas for
+domains of weapon design, structural defense, and the explosive calculatingthepeakoverpressureofexplosiveneargroundexplo-
+manufacturingindustry[1,2].Typically,thereflectiveparametersof sion.Inrecentyears,alotofresearchhasbeencarriedoutonthe
+shockwavessignifythemaximumexplosiveloadthatastructure near-groundexplosionofexplosives.Formbyetal.[5]experimen-
+tally measured the pressure distribution of four different com-
+mercial explosives with varying detonation velocities during
+ground-levelexplosions.Byobtainingpeakoverpressureandspe-
+* Correspondingauthor. cific impulse data, they derived the TNTequivalent factor of the
+E-mailaddress:xuyuxin@bit.edu.cn(Y.Xu).
+explosives,enablingrapidestimationofthepeakoverpressureand
+PeerreviewunderresponsibilityofChinaOrdnanceSociety
+https://doi.org/10.1016/j.dt.2024.06.004
+2214-9147/©2024ChinaOrdnanceSociety.PublishingservicesbyElsevierB.V.onbehalfofKeAiCommunicationsCo.Ltd.ThisisanopenaccessarticleundertheCCBY-NC-
+NDlicense(http://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+===== PAGE 2 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+specific impulse of ground-level explosive detonations using the 2. Modeldescription
+equivalent factor. Wu et al. [6] conducted numerical simulations
+and experimental studies on ground-level explosive detonations, 2.1. Physicsmodel
+developingmathematicalmodelsforarrivaltimeoftheshockwave,
+peak overpressure, pulse width duration, and specific impulse. In the past, extensive experimental research has been con-
+Theseempiricalformulasaccuratelypredicttheexplosiveloadand ductedonthereflectedoverpressureofTNTexplosivedetonations
+canbeusedforrapidcalculationofstructuralresponseanddamage at ground level, and various calculation models for ground-level
+causedbyground-levelexplosions.Xiaoetal.[7,8]conductednu- reflected shockwave overpressure have been proposed. Ye Xiao-
+merical simulations on various high-explosive detonations at huaproposedthecalculationmodelofgroundreflectedwavepeak
+ground-levelandinfree-fieldconditions,obtainingdataonover- overpressure[13].
+pressureandspecificimpulse.Theyusedcurve-fittingmethodsto
+calculate the TNToverpressure equivalent factorand specific im- D P ¼ 0:104 þ 0:422 þ 1:373 1(cid:2)Z(cid:2)10(cid:3)15 (1)
+pulse equivalent factor for ground-level and free-field explosive G Z Z2 Z3
+detonations.Wangetal.[9]conductedstaticexplosiontestsofTNT
+The GB 6722-2003 provides the calculation model of ground
+indifferentenvironmentssuchassand,soil,andconcrete.Basedon
+reflectedwavepeakoverpressure[14].
+the test results, they modified the calculation model for ground-
+level reflected overpressure of TNT under different geological
+conditions, which effectively reflects the attenuation pattern of D p ¼
+0:106
+þ
+0:43
+þ
+0:14
+1(cid:2)Z(cid:2)10(cid:4)15 (2)
+G Z Z2 Z3
+shockwavesindifferentgeologicalmaterials.Existingstudiespre-
+dictpeakoverpressurebycombiningtheTNTequivalentfactorwith The calculation formula of ground reflected wave peak over-
+empirical formulas or numerical simulations. However, the TNT pressureinnationaldefenseengineeringdesignspecification[15].
+equivalent factor varies with horizontal distance, and numerical
+simulations have low computational efficiency for calculating D p ¼ 0:082 þ 0:265 þ 0:686 1(cid:2)Z(cid:2)15 (3)
+large-scaleandlong-distanceexplosions.Additionally,thecurrent G Z Z2 Z3
+research mainly focuses on ground-level or free-field explosive
+Hong hao gives the calculation model of reflected wave peak
+detonations, while actual explosions involve a certain height be-
+overpressure[16].
+tween the explosive and the ground. Although there are several
+physical models available for calculating peak overpressure of
+ground-levelreflectedshockwaves,furtheranalysisisstillneeded lg D P G ¼3:651(cid:3)3:018lgðZÞþ0:1967½lgðZÞ(cid:5)2þ0:8873½lgðZÞ(cid:5)3
+todeterminetheirapplicability. (cid:3)0:3795½lgðZÞ(cid:5)4 0:3(cid:2)Z(cid:2)40
+With the advancement of computer information technology,
+(4)
+machine learning techniques have gained increasing attention in
+thefieldofexplosives.Machinelearningmodelshavethecapability
+where,Zrepresentsthescaleddistance,definedasZ ¼R=M1=3,Ris
+to approximate any function, but it is important not to discard
+the distance between the explosive and the measurement point,
+domain-specific knowledge when utilizing these models. There-
+andMisthemassoftheexplosive.
+fore,theintegrationofphysicalinformationintomachinelearning
+According to the military standard GJB 6390.3-2008, the
+modelshasbecomeahottopicamongresearchers.Rietkerketal.
+computational models for ground reflected wave peak over-
+[10]introducedtheBuckinghamPitheoremintomachinelearning
+pressurewithindifferentreflectionzones,consideringbothregular
+models and made the output parameters dimensionless. This
+andirregular(Mach)reflections,areelaboratedindetail[17].The
+approachenabled theconstructionofa physicalinformationma- modeldefinestheangleofincidenceoftheshockwaveasa,with
+c
+p
+h
+ro
+in
+je
+e
+ct
+l
+i
+e
+le
+ar
+p
+n
+e
+in
+n
+g
+etr
+m
+at
+o
+io
+d
+n
+el
+in
+t
+t
+h
+o
+at
+ta
+c
+rg
+a
+e
+n
+tp
+ge
+la
+n
+t
+e
+e
+r
+s
+a
+.
+l
+S
+iz
+h
+e
+an
+t
+n
+o
+on
+ne
+R
+w
+ya
+c
+n
+o
+e
+n
+t
+d
+a
+i
+l
+t
+.
+io
+[1
+n
+1
+s
+,12
+o
+]
+f thecriticalangleforMachreflectionatthegroundbeinga min.An
+illustrative diagram of the propagation process of the explosion
+incorporatedphysicallosstermsintothelossfunctiontodevelop
+shockwaveisshowninFig.1.Thisillustrationincludestheheightof
+physical information machine learning models that accurately
+the charge above the ground H, and depicts the incident wave I,
+determinewhetherprojectilespenetratebeyondthedatasetrange
+reflectedwaveR,MachwaveM,andthetriplepointT,wherethese
+and predict the remaining velocity of projectiles. These physical
+waves intersect. At a certain time t, the explosion shock wave
+information machine learning models outperformed traditional reaches point A with an incident angle a, where it undergoes a
+machine learning models, demonstrating better performance.
+Considering the great potential of physics-informed machine
+learning frameworks, it is necessary toestablish a physical infor-
+mationmachinelearningmodelforpredictingpeakoverpressure
+ofreflectedshockwaves.
+Thestructureofthispaperisasfollows:Section2presentsthe
+description of the physical model, description of the machine
+learning model, and model evaluation criteria. Section 3 outlines
+thedatasetconstructionprocess.Section4comparesthepredictive
+capabilities of different physics-informed machine learning
+frameworks within the training domain. Section 5 compares the
+predictive capabilities of different physics-informed machine
+learning frameworks beyond the training domain, evaluating the
+extrapolationabilitiesofthemodels.Thisresearchprovidesrefer-
+ences for explosion hazard assessment and blast-resistant struc-
+turaldesign.
+Fig.1. Diagramofshockwavepropagationprocess.
+120
+
+===== PAGE 3 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+regularreflectionofftheground.Astheincidenceangleaincreases, physicsmodelandactualvalues,whichareusedinthelossfunction
+atpointR0,thereflectedwavedetachesfromarigidwall,leadingto for training the machine learning model. This training process
+theaccumulationofparticleflowwhichforcesthecollisionpointto continuesuntilthepredefinedmaximumnumberoftrainingiter-
+move upwards, initiating a Mach reflection, that is, an irregular ationsisreached.Duringprediction,thePIMLpredictstheresiduals
+obliquereflection.Atthisjuncture,theincidenceangleoftheex- andadds themtothevaluesobtainedfromthephysics modelto
+plosionshockwaveisata min,andsubsequently,thegroundover- obtainthepeakoverpressureofthegroundreflectedwave.
+pressuretransitionstoMachreflectionoverpressure. ThestructureofPIML-1is[26464641],thatis,thenumberof
+Xiaoetal.[18]proposedamathematicalmodelfortheinitiation neurons in the output layer of the neural network is 2, and the
+pointR0ofMachreflectioninnear-surfaceTNTexplosions. number of neurons in the output layer is 1. Afterseveral optimi-
+" (cid:2) (cid:3) # zationcalculations,itisdeterminedthatthemiddlelayeradoptsa
+R ¼M1=3 0:2104 H 2 þ0:6003 H þ0:248 (5) three-layernetworkstructure,thenumberofneuronsineachlayer
+0 M1=3 M1=3 of the network structure is 64, and the network was trained for
+2000 iterations using the Adam optimization algorithm, with a
+The model for calculating the critical incidence angle is batch size of 128. The loss function of the machine learning is
+delineated. definedasfollows
+( ) ( )
+a min ¼arctan R H 0 (6) Loss¼min 1 n Xn (cid:5) (cid:5) (cid:6) D P Label (cid:3)D Ppm (cid:7) (cid:3)s (cid:5) (cid:5) ¼min 1 n Xn jh(cid:3)sj
+i¼1 i¼1
+When 0(cid:2)a(cid:2)a , the shock wave undergoes regular reflection (10)
+min
+on the ground, and the calculation method for the peak over-
+pressureoftheshockwaveisasfollows where, DP Label is the real value of the training set, DPpm is the
+calculatedvalueofthephysicalmodel,sistheoutputvalueofthe
+D P G ¼2 D Pmax þ D Pm 6 a D x P þ ma 7 x P air (7) n D e P u pm ral of ne th tw e o p r h k y , s h ica is lm th o e d d e e l v a i n a d tio t n he b o e u tw tp e u e t n v t a h lu e e c s alc o u f la th te e d n v e a u l r u a e l
+network,irepresentsthecurrentiterationround,andnrepresents
+where,DPmaxisthefreefieldincidentwavepeakoverpressureand
+thetotalnumberofiterations.
+P istheambientpressure.UsingtheKingery-bulmashmodelto
+air
+calculateDPmax,thecalculationmodelisasfollows
+" (cid:2) (cid:3) # 2.2.2. PIML-2
+2 Inthetraditionallossfunctionofmachinelearning,aphysical
+808 1þ Z
+4:5 computation model is incorporated by introducing physical prior
+D Pmax ¼P air v u ffi"ffiffiffiffiffiffiffiffiffi (cid:2) ffiffiffiffiffiffiffiffiffiffiffiffiffi (cid:3) ffiffiffiffiffiffi#ffiffiffi v u ffi"ffiffiffiffiffiffiffiffiffi (cid:2) ffiffiffiffiffiffiffiffiffiffiffi (cid:3) ffiffiffiffiffiffi#ffiffiffi v u ffi"ffiffiffiffiffiffiffiffiffi (cid:2) ffiffiffiffiffiffiffiffiffiffiffi (cid:3) ffiffiffiffiffiffi#ffiffiffi soft constraints. This is achieved byadding at least one regulari-
+u 2 u 2 u 2
+t 1þ Z (cid:6)t 1þ Z (cid:6)t 1þ Z zation term to the existing loss function, which penalizes de-
+0:048 0:32 1:35 viations from the physical prior or the introduction of data prior
+patterns. Essentially, it represents a balancebetweenthe original
+(8)
+lossfunctionandthephysicalprior[12].
+The machine learning model for predicting peak overpressure
+Whena (cid:2)a(cid:2)90(cid:7),theshockwavehasmachreflection,andthe
+min basedonphysicalinformationisillustratedinFig.3.Theinputlayer
+calculationmethodforthepeakoverpressureoftheshockwaveis
+ofthemachinelearningconsistsofscaledblastheightandscaled
+asfollows
+distance,whiletheoutputlayerrepresentsthepeakoverpressure.
+D P
+G
+¼2 D Pgmax ð1þcos4Þ (9) The structure of PIML-2 is [2 64 64 641], that is, the number of
+neurons in the output layer of the neural network is 2, and the
+where, DPgmax represents the peak overpressure of the incident number of neurons in the output layer is 1. Afterseveral optimi-
+zationcalculations,itisdeterminedthatthemiddlelayeradoptsa
+wavewhentheexplosivedetonatesontheground.Thecalculation
+ofDPgmaxrequiresthegroundmaterialcoefficientktoconvertthe three-layernetworkstructure,thenumberofneuronsineachlayer
+explosiveequivalentin-groundexplosiontothefree-fieldexplosive of the network structure is 64, and the network was trained for
+1000 iterations using the Adam optimization algorithm, with a
+equivalent. By using the formula for calculating the peak over-
+batchsizeof128.Thefirst-orderderivativeofthemachinelearn-
+pressure of the incident wave, the peak overpressure of the
+ing'sgroundreflectionpeakoverpressurewithrespecttothescaled
+explosive at ground detonation can be obtained, and further
+calculationyields DPgmax. For rigid ground surfaces such as con- distanceisembeddedinthelossfunction,enforcingamonotonic
+decreaseinthepeakoverpressurewithrespecttothescaleddis-
+creteorrock,kistakenas2,whileforsoilsurfaces,'k'istakenas1.8.
+tance.Thefinalformofthelossfunctionisasfollows
+( (cid:2) (cid:8) (cid:9)(cid:3))
+2 2 . . 2 2 . .1. Ph P y IM sic L s - - 1 informedmachinelearningmodel(PIML) Loss¼min 1 n X i¼ n 1 (cid:5) (cid:5)D P NN;i (cid:3)D P Label;i (cid:5) (cid:5)þb,max 0; vD v P R N s N;i
+The fundamental principle of the physics-informed machine (11)
+learning model (PIML) is to train a deep learning model by
+comparingthedeviationsbetweenthecomputedvaluesbasedon where,DP Label;i representsthegroundtruthvaluesinthetraining
+thephysicsmodelandtheactualvalues[19].Themachinelearning set, DP NN;i represents the computed values from the machine
+modelframework,asshowninFig.2,takesinputvariablessuchas learning, vDP NN;i =vRs represents the first-order derivative of the
+scaled blast height (Hs) and scaled distance (Rs) and outputs the machinelearninglayerswithrespecttothehorizontaldistance,b
+residuals(s)betweenthecomputedvaluesfromthephysicsmodel represents theweightparameterof the physical informationloss
+and the actual values. The output results (s) from the machine term,irepresentsthecurrentiterationround,andnrepresentsthe
+learningmodelarethencombinedwiththeresiduals(h)fromthe totalnumberofiterations.Itshouldbenotedthatwhentheweight
+121
+
+===== PAGE 4 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+Fig.2. TrainingschemeofthePIML-1.
+Fig.3. TrainingschemeofthePIML-2.
+parameter b is set to 0, PIML-2 transforms into a traditional ma- cumulative score a N based on the relative error. The calculation
+chinelearningframework. formulas for these evaluation metrics are presented in Eqs.
+(12)e(15).
+2.3. Modelevaluationcriteria
+1
+Xn
+ε¼ ε (12)
+The evaluation of the model's prediction results is conducted n i
+throughtheaveragerelativeerrorεbetweenpredictedandground i¼1
+truth values, the coefficient of determination R2, and the
+122
+
+===== PAGE 5 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+Fig.4. Finiteelementmodel:(a)Phase1;(b)Phase2.
+Pn
+ðy (cid:3)pÞ2
+i i
+(cid:5) (cid:5) R2¼1(cid:3)i¼1 (14)
+ε i ¼ (cid:5) (cid:5) (cid:5) p i y (cid:3) i y i (cid:5) (cid:5) (cid:5)(cid:6)100% (13) i P ¼ n 1 ðy i (cid:3)y i Þ2
+Fig.5. Peakoverpressuresofdifferentmeshsizes:(a)Incidentwavepeakoverpressure;(b)Reflectedwavepeakoverpressure.
+Fig.6. Comparisonbetweenexperimentandsimulation:(a)M¼2kg,H¼1.5m;(b)M¼8kg,H¼1.5m;(c)M¼10kg,H¼1.5m;(d)M¼20kg,H¼1.5m;(e)M¼30kg,
+H¼1.2m;(f)M¼30kg,H¼1.5m.
+123
+
+===== PAGE 6 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+Table1
+Theerrorbetweensimulationandexperiment.
+No. ChargemassM/kg BlastheightH/m Averagerelativeerrorε/% coefficientofdeterminationR2
+1[22,23] 2 1.5 8.45 0.985
+2[24,25] 8 1.5 15.10 0.872
+3[24] 10 1.5 3.88 0.991
+4[22,24] 20 1.5 8.53 0.968
+5[24] 30 1.2 6.37 0.995
+6[26] 30 1.5 10.8 0.940
+Fig.7. Thepeakoverpressureshapefactorofgroundreflectionwave:(a)Hs ¼1m/kg1/3;(b)Hs ¼3m/kg1/3;(c)Hs ¼5m/kg1/3.
+Table2
+a ¼ nε i <N(cid:6)100% (15) Datasetinformation.
+N n
+No. Datasetname M/kg Hs/(m,kg(cid:3)1/3) Rs/(m,kg(cid:3)1/3)
+where, y i represents the ground truth values, p i represents the 1 Dataset-1 1,2,5,8,10 [0.45,5.00] [0.45,20.00]
+predictedvalues,y representstheaverageofgroundtruthvalues, 2 Dataset-2 1,2,5,8,10 [0.45,5.00] [20.00,30.00]
+i
+ε representstheabsolutevalueoftherelativeerrorbetweenthe 3 Dataset-3 6 [0.55,2.75] [0.55,16.51]
+i
+predictedandgroundtruthvalues,εrepresentstheaveragevalueof
+t ε h i , e n c r o e u p n r t es o e f n v t a s lu th e e si n n u ε mb th e a r t o a f r d e a l t e a ss sa t m ha p n le a s, g a iv n e d n n t ε h i < re N sh re o p ld re N se . nts theshockwavepropagatesto0.5m,performthesecondstageof
+i
+remapping. In the second stage, the Euler-FCT algorithm is
+employedtocomputethepropagationprocessoftheshockwavein
+3. Datasetconstruction theair.Themodelcomprisesonlyasingle-materialair.TheEuler-
+FCTalgorithm adopts a high-precision Euler solving form, which
+3.1. Finiteelementmodel issuitableforsolvingexplosionshockwavepropagationproblems.
+Itoffershighcomputationalaccuracyandspeed[20].Theexplosive
+Thefiniteelementmodelofexplosivenear-groundexplosionis materialchosenisTNT,withtheJWLequationofstate,whileairis
+establishedbyAUTODYN.Inordertoimprovethecalculationeffi- modeledusingtheidealgasequationofstate.Theinitialinternal
+ciencyandaccuracy,twostagesareusedforcalculation,asshown energyissetto2.068(cid:6)105J/kg.ThematerialparametersforTNT
+in Fig. 4. The first stage utilizes the Euler-Godunov algorithm to andairareobtainedfromtheAUTODYNmateriallibrary[21].
+computetheexpansionprocessofdetonationproducts.Themodel
+consists of explosives and air, employing a multi-material Arbi-
+trary-Lagrange-Euler (ALE) algorithm. A one-dimensional wedge 3.2. Gridconvergence
+model is used for spherical charges, while a two-dimensional
+axisymmetric model is employed for cylindrical charges. When Inordertostudytheinfluenceofmeshconvergencesizeonthe
+Fig.8. Groundreflectedwavepeakoverpressure:(a)Hs ¼1m/kg1/3;(b)Hs ¼2m/kg1/3.
+124
+
+===== PAGE 7 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+propagation process of explosion shock wave, the near-ground
+explosion simulation of 1 kg explosive at 1 m blast height was
+carried out, and the mesh convergence of the first stage and the
+secondstagewasanalyzed,asshowninFig.5.Inthefirststage,the
+grid size is set to 0.5 mm,1.0 mm, and 2.0 mm. In the range of
+0e1 m, the peak overpressure of the incident shock wave is less
+affectedbythegridsize,andthegridsizeofthefirststageis1mm;
+inthesecondstage,themeshsizeissettobe3mm,5mm,10mm,
+20mm,and40mm.Themeshsizehasagreatinfluenceonthepeak
+overpressureintherangeofhorizontaldistancelessthan2m.The
+smaller the mesh size is, the greater the ground reflected wave
+overpressure is. When the proportional distance is greater than
+2m/kg1/3,theoverpressuredifferenceunderdifferentmeshsizesis
+small.Forthegroundreflectedwaveoverpressure,themeshsize
+basically converges at 10 mm. Therefore, in the subsequent
+researchprocess,themeshsizeofthefirststageis1mm,andthe
+meshsizeofthesecondstageis10mm.
+Fig.10. Cumulativedatafractionofrelativedeviation.
+To investigate the influence of grid convergence size on the
+propagation process of explosion shock waves, grid convergence
+analysesareconductedseparatelyforthefirstandsecondstages,as 15.10%. The coefficient of determination R2 ranges from 0.872 to
+showninFig.5.Inthefirststage,gridsizesof0.5mm,1.0mm,and 0.995.Theseresultsclearlydemonstratethatthesimulationmodel
+2.0mmareemployed.Withintherangeof0me1m,thegridsize constructed in this study is capable of accurately predicting the
+hasaminoreffectonthepeakoverpressure.Therefore,agridsizeof peakoverpressureofground-reflectedblastwavesfromTNTnear-
+1mmisselectedforthefirststage.Inthesecondstage,gridsizesof surfaceexplosions.
+3mm,5mm,10mm,20mm,and40mmaretested.Thegridsize
+has a significant impact on the overpressure within a scaled dis- 3.4. Theinfluenceofchargeshape
+tance of less than 2 m. Smaller grid sizes result in higher over-
+pressure from the ground-reflected wave. However, beyond a Typicalexplosiveshapesaregenerallysphericalandcylindrical.
+scaled distance of 2 m, the differences in overpressure among In order toexplorethe difference ofgroundreflected waveover-
+differentgridsizesaresmall.Forthegroundreflectedwavepeak pressurepeakbetweensphericalchargeandcylindricalcharge,the
+overpressure,agridsizeof10mmshowsconvergence.Therefore, simulationstudyofsphericalchargeandcylindricalchargeiscar-
+inthesubsequentresearchprocess,agridsizeof1mmisusedfor riedout.Thedifferenceofpowerfieldbetweencylindricalcharge
+thefirststage,andagridsizeof10mmisusedforthesecondstage. andsphericalchargeisdefinedbyoverpressurepeakshapefactor
+Sp.ThepeakoverpressureshapefactorSp indicatesthatthepeak
+3.3. Modelparametervalidation overpressure generated by the cylindrical charge explosion is
+similar tothatof the equal massspherical charge. The closer the
+Fig.6showsthecomparisonbetweenthesimulationresultsand value is to 1, the closer the ground reflected wave peak over-
+experimental results, with specific values presented inTable 1. It pressureofthecylindricalchargeistothegroundreflectedwave
+can be observed that the average relative error between the peakoverpressureofthesphericalcharge.Thecalculationformula
+simulation results and experimental data ranges from 3.88% to ofthepeakoverpressureshapefactorSpis
+Fig.9. Comparisonofphysicalmodelcalculatedvalueswithrealvalues:(a)YeXiaohuamodel;(b)GB6722-2003model;(c)DefenseEngineeringmodel;(d)HongHaomodel;(e)
+GJB6390.3-2008model.
+125
+
+===== PAGE 8 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+Table3
+Comparisonofpredictiveperformanceofdifferentphysicalmodels.
+Model YeXiaohua GB6722-2003 DefenseEngineering HongHao GJB6390.3-2008
+a 10/% 12.601 3.045 0 30.434 23.922
+a 20/% 33.002 17.3 0 59.414 57.847
+Fig.11. Comparisonofphysicalmodelcalculatedvalueswithrealvalues:(a)YeXiaohuamodel;(b)GB6722-2003model;(c)DefenseEngineeringmodel;(d)HongHaomodel;(e)
+GJB6390.3-2008model.
+reflectedwaveofcylindricalchargewithdifferentlength-diameter
+ratio(L/D)inscaledblastheightof1m/kg1/3,3m/kg1/3and5m/kg1/
+3.Itcanbeseenthatwhenthescaledblastheightisconstant,with
+the increase of the scaled distance, the shape factor Sp decreases
+first,thenincreases,andthendecreases,andtheinfluenceofthe
+charge shape on the peak overpressure of the ground reflection
+wavegraduallydecreases.Ingeneral,whenthescaleddistanceis
+greaterthan3m/kg1/3,theinfluenceofchargeshapeonthepeak
+overpressure of ground reflected wave can be ignored, which is
+consistentwiththeresearchconclusionofXiaoetal.[27].
+3.5. Datasetandpreprocessing
+A dataset of peak overpressure of ground-reflected waves is
+generatedusingthesimulationmodel,consideringasphericalTNT
+charge. The calculations are performed for TNT masses ranging
+Fig.12. Cumulativedatafractionofrelativedeviation. from1kgto10kg(1kg,2kg,5kg,6kg,8kg,10kg),blastheights
+ranging from 1 m to 5 m (with a 1 m interval), and horizontal
+distances ranging from 1 m to 30 m (with a 0.1 m interval),
+resultinginatotalof8730datapoints.
+D
+Sp ¼ D P
+P
+c
+s
+y
+p
+li
+h
+n
+e
+d
+r
+e
+e
+r (16)
+for
+F
+d
+ig
+if
+.
+fe
+8
+re
+d
+n
+is
+t
+p
+s
+la
+c
+y
+al
+s
+e
+t
+d
+he
+bl
+p
+a
+e
+s
+a
+t
+k
+h
+o
+ei
+v
+g
+e
+h
+r
+t
+p
+.
+r
+I
+e
+t
+s
+c
+su
+an
+re
+b
+o
+e
+fg
+o
+r
+b
+o
+s
+u
+e
+n
+rv
+d
+e
+-
+d
+re
+t
+fl
+h
+e
+a
+c
+t
+te
+t
+d
+he
+w
+p
+a
+e
+v
+a
+e
+k
+s
+overpressure remains consistent for the same scaled blast height
+where, DP and DP are the peak values of ground re- and the same scaled distance. Therefore, the equivalent charge
+cylinder sphere
+flectedwaveoverpressureatthesamescaleddistance,respectively. weight,blastheight,andhorizontaldistancearetransformedinto
+Fig. 7 is the peak overpressure shape factor Sp of ground scaledblastheightandscaleddistanceasinputsforthemachine
+Table4
+Comparisonofpredictiveperformanceofdifferentphysicalmodels.
+Model YeXiaohua GB6722-2003 DefenseEngineering HongHao GJB6390.3-2008
+a 10/% 19.519 18.850 0 36.230 0
+a 20/% 37.968 39.171 0 71.390 20.321
+126
+
+===== PAGE 9 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+Fig.13. ComparisonofPIML-1constructedbydifferentphysicalmodelscalculatedvalueswithrealvalues:(a)YeXiaohuamodel;(b)GB6722-2003model;(c)DefenseEngineering
+model;(d)HongHaomodel;(e)GJB6390.3-2008model.
+R
+Rs ¼pffiffiffiffiffi (18)
+3M
+Table2displaysthepartitioningofthedatasetintothreesubsets:
+Dataset-1,Dataset-2,andDataset-3.Dataset-1isdesignatedasthe
+training dataset for training the machine learning. It is further
+divided into 90% of the data for training and 10% for validation.
+Dataset-2 contains data points with scaled distances outside the
+rangeofthetrainingdatasetandisusedtotesttheextrapolation
+capabilityofthemachinelearning.ThedataofDataset-3isinthe
+rangeof training set in scaled distance, which is used totestthe
+generalization ability of neural network in the range of training
+domain.
+Additionally, before feeding the dataset into the machine
+learningmodel,thescaledblastheightandscaleddistanceneedto
+be normalized. This normalizationprocess is defined by Eq. (19),
+Fig.14. Cumulativedatafractionofrelativedeviation.
+whichrestrictstherangeoftheinputvariablestotheinterval[0,1].
+This normalization step aims to enhance the computational effi-
+learningmodel.ThetransformationmodelisdefinedbyEqs.(17)
+ciencyofthemachinelearning.
+and (18). After the transformation, the range of scaled blast
+heightinthedatasetisfrom0.45m/kg1/3to5m/kg1/3,whilethe x(cid:3)x
+rangeofscaleddistanceisfrom0.45m/kg1/3to30m/kg1/3.where, xnorm ¼ xmax (cid:3) m x i
+m
+n
+in
+(19)
+Hrepresentsthescaledblastheightfortheexplosive,Rrepresents
+thehorizontaldistanceoftheexplosive,Mrepresentstheequiva- where,xnorm representsthe normalizeddata, x
+min
+represents the
+lentchargeweightoftheexplosive,Hsrepresentsthescaledblast minimumvalueofthedataset,xmaxrepresentsthemaximumvalue
+height,andRsrepresentsthescaleddistanceoftheexplosive. ofthedataset,andxrepresentstheactualvalueinthedataset.
+4. Performanceevaluations
+4.1. Physicsmodel
+H
+Hs ¼pffiffiffiffiffi (17)
+3M
+Fig.9showsthecomparisonbetweenpredictedandsimulated
+valueswithinthetrainingrangeofDataset-1fordifferentphysical
+Table5
+ComparisonofpredictionperformanceofPIML-1constructedbydifferentphysicalmodels.
+Physicsmodel YeXiaohua GB6722-2003 DefenseEngineering Honghao GJB6390.3-2008
+a 10/% 98.453 98.057 98.057 97.943 97.925
+a 20/% 99.83 99.717 99.774 99.83 99.811
+127
+
+===== PAGE 10 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+Fig.15. ComparisonofPIML-1constructedbydifferentphysicalmodelscalculatedvalueswithrealvalues:(a)YeXiaohuamodel;(b)GB6722-2003model;(c)DefenseEngineering
+model;(d)HongHaomodel;(e)GJB6390.3-2008model.
+deviation,withpartialresultsshowninTable3.Itcanbeobserved
+thatthecumulativedistributionoferrorsfortheHongHaoandGJB
+6390.3-2008modelsisquitesimilar,withtheproportionofrelative
+errorslessthan20%being59.414%and57.847%,respectively.
+Fig.11 presents the comparison betweenpredicted and simu-
+lated values within the training range of Dataset-2 for different
+physicalmodels.Itcanbeseenthattherelativeerrorofmostdata
+ofHongHaomodeliswithintherangeof20%,andthepredicted
+valuesoftheotherfourmodelsarelowerthantherealvalues,that
+is,thepredictedvaluesaregenerallylow.
+Fig.12illustratesthecumulativedatafractionofrelativedevi-
+ation,withpartialresultsshowninTable4.Itcanbeseenthatthe
+Hong Hao model has the highest prediction accuracy, and the
+proportionoferrorlessthan20%is71.93%.TheHongHaomodelis
+suitableforcalculatingtheworkingconditionswithalargescaled
+distance.
+Fig.16. Cumulativedatafractionofrelativedeviation.
+4.2. PIML-1
+models. The discrete points representthe predicteddata, thered
+The PIML-1modelcombinesthe predicteddeviationfromthe
+linerepresentsthey¼xfunction,andtheshadedregionindicatesa
+physicalmodelwiththepredictedresultsofthephysicalmodelto
+20% error range interval. From the graph, it can be observed the
+obtainthepredictedpeakoverpressure.Itisnecessarytoanalyze
+degreeof deviation between the predictedresults and the actual theinfluenceofselectingdifferentphysicalmodelsonthepredic-
+values.Amongthephysicalmodels,TheHongHaomodelhadthe
+tiveperformanceofthemachinelearning.Toachievethis,different
+lowest average relative error of 17.459% and coefficient of deter-
+PIML-1 models wereconstructed byembedding existing physical
+minationof0.761forpredictingDataset-1,whichwaslowerthan
+modelsintothemachinelearning.
+the GJB 6390.3-2008 model. It shows that the overall prediction
+Fig.13showsthecomparisonbetweenthepredictedvalueand
+accuracy of the Hong Hao model is high, and it can accurately
+the real value of the PIML-1 prediction Dataset-1 constructed by
+predicttheworkingconditionswithlowpeakoverpressure,butthe
+differentphysicalmodels.Itcanbeseenthatthepredictionaccu-
+predictionaccuracyislowerthanthatofGJB6390.3-2008model
+racyofPIML-1constructedbydifferentphysicalmodelsisgreatly
+whenpredictingtheworkingconditionswithrelativelyhighpeak
+improvedcomparedwithtraditionalphysicalmodels.Forexample,
+overpressure.
+the average relative error of the Defense Engineering model for
+Fig. 10 illustrates the cumulative data fraction of relative
+predictingtheDataset-1isreducedfrom14.496%to1.140%.Inthe
+Table6
+ComparisonofpredictionperformanceofPIML-1constructedbydifferentphysicalmodels.
+Physicsmodel YeXiaohua GB6722-2003 DefenseEngineering HongHao GJB6390.3-2008
+a 10/% 98.453 98.057 98.057 97.943 97.925
+a 20/% 99.683 99.577 99.683 100. 99.683
+128
+
+===== PAGE 11 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+Fig.17. ComparisonofPIML-2constructedbydifferentphysicalmodelscalculatedvalueswithrealvalues:(a)b¼0;(b)b¼0.2;(c)b¼0.4;(d)b¼0.6;(e)b¼0.8;(f)b¼1.0.
+modelsthathaveerrorslessthan10%isgreaterthan97%,whilethe
+proportionwitherrorslessthan20%isgreaterthan99%.
+TofurthervalidatethegeneralizationcapabilityofPIML-1,the
+prediction accuracy of PIML-1 was tested on Dataset-3. Fig. 15
+compares the predicted and actual values for different PIML-1
+models. It can be observed that the deviation between the pre-
+dictedandactualvaluesfortheHongHaomodeliswithintherange
+of20%.However,forthePIML-1modelsconstructedwiththeother
+four physical models, the predicted values are consistentlylower
+thantheactualvalueswhenpredictingscenarioswithlargerpeak
+overpressure.
+Fig.16illustratesthecumulativedatafractionofrelativedevi-
+ation,withpartialresultsshowninTable6.Itcanbeobservedthat
+thecumulativeerrorscoresofthePIML-1modelsconstructedwith
+differentphysicalmodelsarerelativelyclose,indicatingthatPIML-
+1 possessesgoodgeneralization abilityand themachinelearning
+Fig.18. Cumulativedatafractionofrelativedeviation. has not experienced overfitting or underfitting. Therefore,
+comparedwiththeexistingphysicalmodel,thePIML-1constructed
+by combining the physical model with the neural network can
+Table7
+effectivelyimprovethepredictionaccuracyofthegroundreflected
+ComparisonofpredictionperformanceofPIML-2withdifferentweightparameters
+b. wavepeakoverpressure.
+b 0 0.2 0.4 0.6 0.8 1.0
+a 10/% 97.892 97.761 97.685 97.892 97.761 97.855 4.3. PIML-2
+a 20/% 99.548 99.53 99.417 99.567 99.379 99.605
+ThePIML-2modeladdsaphysicallosstermtothelossfunction
+toadjustthemachinelearningweightandbias.Itisnecessaryto
+predictionconditionwithsmallpeakoverpressure,theprediction studytheinfluenceoftheweightparametersofthephysicallossin
+deviationofthephysicalmodelPIML-1ofdifferentphysicalmodels
+the loss function on the prediction performance of the machine
+iswithintherangeof20%.Forthepredictionconditionwithlarge learning.Therefore,theweightparametersaresetto0e1(interval
+peak overpressure, the prediction deviation of the PIML-1 model
+0.2)totraindifferentPIML-2models.
+constructedbyYeXiaohua,GB6722-2003andDefenseEngineering
+Fig.17showsthecomparisonbetweenthepredictedvalueand
+physicalmodelsisgreaterthan20%,andthepredictedvaluesare
+the real value of different PIML-2 prediction Dataset-1. It can be
+lowerthanthetruevalues.ThepredictionaccuracyofthePIML-1
+seen that the relative error between the predicted value and the
+modelconstructedbythephysicalmodelofHongHaomodeland
+truevalueofdifferentweightparametersislessthan20%forthe
+GJB6390.3-2008modelisrelativelyhigher.
+working condition with small peak overpressure value. For the
+Fig.14illustratesthecumulativedatafractionofrelativedevi-
+workingconditionwithlargepeakoverpressurevalue,therelative
+ation,withpartialresultsshowninTable5.Itcanbeobservedthat
+errorbetweenthepredictedvalueandthetruevalueisgreaterthan
+thephysicalmodelshaveaminimalimpactonthepredictionac-
+20%,andthepredictedvalueislowerthanthetruevalue,indicating
+curacy of PIML-1 within the range of the predicted dataset. The
+that PIML-2 mainly improves the prediction accuracy of the
+proportion of PIML-1 models constructed with different physical
+workingconditionwithsmallpeakoverpressurevalue.Whenthe
+129
+
+===== PAGE 12 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+Fig.19. ComparisonofPIML-2constructedbydifferentphysicalmodelscalculatedvalueswithrealvalues:(a)b¼0;(b)b¼0.2;(c)b¼0.4;(d)b¼0.6;(e)b¼0.8;(f)b¼1.0.
+predictiveperformanceofPIML-2modelsonDataset-3wastested.
+Fig.19presentsthecomparisonbetweenthepredictedandactual
+values for different PIML-2 models. It can be observed that for
+scenarios with larger peak overpressure, the predicted values of
+PIML-2modelswithdifferentweightparametersareconsistently
+lowerthantheactualvalues.
+Fig.20illustratesthecumulativedatafractionofrelativedevi-
+ation,withpartialresultsshowninTable8.Itcanbeobservedthat
+forPIML-2modelswithweightparametersrangingfrom0to1,the
+proportion of errors less than 20% in predicting Dataset-3 is
+consistently higher than 99%. This indicates that the model pos-
+sessesgoodgeneralizationability.Therefore,addingaphysicalloss
+termtothetraditionalneuralnetworkwillnotreducethepredic-
+tionabilityofthephysicalinformationneuralnetwork.PIML-2can
+accuratelypredictthepeakvalueofreflectedwaveoverpressurein
+the range of data set, and the proportion of prediction error less
+Fig.20. Cumulativedatafractionofrelativedeviation. than20%ismorethan99%.
+Table8 5. Extrapolatingperformances
+ComparisonofpredictionperformanceofPIML-2withdifferentweightparameters
+b.
+5.1. PIML-1
+b 0 0.2 0.4 0.6 0.8 1.0
+a 10/% 97.354 97.566 97.143 97.460 97.672 97.989 Inordertofurthertesttheextrapolationabilityof thePIML-1
+a 20/% 99.577 99.471 99.365 99.471 99.577 99.683 model, the prediction accuracy of the predicted Dataset-2 is
+tested,andthepeakoverpressureofthescaleddistanceoutsidethe
+training domain is predicted. Fig. 21 shows the comparison be-
+weight parameter is 0, the prediction accuracy of PIML-1 is the tweenthepredictedvaluesandtherealvaluesofdifferentPIML-1
+highest.Thisisbecausewhentheweightparameteris0,theloss predictionDataset-2.Itcanbeseenthatexceptforthedeviationof
+functionlacksadditionalphysicalloss,sothatthemachinelearning some data points in GB 6722-2003 in the range of 20%, the pre-
+can better fit the data within the data set. When the weight diction deviation of PIML-1 in the other four models is less than
+parameterisgreaterthan0,theweightofPIML-2needstotakeinto 20%.
+accounttheconstraintsofphysicalinformation,sotheprediction Fig.22isthecumulativeerrorscoreofdifferentphysicalmodels
+accuracyisreduced.Ingeneral,theweightparametershavelittle PIML-1 predicting Dataset-2, and the comparison of prediction
+effectonthepredictionaccuracyofthedatainthetrainingdomain. performanceisshowninTable9.Itcanbeseenthatintermsofthe
+Fig.18illustratesthecumulativedatafractionofrelativedevi- extrapolationabilityofPIML-1,theextrapolationabilityofPIML-1
+ation,withpartialresultsshowninTable7.Itcanbeobservedthat constructed by Ye Xiaohua model and GJB 6390.3-2008 model is
+PIML-2exhibitsasignificantimprovementinpredictionaccuracy strong,andtheproportionofrelativeerrorlessthan10%is98.396%
+comparedtothephysicalmodels,withaproportionoferrorsless and95.856%respectively.TheproportionofPIML-1errorlessthan
+than20%notlowerthan99%. 10%constructedbyGB6722-2003modelis85.829%.Ingeneral,the
+TofurthervalidatethegeneralizationcapabilityofPIML-2,the accuracy of the PIML-1 prediction Dataset-2 constructed by
+130
+
+===== PAGE 13 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+Fig.21. ComparisonofPIML-1constructedbydifferentphysicalmodelscalculatedvalueswithrealvalues:(a)YeXiaohuamodel;(b)GB6722-2003model;(c)DefenseEngineering
+model;(d)HongHaomodel;(e)GJB6390.3-2008model.
+different physical models is significantly higher than that of the
+physical model, and the proportion of errors less than 20% is
+increasedfrom0%e30.321%to95.989%e100%.
+Fig. 23 shows the peak overpressure curves predicted by
+differentphysicalmodelsPIML-1withascaledblastheightof1m/
+kg1/3and5m/kg1/3.Thescaleddistancefrom0.45m/kg1/3to20m/
+kg1/3representsthepredictionwithinthetrainingdomain,andthe
+scaleddistancegreaterthan20m/kg1/3representstheprediction
+outsidethetrainingdomain.Itcanbeseenthatasthescaleddis-
+tanceexceedsthetrainingdomainrange,therearesignificantdif-
+ferences in the peak attenuation of overpressure calculated by
+PIML-1 models constructed by different physical models. For
+example, the PIML-1model constructed byGB 6722-2003 model
+rapidlyreducesthepeakoverpressurevaluewhenthescaledblast
+heightis1m/kg1/3andthescaleddistanceisgreaterthan30m/kg1/
+3,whichdoesnotconformtophysicallaws.
+Fig.22. Cumulativedatafractionofrelativedeviation.
+Table9
+ComparisonofpredictionperformanceofPIML-1constructedbydifferentphysicalmodels.
+Physicsmodel YeXiaohua GB6722-2003 DefenseEngineering HongHao GJB6390.3-2008
+a 10/% 98.396 85.829 91.845 92.513 95.856
+a 20/% 100. 95.989 100. 100. 100.
+Fig.23. Peakoverpressureatdifferentscaledblastheight:(a)Hs ¼1m/kg1/3;(b)Hs ¼5m/kg1/3.
+131
+
+===== PAGE 14 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+Fig.24. ComparisonofPIML-2constructedbydifferentphysicalmodelscalculatedvalueswithrealvalues:(a)b¼0;(b)b¼0.2;(c)b¼0.4;(d)b¼0.6;(e)b¼0.8;(f)b¼1.0.
+5.2. PIML-2
+Fig. 24 presents the comparison between the predicted and
+actualvaluesfordifferentPIML-2modelswhenpredictingDataset-
+2. It can be observed that the PIML-2 model with a weight
+parameterof0exhibitssignificantpredictiondeviationsexceeding
+20%forsomedatapoints.Ontheotherhand,thePIML-2models
+with weight parameters ranging from 0.2 to 1.0 show prediction
+deviationswithina20%rangewhencomparedtotheactualvalues.
+Fig.25illustratesthecumulativedatafractionofrelativedevi-
+ation, with partial results shown in Table 10. It can be clearly
+observed that the extrapolation predictive performance of the
+PIML-2modelwithaweightparameterof0issignificantlylower
+thanthatofthemodelswithweightparametersrangingfrom0.2to
+1.0. This indicates that the inclusion of aweight term containing
+physicaltermsinthemachinelearninglossfunctioncaneffectively
+Fig.25. Cumulativedatafractionofrelativedeviation. enhance the machine learning's extrapolation capability and
+improvethepredictionaccuracyofdatabeyondthedatasetrange.
+Whentheweightparameterbisgreaterthan0,theproportionof
+Table10
+neural network prediction errors less than 20% for Dataset-2 in
+ComparisonofpredictionperformanceofPIML-2withdifferentweightparameters
+b. PIML-2is100%,andthepredictionaccuracyissignificantlyhigher
+thanexistingphysicalmodels.
+b 0 0.2 0.4 0.6 0.8 1.0
+Fig. 26 is the peak overpressure curve of different weight pa-
+a 10/% 72.059 95.053 100. 97.46 95.455 96.524 rametersPIML-2predictingthescaledblastheightof1m/kg1/3and
+a 20/% 84.893 100. 100. 100. 100. 100. 5 m/kg1/3. It can be seen that whenthe scaled distance is higher
+than 20 m/kg1/3, the peak overpressure predicted by the PIML-2
+Fig.26. Peakoverpressureatdifferentscaledblastheight:(a)Scaledblastheight1m/kg1/3;(b)Scaledblastheight5m/kg1/3.
+132
+
+===== PAGE 15 =====
+H.Zhang,Y.Xu,L.Xiaoetal. DefenceTechnology41(2024)119e133
+modelwithweightparameter0increaseswiththescaleddistance, [2] Mostert FJ. Challenges in blast protection research. Defence Technology
+whichobviouslydoesnotconformtotheexistingphysicallaws.The
+2018;14:426e32.
+[3] BarkerWE.Explosionsinair[M].Austin,TX,US:UniversityofTexasPress;
+peakoverpressureofthePIML-2modelwiththeweightparameter
+1973.
+intherangeof0.2e1.0graduallydecreaseswiththescaleddistance [4] DuanXY,CuiQZ,GuoXY,JiaoQJ.Experimentalinvestigationofgroundre-
+in the range of 0e50 m/kg1/3, and the decrease in the range of flectedoverpressureofshockwaveinairblast.ActaArmamentarii2016;37:
+20e50 m/kg1/3 is different with the weight parameter. The pre-
+2277e83.
+[5] FormbySA,WhartonRK.BlastcharacteristicsandTNTequivalencevaluesfor
+dictionresultisbetterwhentheweightparameteris0.6e0.8. some commercial explosives detonated at ground level. J Hazard Mater
+1996;50:183e98.
+[6] WuCQ,HaoW.Modelingofsimultaneousgroundshockandairblastpressure
+6. Conclusions
+on nearby structures from surface explosions. Int J Impact Eng 2005;31:
+699e717.
+Themachinelearningmodelsconstructedbasedonthedevia- [7] XiaoW,Andrae M,Gebbeken N.AirblastTNTequivalence factors ofhigh
+explosivematerialPETNforbarecharges.JHazardMater2019;377:152e62.
+tion between predicted values and actual values from physical
+[8] XiaoW,AndraeM,GebbekenN.AirblastTNTequivalenceconceptforblast-
+models accurately predict boththe peak overpressurewithin the resistantdesign.IntJMechSci2020;185:105871.
+datasetrangeandoutsidethedatasetrange.WhentheYeXiaohua [9] WangLQ,KongDR.Influenceofgroundimpedanceonexplosiveshockwave
+and GJB 6390.3-2008 models are embedded in the machine testaccuracy.IntJImpactEng2023;171:104395.
+[10] RietkerkR,HeineA,RiedelW.Physics-informedmachinelearningmodelfor
+learningframework,theextrapolationabilityisstrong.Compared predictionoflong-rodpenetrationdepthinasemi-infinitetarget.IntJImpact
+to the existing physical models, the physical-informed machine Eng2023;173:104465.
+learningmodelreducestheaverageerrorinpredictingthedataset [11] RyanNeeraj Mohan Sushma Shannon, Le H. The application of machine
+learninginmicrometeoroid andorbitaldebris.IntJImpactEng2023;181:
+from 17.459%e48.588% to 1.0822% to 1.1434% and increases the
+104727.
+proportionofrelativeerrorslessthan20%from0to59.4%toover [12] RyanNeerajMohanSushmaShannon,ArunKumarAV,etal.Machinelearning
+99%. forpredictingtheoutcomeofterminalballisticsevents.DefenceTechnology
+2024;31:14e26.
+By incorporating physical constraints into the loss function of
+[13] YeXH.Militaryblastingengineering.Beijing:PLAPublishingHouse;1998.
+traditional machine learning, the extrapolation abilityof the ma- [14] NationalStandardsofthePeople’s.RepublicofChinaGB6722-2003Blasting
+chinelearningcanbeeffectivelyenhanced,avoidingthegeneration SafetyRegulations.Beijing:ChinaStandardsPublishingHouse;2003.p.43.
+[15] SuiSY.Terminaleffectstudies.2000.
+of data that violates physical laws. When predicting peak over-
+[16] HaoH,StewartM,LiZX,ShiYC.RCcolumnfailureprobabilitiestoblastloads.
+pressure values beyond the training domain proportion, the ma- IntJProtStruct2010;1:571e91.
+chine learning models based on physical information exhibit a [17] National standards of the people's Republic of China GB6390.3-2008 test
+methodforstaticexplosivepowerofsurfacekillmissilewarhead.Beijing:
+proportionoferrorslessthan20%increasingfrom84.893%to100%,
+ChinaStandardPress;2008.p.3e5.
+and their prediction accuracy is significantly higher than that of [18] XiaoW,AndraeM,GebbekenN.Developmentofanewempiricalformulafor
+existingphysicalmodels. predictionoftriplepointpath.ShockWaves2020;30:677e86.
+Anewmethodforquicklyconstructinganexplosionpowerfield [19] ZhaoXG,XingangShirvanKoroushSalko,RobertK,GuoFD.Ontheprediction
+ofcriticalheatfluxusingaphysics-informedmachinelearning-aidedframe-
+is proposed by accurately predicting the peak overpressure of work.ApplThermEng:Design,processes,equipment,economics2020;164:
+ground reflected waves through physical information neural net- 114540.
+works.Inthefuture,thestudywillconsiderestablishingpredictive [20] BorveSBA,OmangM,etal.AcomparativestudyofANSYSAUTODYNand
+RSPHsimulationsofblastwaves.Proceedingofthe3rdERCOFTACSPHERIC
+parameterssuchasthearrivaltimeoftheblastshockwave,positive workshoponSPHapplications.2008.p.1e6.
+pressureduration,andspecificimpulsetofullyexploitthepotential [21] AutodynNN.Theorymanual.Horsham,UK.CenturyDynamicsLtd;2003.
+of the physics-informed machine learning model and develop a [22] ZhangYL,WangSQ,YuanJF,LiZR.Experimentalresearchonsimilaritylawof
+expllosiveshockwaveparameterswithdifferentordersofmagnitudeTNT.
+high-precision rapid calculation model for the blast shockwave JournalofProjectiles,Rockets,MissilesandGuidance2016;36:53e6.
+powerfield. [23] ZhangYL,SuJJ,JiJR,GouBW,HeXS,YanXM.Effectofoverpressuretest
+methodoncalculatedresultsofTNTequivalence,37.ChineseJournalofEx-
+plosives&Propellants;2014.p.16e9.
+Declarationofcompetinginterest
+[24] TangJK.Researchontheevaluationmethodofexplosiveshockwaveaction
+capabilityoftypical energeticmaterials.NanjingUniversityofScience and
+The authors declare that they have no known competing Technology;2023.
+financial interests or personal relationships that could have [25] TongX.Researchonmeasurementanddataprocessingmethodsforshock
+wavepressureinexplosivefields.Nanjing:NanjingUniversityofScienceand
+appearedtoinfluencetheworkreportedinthispaper.
+Technology;2015.
+[26] ZhouBS,ZhangLH,WangSL,etal.Numericalsimulationandexperimental
+References researchonTNTexplosionshockwave.JournalofProjectiles,Rockets,Missiles
+andGuidance2010;30:88e91.
+[27] Xiao W, Andrae M, Gebbeken N. Effect of charge shape and initiation
+[1] Xu WL, Wang C, Yuan JM, Goh WL, Li T. Investigation on energy output configurationofexplosivecylindersdetonatinginfreeaironblast-resistant
+structureofexplosivesnear-groundexplosion.DefenceTechnology2020;16: design.JStructEng2020;146(8):01020146.
+290e8.
+133

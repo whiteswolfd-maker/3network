@@ -1,0 +1,169 @@
+{"kind":"deck","id":"pr/iriog9","name":"Deck"}
+{"kind":"layout","layoutId":"75f36d7b-b56a-476f-a048-375dd913811d","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"37e6816c-a5ec-4dcc-81e6-576034892226","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/vf8ncc","slide":1,"title":"(a)","textShapes":37}
+{"kind":"textbox","id":"sh/uhkb6l0n","slide":1,"name":"panel-a","text":"(a)","textPreview":"(a)","textChars":3,"textLines":1,"bbox":[28,20,80,34]}
+{"kind":"textbox","id":"sh/hkbah0jy","slide":1,"name":"flow-title","text":"流场网络","textPreview":"流场网络","textChars":4,"textLines":1,"bbox":[82,20,760,34]}
+{"kind":"textbox","id":"sh/gj2t8vit","slide":1,"name":"raw-input-circle","text":"τ","textPreview":"τ","textChars":1,"textLines":1,"bbox":[38,250,68,44]}
+{"kind":"textbox","id":"sh/7utsb61w","slide":1,"name":"flow-normalized-inputs","text":"归一化输入\n\nζ*\n\nτ*","textPreview":"归一化输入 |  | ζ* |  | τ*","textChars":13,"textLines":5,"bbox":[165,120,130,300]}
+{"kind":"shape","id":"sh/6t0r2lkb","slide":1,"bbox":[110,262,52,17]}
+{"kind":"textbox","id":"sh/tgbadgj2","slide":1,"text":"τ","textPreview":"τ","textChars":1,"textLines":1,"bbox":[112,281,55,22]}
+{"kind":"textbox","id":"sh/8v294b2h","slide":1,"name":"flow-network-label","text":"10 个全连接隐藏层，每层 32 个神经元","textPreview":"10 个全连接隐藏层，每层 32 个神经元","textChars":21,"textLines":1,"bbox":[345,83,600,28]}
+{"kind":"shape","id":"sh/jq9s7610","slide":1,"name":"flow-node-left-0","bbox":[370,135,20,20]}
+{"kind":"shape","id":"sh/yp0ry1kf","slide":1,"name":"flow-node-left-1","bbox":[370,177,20,20]}
+{"kind":"shape","id":"sh/4b2xsbah","slide":1,"name":"flow-node-left-2","bbox":[370,219,20,20]}
+{"kind":"shape","id":"sh/pcby1grm","slide":1,"name":"flow-node-left-3","bbox":[370,261,20,20]}
+{"kind":"shape","id":"sh/29kfqlsb","slide":1,"name":"flow-node-left-4","bbox":[370,303,20,20]}
+{"kind":"shape","id":"sh/3atgzq9w","slide":1,"name":"flow-node-left-5","bbox":[370,345,20,20]}
+{"kind":"shape","id":"sh/g72xoba5","slide":1,"name":"flow-node-right-0","bbox":[690,135,20,20]}
+{"kind":"shape","id":"sh/h8byxgrq","slide":1,"name":"flow-node-right-1","bbox":[690,177,20,20]}
+{"kind":"shape","id":"sh/u5kfm1sz","slide":1,"name":"flow-node-right-2","bbox":[690,219,20,20]}
+{"kind":"shape","id":"sh/f6tgv69k","slide":1,"name":"flow-node-right-3","bbox":[690,261,20,20]}
+{"kind":"shape","id":"sh/03mh0fq9","slide":1,"name":"flow-node-right-4","bbox":[690,303,20,20]}
+{"kind":"shape","id":"sh/14fy90ru","slide":1,"name":"flow-node-right-5","bbox":[690,345,20,20]}
+{"kind":"shape","id":"sh/98r6xgf2","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/o7ip4beh","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/n69ov6xw","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/mlg721wb","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/1k76twfq","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/0jyp0re5","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/zipormxk","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/ehgnyhwf","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/dg76pwfu","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/cfy5wre9","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/2lc36xc7","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/3ml4zidc","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/4nel8nux","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/ponm1svi","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/uhc32dcv","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/vil4vidg","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/gjul4nu1","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/hk3mxsvm","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/6ts3ydwz","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/7u1krydk","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/z6l03eh0","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/y5cza9gf","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/l8ni5oz6","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/k7uhcjyl","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/bil0zuh4","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/ahcz69gj","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/x43i14za","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/cjuh8zyp","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/ne10vuhs","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/2dsz2pg7","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/sjqxwve5","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/dkze50fq","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/qhofulwz","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/rihw3qxk","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/0nqx0veh","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/1ozy90f2","slide":1,"bbox":[0,0,0,0]}
+{"kind":"textbox","id":"sh/el8fy5wb","slide":1,"name":"flow-layer-dots","text":"⋯","textPreview":"⋯","textChars":1,"textLines":1,"bbox":[525,218,50,30]}
+{"kind":"shape","id":"sh/fmhw7qxw","slide":1,"bbox":[297,253,58,18]}
+{"kind":"shape","id":"sh/gr6xobex","slide":1,"bbox":[713,253,58,18]}
+{"kind":"textbox","id":"sh/hsfexgfi","slide":1,"name":"flow-predictions","text":"预测值\n\nu*\n\np*\n\nρ*","textPreview":"预测值 |  | u* |  | p* |  | ρ*","textChars":15,"textLines":7,"bbox":[785,125,240,280]}
+{"kind":"textbox","id":"sh/xwnm583a","slide":1,"name":"flow-time-ad","text":"I\n\n∂/∂τ","textPreview":"I |  | ∂/∂τ","textChars":7,"textLines":3,"bbox":[1070,150,115,210]}
+{"kind":"shape","id":"sh/cbelc3mp","slide":1,"bbox":[1028,245,38,16]}
+{"kind":"textbox","id":"sh/ba543yl4","slide":1,"name":"flow-time-derivative","text":"u\np\nρ\n\n∂u/∂τ\n∂p/∂τ\n∂ρ/∂τ","textPreview":"u | p | ρ |  | ∂u/∂τ | ∂p/∂τ | ∂ρ/∂τ","textChars":24,"textLines":7,"bbox":[1218,150,115,210]}
+{"kind":"shape","id":"sh/a9w3at4j","slide":1,"bbox":[1187,245,28,16]}
+{"kind":"textbox","id":"sh/l07m9836","slide":1,"name":"flow-space-ad","text":"I\n\n∂/∂ζ","textPreview":"I |  | ∂/∂ζ","textChars":7,"textLines":3,"bbox":[1366,150,115,210]}
+{"kind":"shape","id":"sh/kzelgnml","slide":1,"bbox":[1335,245,28,16]}
+{"kind":"textbox","id":"sh/zy547il0","slide":1,"name":"flow-equation-loss","text":"控制方程\n质量 / 动量 / 能量\n\n边界条件\n\n初始条件","textPreview":"控制方程 | 质量 / 动量 / 能量 |  | 边界条件 |  | 初始条件","textChars":29,"textLines":6,"bbox":[1515,115,230,285]}
+{"kind":"shape","id":"sh/yxw3ed4v","slide":1,"bbox":[1485,245,27,16]}
+{"kind":"textbox","id":"sh/947mds3i","slide":1,"name":"flow-training-data","text":"训练数据\n\n归一化","textPreview":"训练数据 |  | 归一化","textChars":9,"textLines":3,"bbox":[1770,48,230,70]}
+{"kind":"textbox","id":"sh/83ylkn2x","slide":1,"name":"flow-data-loss","text":"流场损失\n\nλ_d L_data\n+ λ_eq L_eq","textPreview":"流场损失 |  | λ_d L_data | + λ_eq L_eq","textChars":28,"textLines":4,"bbox":[1770,145,230,165]}
+{"kind":"shape","id":"sh/q98jepkf","slide":1,"bbox":[1748,245,20,16]}
+{"kind":"shape","id":"sh/ra107u10","slide":1,"bbox":[1879,120,14,22]}
+{"kind":"shape","id":"sh/sba1gz25","slide":1,"bbox":[1275,368,0,0.8]}
+{"kind":"shape","id":"sh/dcji9kjq","slide":1,"bbox":[1275,368,0.8,145]}
+{"kind":"textbox","id":"sh/edsjipkb","slide":1,"name":"detach-note","text":"断梯度（detach）","textPreview":"断梯度（detach）","textChars":11,"textLines":1,"bbox":[1290,430,135,24]}
+{"kind":"shape","id":"sh/fe10bu1w","slide":1,"bbox":[25,475,1998,0.8]}
+{"kind":"textbox","id":"sh/0fa1kz2h","slide":1,"name":"panel-b","text":"(b)","textPreview":"(b)","textChars":3,"textLines":1,"bbox":[28,496,80,34]}
+{"kind":"textbox","id":"sh/1gjid4j2","slide":1,"name":"interface-title","text":"界面网络（区间约束）","textPreview":"界面网络（区间约束）","textChars":10,"textLines":1,"bbox":[82,496,900,34]}
+{"kind":"textbox","id":"sh/2hcjm9kn","slide":1,"name":"interface-normalized-input","text":"归一化输入\n\nτ*","textPreview":"归一化输入 |  | τ*","textChars":9,"textLines":3,"bbox":[165,580,130,300]}
+{"kind":"shape","id":"sh/n2lkfe1s","slide":1,"bbox":[70,276,0.8,430]}
+{"kind":"shape","id":"sh/7uhwb658","slide":1,"bbox":[70,706,95,0.8]}
+{"kind":"textbox","id":"sh/m98fi1on","slide":1,"text":"归一化","textPreview":"归一化","textChars":3,"textLines":1,"bbox":[84,660,78,22]}
+{"kind":"shape","id":"sh/9wjedgne","slide":1,"bbox":[297,700,58,18]}
+{"kind":"textbox","id":"sh/8vaxkbmt","slide":1,"name":"interface-network-label","text":"6 个全连接隐藏层，每层 50 个神经元","textPreview":"6 个全连接隐藏层，每层 50 个神经元","textChars":20,"textLines":1,"bbox":[345,540,600,28]}
+{"kind":"shape","id":"sh/vy1gfq5k","slide":1,"name":"interface-node-left-0","bbox":[370,595,20,20]}
+{"kind":"shape","id":"sh/uxsfml4z","slide":1,"name":"interface-node-left-1","bbox":[370,637,20,20]}
+{"kind":"shape","id":"sh/h0jyhgnq","slide":1,"name":"interface-node-left-2","bbox":[370,679,20,20]}
+{"kind":"shape","id":"sh/wzaxovm5","slide":1,"name":"interface-node-left-3","bbox":[370,721,20,20]}
+{"kind":"shape","id":"sh/j21gjq5g","slide":1,"name":"interface-node-left-4","bbox":[370,763,20,20]}
+{"kind":"shape","id":"sh/i1sfql4v","slide":1,"name":"interface-node-left-5","bbox":[370,805,20,20]}
+{"kind":"shape","id":"sh/grux0v29","slide":1,"name":"interface-node-right-0","bbox":[690,595,20,20]}
+{"kind":"shape","id":"sh/1s3e903u","slide":1,"name":"interface-node-right-1","bbox":[690,637,20,20]}
+{"kind":"shape","id":"sh/e5cvylk3","slide":1,"name":"interface-node-right-2","bbox":[690,679,20,20]}
+{"kind":"shape","id":"sh/f6lw7qlo","slide":1,"name":"interface-node-right-3","bbox":[690,721,20,20]}
+{"kind":"shape","id":"sh/s3udwv2x","slide":1,"name":"interface-node-right-4","bbox":[690,763,20,20]}
+{"kind":"shape","id":"sh/t43e503i","slide":1,"name":"interface-node-right-5","bbox":[690,805,20,20]}
+{"kind":"shape","id":"sh/61svulk7","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/r2lw3qls","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/4zadsb21","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/50je1g3m","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/it4fq507","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/3udwjahs","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/4vmxsfix","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/5wvelkzi","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/upkvm50v","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/vqdwfahg","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/grmxovi1","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/hsveh0zm","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/elofyp0f","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/fmxwruhk","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/9gzihoj2","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/ofqhoj2h","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/nuh0fe1w","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/2t8zmtkb","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/1szydojq","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/0rqhkj25","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/fqhgbe10","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/epozi9kf","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/lojip8ja","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/knahw32p","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/432t8bux","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/54bahgvi","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/i1kb61cr","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/32tsf6dc","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/gz2t4bu1","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/h0badgvm","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/ux0b21wv","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/vytsb6dg","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/8bi90rep","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/tcra9wva","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/b6pcjmxc","slide":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/a5gbqhgr","slide":1,"bbox":[0,0,0,0]}
+{"kind":"textbox","id":"sh/x8rulwf2","slide":1,"name":"interface-layer-dots","text":"⋯","textPreview":"⋯","textChars":1,"textLines":1,"bbox":[525,678,50,30]}
+{"kind":"shape","id":"sh/w7itsryh","slide":1,"bbox":[713,710,58,18]}
+{"kind":"textbox","id":"sh/ja9cn6x8","slide":1,"name":"interface-prediction","text":"预测值\n\nR*","textPreview":"预测值 |  | R*","textChars":7,"textLines":3,"bbox":[785,600,220,220]}
+{"kind":"textbox","id":"sh/y90bu1gn","slide":1,"name":"interface-time-ad","text":"I\n\n∂/∂τ","textPreview":"I |  | ∂/∂τ","textChars":7,"textLines":3,"bbox":[1045,620,115,180]}
+{"kind":"shape","id":"sh/lwrupwfe","slide":1,"bbox":[1008,710,32,16]}
+{"kind":"textbox","id":"sh/kvitwryt","slide":1,"name":"interface-time-derivative","text":"R\nL\nR_dot\nL_dot","textPreview":"R | L | R_dot | L_dot","textChars":15,"textLines":4,"bbox":[1195,620,120,180]}
+{"kind":"shape","id":"sh/7y9cr6xk","slide":1,"bbox":[1163,710,27,16]}
+{"kind":"textbox","id":"sh/6x0by1gz","slide":1,"name":"interface-space-ad","text":"I\n\n∂/∂ζ","textPreview":"I |  | ∂/∂ζ","textChars":7,"textLines":3,"bbox":[1350,620,115,180]}
+{"kind":"shape","id":"sh/6h8vupov","slide":1,"bbox":[1318,710,28,16]}
+{"kind":"textbox","id":"sh/r2hwna5g","slide":1,"name":"interface-equation-loss","text":"控制方程\n\n初始条件","textPreview":"控制方程 |  | 初始条件","textChars":10,"textLines":3,"bbox":[1500,575,220,270]}
+{"kind":"shape","id":"sh/s3adwf61","slide":1,"bbox":[1468,710,27,16]}
+{"kind":"textbox","id":"sh/t4jepknm","slide":1,"name":"interval-data","text":"区间数据\nR_s⁻ ≤ R ≤ R_s⁺","textPreview":"区间数据 | R_s⁻ ≤ R ≤ R_s⁺","textChars":20,"textLines":2,"bbox":[1710,710,285,95]}
+{"kind":"textbox","id":"sh/e5svyp47","slide":1,"name":"interface-data-loss","text":"界面损失\nλ_Rc L_interval + λ_Req L_eq","textPreview":"界面损失 | λ_Rc L_interval + λ_Req L_eq","textChars":33,"textLines":2,"bbox":[1710,585,285,105]}
+{"kind":"shape","id":"sh/f61wru5s","slide":1,"bbox":[1852,692,14,18]}
+{"kind":"textbox","id":"sh/g7ad0zmx","slide":1,"name":"given-rs-note","text":"R_s 为给定数据","textPreview":"R_s 为给定数据","textChars":9,"textLines":1,"bbox":[1765,510,260,35]}
+{"kind":"shape","id":"sh/18jet4ni","slide":1,"bbox":[1852,915,0.8,55]}
+{"kind":"shape","id":"sh/u9ovmlon","slide":1,"bbox":[372,969,1480,0.8]}
+{"kind":"shape","id":"sh/vaxwfq58","slide":1,"bbox":[372,738,0,231]}
+{"kind":"shape","id":"sh/x4nyl87q","slide":1,"bbox":[340,742,42,14]}
+{"kind":"textbox","id":"sh/c3ehs365","slide":1,"name":"backpropagation","text":"反向传播：更新网络参数","textPreview":"反向传播：更新网络参数","textChars":11,"textLines":1,"bbox":[870,940,500,30]}
+{"kind":"textbox","id":"sh/b25gjyp0","slide":1,"name":"legend-title","text":"图例","textPreview":"图例","textChars":2,"textLines":1,"bbox":[1420,890,120,28]}
+{"kind":"shape","id":"sh/a1czqt8f","slide":1,"name":"legend-neuron-shape","bbox":[1420,920,22,22]}
+{"kind":"textbox","id":"sh/lsnyp872","slide":1,"name":"legend-neuron-label","text":"神经元","textPreview":"神经元","textChars":3,"textLines":1,"bbox":[1448,914,74,34]}
+{"kind":"shape","id":"sh/k7ehw36h","slide":1,"name":"legend-input-shape","bbox":[1520,920,22,22]}
+{"kind":"textbox","id":"sh/z65gnypw","slide":1,"name":"legend-input-label","text":"输入量","textPreview":"输入量","textChars":3,"textLines":1,"bbox":[1548,914,74,34]}
+{"kind":"shape","id":"sh/y5wzutob","slide":1,"name":"legend-prediction-shape","bbox":[1620,920,22,22]}
+{"kind":"textbox","id":"sh/1w3ydo7i","slide":1,"name":"legend-prediction-label","text":"预测值","textPreview":"预测值","textChars":3,"textLines":1,"bbox":[1648,914,74,34]}
+{"kind":"shape","id":"sh/gbuxkjqd","slide":1,"name":"legend-ad-shape","bbox":[1720,920,22,22]}
+{"kind":"textbox","id":"sh/srypg325","slide":1,"name":"legend-ad-label","text":"自动微分","textPreview":"自动微分","textChars":4,"textLines":1,"bbox":[1748,914,74,34]}
+{"kind":"shape","id":"sh/ts7qp8jq","slide":1,"name":"legend-equation-shape","bbox":[1820,920,22,22]}
+{"kind":"textbox","id":"sh/6pg7edkf","slide":1,"name":"legend-equation-label","text":"方程损失","textPreview":"方程损失","textChars":4,"textLines":1,"bbox":[1848,914,74,34]}
+{"kind":"shape","id":"sh/rqp8ni1k","slide":1,"name":"legend-data-shape","bbox":[1920,920,22,22]}
+{"kind":"textbox","id":"sh/0vipkn2h","slide":1,"name":"legend-data-label","text":"数据损失","textPreview":"数据损失","textChars":4,"textLines":1,"bbox":[1948,914,74,34]}
+{"kind":"notes","id":"nt/vf8ncc","slide":1,"text":"中文翻译依据：Fulin Xing et al., Modeling Dynamic Gas–Liquid Interfaces in Underwater Explosions Using Interval-Constrained Physics-Informed Neural Networks, Figure 4.\n本页是原论文 Figure 4 的可编辑中文复刻，不叠加本项目的三网络设计。\n所有框、神经元、连线、箭头、文字和图例都可以在 PowerPoint 中单独选中和修改。"}

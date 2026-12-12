@@ -1,0 +1,47 @@
+{
+  "paper_01": {
+    "name": "Physics-informed machine learning model for prediction of ground__reflected wave peak overpressure.pdf",
+    "pages": 15,
+    "text_path": "tmp\\pdfs\\paper_errors\\paper_01.txt"
+  },
+  "paper_02": {
+    "name": "Physics-informed machine learning.pdf",
+    "pages": 19,
+    "text_path": "tmp\\pdfs\\paper_errors\\paper_02.txt"
+  },
+  "paper_03": {
+    "name": "Physics-informed neural network model for predicting projectile.pdf",
+    "pages": 15,
+    "text_path": "tmp\\pdfs\\paper_errors\\paper_03.txt"
+  },
+  "paper_04": {
+    "name": "Physics-informed neural networks for solving two-phase.pdf",
+    "pages": 40,
+    "text_path": "tmp\\pdfs\\paper_errors\\paper_04.txt"
+  },
+  "paper_05": {
+    "name": "Physics Informed Deep Learning (Part I) Data-driven.pdf",
+    "pages": 22,
+    "text_path": "tmp\\pdfs\\paper_errors\\paper_05.txt"
+  },
+  "paper_06": {
+    "name": "Physics Informed Deep Learning (Part II) Data-driven.pdf",
+    "pages": 19,
+    "text_path": "tmp\\pdfs\\paper_errors\\paper_06.txt"
+  },
+  "paper_07": {
+    "name": "Physics-informed machine l...ted wave peak overpressure_Haoyu Zhang.pdf",
+    "pages": 15,
+    "text_path": "tmp\\pdfs\\paper_errors\\paper_07.txt"
+  },
+  "paper_08": {
+    "name": "Modeling Dynamic Gas–Liquid Interfaces in.pdf",
+    "pages": 20,
+    "text_path": "tmp\\pdfs\\paper_errors\\paper_08.txt"
+  },
+  "paper_09": {
+    "name": "Challenges and advancements in modeling shock fronts withphysics-informed neural networks A review and benchmarking study.pdf",
+    "pages": 19,
+    "text_path": "tmp\\pdfs\\paper_errors\\paper_09.txt"
+  }
+}

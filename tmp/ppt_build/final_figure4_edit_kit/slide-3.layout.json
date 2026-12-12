@@ -1,0 +1,2336 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/ji3jid",
+    "id": "ji3jid",
+    "slide": 3,
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 2048,
+      "height": 1000
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light",
+        "eastAsianTypeface": "Calibri Light",
+        "complexScriptTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri",
+        "eastAsianTypeface": "Calibri",
+        "complexScriptTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Microsoft YaHei",
+      "Times New Roman"
+    ]
+  },
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/l0jyd0z2",
+      "id": "1",
+      "name": "library-title",
+      "bbox": [
+        56,
+        30,
+        1400,
+        48
+      ],
+      "geometry": "rect",
+      "text": "论文 Figure 4 可替换元件库",
+      "textPreview": "论文 Figure 4 可替换元件库",
+      "resolvedFontSize": 34,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 34,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "论文 Figure 4 可替换元件库"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "论文 Figure 4 可替换元件库",
+          "resolvedTextStyle": {
+            "fontSize": 34,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "论文 Figure 4 可替换元件库",
+              "fontSize": 34,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yx8zilgr",
+      "id": "2",
+      "name": "library-subtitle",
+      "bbox": [
+        58,
+        82,
+        1500,
+        34
+      ],
+      "geometry": "rect",
+      "text": "每个元件都是独立对象。复制到第 1 页后，直接替换文字、变量和损失项。",
+      "textPreview": "每个元件都是独立对象。复制到第 1 页后，直接替换文字、变量和损失项。",
+      "resolvedFontSize": 17,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 17,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "每个元件都是独立对象。复制到第 1 页后，直接替换文字、变量和损失项。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "每个元件都是独立对象。复制到第 1 页后，直接替换文字、变量和损失项。",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "每个元件都是独立对象。复制到第 1 页后，直接替换文字、变量和损失项。",
+              "fontSize": 17,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zyhgbqhc",
+      "id": "3",
+      "name": "library-card-1",
+      "bbox": [
+        56,
+        145,
+        440,
+        250
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#E3F1DB",
+      "lineColor": "#84BB68",
+      "lineWidth": 1.5
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8nah8vyt",
+      "id": "4",
+      "name": "library-card-title-1",
+      "bbox": [
+        80,
+        163,
+        392,
+        36
+      ],
+      "geometry": "rect",
+      "text": "输入变量",
+      "textPreview": "输入变量",
+      "resolvedFontSize": 23,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 23,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "输入变量"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "输入变量",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "输入变量",
+              "fontSize": 23,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9ojih0ze",
+      "id": "5",
+      "name": "library-input-symbols",
+      "bbox": [
+        82,
+        221,
+        388,
+        138
+      ],
+      "geometry": "rect",
+      "text": "τ\n\nζ*     τ*",
+      "textPreview": "τ |  | ζ*     τ*",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "τ"
+          },
+          {
+            "index": 2,
+            "text": ""
+          },
+          {
+            "index": 3,
+            "text": "ζ*     τ*"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "τ",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "τ",
+              "fontSize": 24,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "ζ*     τ*",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ζ*     τ*",
+              "fontSize": 24,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mlsz65gn",
+      "id": "6",
+      "name": "library-card-2",
+      "bbox": [
+        556,
+        145,
+        440,
+        250
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#DDEAF7",
+      "lineColor": "#79A9DF",
+      "lineWidth": 1.5
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nm10fah8",
+      "id": "7",
+      "name": "library-card-title-2",
+      "bbox": [
+        580,
+        163,
+        392,
+        36
+      ],
+      "geometry": "rect",
+      "text": "预测变量",
+      "textPreview": "预测变量",
+      "resolvedFontSize": 23,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 23,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "预测变量"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "预测变量",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "预测变量",
+              "fontSize": 23,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/or6hcbyp",
+      "id": "8",
+      "name": "library-prediction-symbols",
+      "bbox": [
+        582,
+        221,
+        388,
+        138
+      ],
+      "geometry": "rect",
+      "text": "ρ*     u*     p*\n\nR*",
+      "textPreview": "ρ*     u*     p* |  | R*",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ρ*     u*     p*"
+          },
+          {
+            "index": 2,
+            "text": ""
+          },
+          {
+            "index": 3,
+            "text": "R*"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ρ*     u*     p*",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ρ*     u*     p*",
+              "fontSize": 24,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "R*",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "R*",
+              "fontSize": 24,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pszy5gza",
+      "id": "9",
+      "name": "library-card-3",
+      "bbox": [
+        1056,
+        145,
+        440,
+        250
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#F8DDDA",
+      "lineColor": "#E2837B",
+      "lineWidth": 1.5
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5sjyhkby",
+      "id": "10",
+      "name": "library-card-title-3",
+      "bbox": [
+        1080,
+        163,
+        392,
+        36
+      ],
+      "geometry": "rect",
+      "text": "自动微分",
+      "textPreview": "自动微分",
+      "resolvedFontSize": 23,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 23,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "自动微分"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "自动微分",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "自动微分",
+              "fontSize": 23,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/krax8fat",
+      "id": "11",
+      "name": "library-derivative-symbols",
+      "bbox": [
+        1082,
+        215,
+        388,
+        150
+      ],
+      "geometry": "rect",
+      "text": "I\n\n∂/∂τ\n\n∂/∂ζ",
+      "textPreview": "I |  | ∂/∂τ |  | ∂/∂ζ",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "I"
+          },
+          {
+            "index": 2,
+            "text": ""
+          },
+          {
+            "index": 3,
+            "text": "∂/∂τ"
+          },
+          {
+            "index": 4,
+            "text": ""
+          },
+          {
+            "index": 5,
+            "text": "∂/∂ζ"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "I",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "I",
+              "fontSize": 24,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "∂/∂τ",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "∂/∂τ",
+              "fontSize": 24,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 5,
+          "text": "∂/∂ζ",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "∂/∂ζ",
+              "fontSize": 24,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jq1gfat8",
+      "id": "12",
+      "name": "library-card-4",
+      "bbox": [
+        1556,
+        145,
+        440,
+        250
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#E7E0F1",
+      "lineColor": "#A18AC7",
+      "lineWidth": 1.5
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ipsf65sn",
+      "id": "13",
+      "name": "library-card-title-4",
+      "bbox": [
+        1580,
+        163,
+        392,
+        36
+      ],
+      "geometry": "rect",
+      "text": "方程损失",
+      "textPreview": "方程损失",
+      "resolvedFontSize": 23,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 23,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "方程损失"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "方程损失",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "方程损失",
+              "fontSize": 23,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tg3ylkba",
+      "id": "14",
+      "name": "library-equation-content",
+      "bbox": [
+        1582,
+        211,
+        388,
+        158
+      ],
+      "geometry": "rect",
+      "text": "Governing equations\n\nBoundary conditions\n\nInitial conditions",
+      "textPreview": "Governing equations |  | Boundary conditions |  | Initial conditions",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 16,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Governing equations"
+          },
+          {
+            "index": 2,
+            "text": ""
+          },
+          {
+            "index": 3,
+            "text": "Boundary conditions"
+          },
+          {
+            "index": 4,
+            "text": ""
+          },
+          {
+            "index": 5,
+            "text": "Initial conditions"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Governing equations",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Governing equations",
+              "fontSize": 16,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "Boundary conditions",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Boundary conditions",
+              "fontSize": 16,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 5,
+          "text": "Initial conditions",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Initial conditions",
+              "fontSize": 16,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/svuhcfap",
+      "id": "15",
+      "name": "library-card-5",
+      "bbox": [
+        56,
+        445,
+        440,
+        250
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#3E444A",
+      "lineWidth": 1.5
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7ulgjat4",
+      "id": "16",
+      "name": "library-card-title-5",
+      "bbox": [
+        80,
+        463,
+        392,
+        36
+      ],
+      "geometry": "rect",
+      "text": "数据损失",
+      "textPreview": "数据损失",
+      "resolvedFontSize": 23,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 23,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "数据损失"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "数据损失",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "数据损失",
+              "fontSize": 23,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6tcfapsj",
+      "id": "17",
+      "name": "library-data-loss-content",
+      "bbox": [
+        82,
+        515,
+        388,
+        150
+      ],
+      "geometry": "rect",
+      "text": "λ_d L_data\n\nλ_Rc L_interval",
+      "textPreview": "λ_d L_data |  | λ_Rc L_interval",
+      "resolvedFontSize": 22,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 22,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "λ_d L_data"
+          },
+          {
+            "index": 2,
+            "text": ""
+          },
+          {
+            "index": 3,
+            "text": "λ_Rc L_interval"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "λ_d L_data",
+          "resolvedTextStyle": {
+            "fontSize": 22,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "λ_d L_data",
+              "fontSize": 22,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "λ_Rc L_interval",
+          "resolvedTextStyle": {
+            "fontSize": 22,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "λ_Rc L_interval",
+              "fontSize": 22,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/hknyp4b6",
+      "id": "18",
+      "name": "library-card-6",
+      "bbox": [
+        556,
+        445,
+        440,
+        250
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1.5
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gjuhgza1",
+      "id": "19",
+      "name": "library-card-title-6",
+      "bbox": [
+        580,
+        463,
+        392,
+        36
+      ],
+      "geometry": "rect",
+      "text": "MLP / 神经元",
+      "textPreview": "MLP / 神经元",
+      "resolvedFontSize": 23,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 23,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MLP / 神经元"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MLP / 神经元",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "MLP / 神经元",
+              "fontSize": 23,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0n21c3ix",
+      "id": "20",
+      "name": "library-mlp-reference",
+      "bbox": [
+        598,
+        513,
+        356,
+        150
+      ],
+      "geometry": "rect",
+      "text": "论文式 MLP 单元母版\n\n见第 4 页",
+      "textPreview": "论文式 MLP 单元母版 |  | 见第 4 页",
+      "resolvedFontSize": 20,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 20,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "论文式 MLP 单元母版"
+          },
+          {
+            "index": 2,
+            "text": ""
+          },
+          {
+            "index": 3,
+            "text": "见第 4 页"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "论文式 MLP 单元母版",
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "论文式 MLP 单元母版",
+              "fontSize": 20,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "见第 4 页",
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "见第 4 页",
+              "fontSize": 20,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 21,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1ovil8ji",
+      "id": "21",
+      "name": "library-card-7",
+      "bbox": [
+        1056,
+        445,
+        440,
+        250
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#3E444A",
+      "lineWidth": 1.5
+    },
+    {
+      "order": 22,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/e1kjat0r",
+      "id": "22",
+      "name": "library-card-title-7",
+      "bbox": [
+        1080,
+        463,
+        392,
+        36
+      ],
+      "geometry": "rect",
+      "text": "连线与反馈",
+      "textPreview": "连线与反馈",
+      "resolvedFontSize": 23,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 23,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "连线与反馈"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "连线与反馈",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "连线与反馈",
+              "fontSize": 23,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 23,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z2t0jy1c",
+      "id": "23",
+      "name": "library-solid-arrow",
+      "bbox": [
+        1111,
+        537,
+        120,
+        20
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#4C5157",
+      "lineColor": "#4C5157",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 24,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/orm1gni9",
+      "id": "24",
+      "name": "library-feedback-horizontal-top",
+      "bbox": [
+        1316,
+        547,
+        95,
+        1
+      ],
+      "geometry": "line",
+      "lineColor": "#4C5157",
+      "lineWidth": 1.2
+    },
+    {
+      "order": 25,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9svipsze",
+      "id": "25",
+      "name": "library-feedback-vertical-right",
+      "bbox": [
+        1410,
+        506,
+        1,
+        42
+      ],
+      "geometry": "line",
+      "lineColor": "#4C5157",
+      "lineWidth": 1.2
+    },
+    {
+      "order": 26,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mp4jed03",
+      "id": "26",
+      "name": "library-feedback-horizontal-bottom",
+      "bbox": [
+        1314,
+        506,
+        97,
+        1
+      ],
+      "geometry": "line",
+      "lineColor": "#4C5157",
+      "lineWidth": 1.2
+    },
+    {
+      "order": 27,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nqd0niho",
+      "id": "27",
+      "name": "library-connection-note",
+      "bbox": [
+        1088,
+        582,
+        376,
+        86
+      ],
+      "geometry": "rect",
+      "text": "实线：数据流\n虚线：update network parameters",
+      "textPreview": "实线：数据流 | 虚线：update network parameters",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 16,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "实线：数据流"
+          },
+          {
+            "index": 2,
+            "text": "虚线：update network parameters"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "实线：数据流",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "实线：数据流",
+              "fontSize": 16,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "虚线：update network parameters",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "虚线：update network parameters",
+              "fontSize": 16,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 28,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4vih4jip",
+      "id": "28",
+      "name": "library-card-8",
+      "bbox": [
+        1556,
+        445,
+        440,
+        250
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#3E444A",
+      "lineWidth": 1.5
+    },
+    {
+      "order": 29,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5wridoja",
+      "id": "29",
+      "name": "library-card-title-8",
+      "bbox": [
+        1580,
+        463,
+        392,
+        36
+      ],
+      "geometry": "rect",
+      "text": "图例",
+      "textPreview": "图例",
+      "resolvedFontSize": 23,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 23,
+        "typeface": "Microsoft YaHei",
+        "color": "#111111",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "图例"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "图例",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Microsoft YaHei",
+            "color": "#111111",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "图例",
+              "fontSize": 23,
+              "typeface": "Microsoft YaHei",
+              "color": "#111111",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 30,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7qh4jm1s",
+      "id": "30",
+      "name": "library-legend-symbol-1",
+      "bbox": [
+        1590,
+        517,
+        17,
+        17
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1.1
+    },
+    {
+      "order": 31,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6p83ahk7",
+      "id": "31",
+      "name": "library-legend-label-1",
+      "bbox": [
+        1618,
+        514,
+        290,
+        23
+      ],
+      "geometry": "rect",
+      "text": "neuron",
+      "textPreview": "neuron",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "neuron"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "neuron",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "neuron",
+              "fontSize": 12,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 32,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tszmlwjy",
+      "id": "32",
+      "name": "library-legend-symbol-2",
+      "bbox": [
+        1590,
+        542,
+        17,
+        17
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#E3F1DB",
+      "lineColor": "#84BB68",
+      "lineWidth": 1.1
+    },
+    {
+      "order": 33,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8rqlcr2d",
+      "id": "33",
+      "name": "library-legend-label-2",
+      "bbox": [
+        1618,
+        539,
+        290,
+        23
+      ],
+      "geometry": "rect",
+      "text": "input value",
+      "textPreview": "input value",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "input value"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "input value",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "input value",
+              "fontSize": 12,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 34,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jmxkfmlw",
+      "id": "34",
+      "name": "library-legend-symbol-3",
+      "bbox": [
+        1590,
+        567,
+        17,
+        17
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#DDEAF7",
+      "lineColor": "#79A9DF",
+      "lineWidth": 1.1
+    },
+    {
+      "order": 35,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ylo36hkb",
+      "id": "35",
+      "name": "library-legend-label-3",
+      "bbox": [
+        1618,
+        564,
+        290,
+        23
+      ],
+      "geometry": "rect",
+      "text": "predicted value",
+      "textPreview": "predicted value",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "predicted value"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "predicted value",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "predicted value",
+              "fontSize": 12,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 36,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lozmhc3m",
+      "id": "36",
+      "name": "library-legend-symbol-4",
+      "bbox": [
+        1590,
+        592,
+        17,
+        17
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#F8DDDA",
+      "lineColor": "#E2837B",
+      "lineWidth": 1.1
+    },
+    {
+      "order": 37,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/knql8r2h",
+      "id": "37",
+      "name": "library-legend-label-4",
+      "bbox": [
+        1618,
+        589,
+        290,
+        23
+      ],
+      "geometry": "rect",
+      "text": "Automatic Differentiation",
+      "textPreview": "Automatic Differentiation",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Automatic Differentiation"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Automatic Differentiation",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Automatic Differentiation",
+              "fontSize": 12,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 38,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bixkb2lk",
+      "id": "38",
+      "name": "library-legend-symbol-5",
+      "bbox": [
+        1590,
+        617,
+        17,
+        17
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#E7E0F1",
+      "lineColor": "#A18AC7",
+      "lineWidth": 1.1
+    },
+    {
+      "order": 39,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/aho32xkz",
+      "id": "39",
+      "name": "library-legend-label-5",
+      "bbox": [
+        1618,
+        614,
+        290,
+        23
+      ],
+      "geometry": "rect",
+      "text": "Equation Loss",
+      "textPreview": "Equation Loss",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Equation Loss"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Equation Loss",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Equation Loss",
+              "fontSize": 12,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 40,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qp87m5gz",
+      "id": "40",
+      "name": "library-legend-symbol-6",
+      "bbox": [
+        1590,
+        642,
+        17,
+        17
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#3E444A",
+      "lineWidth": 1.1
+    },
+    {
+      "order": 41,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rqhofah4",
+      "id": "41",
+      "name": "library-legend-label-6",
+      "bbox": [
+        1618,
+        639,
+        290,
+        23
+      ],
+      "geometry": "rect",
+      "text": "Data Loss",
+      "textPreview": "Data Loss",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Times New Roman",
+        "color": "#111111",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Data Loss"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Data Loss",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Times New Roman",
+            "color": "#111111",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Data Loss",
+              "fontSize": 12,
+              "typeface": "Times New Roman",
+              "color": "#111111",
+              "alignment": "left"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 42,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/crqpofyp",
+      "id": "42",
+      "name": "library-footer-rule",
+      "bbox": [
+        56,
+        744,
+        1936,
+        1
+      ],
+      "geometry": "line",
+      "lineColor": "#D7DCE2",
+      "lineWidth": 1
+    },
+    {
+      "order": 43,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dszqhkza",
+      "id": "43",
+      "name": "library-guidance",
+      "bbox": [
+        56,
+        766,
+        1936,
+        96
+      ],
+      "geometry": "rect",
+      "text": "替换方法：保留第 2 页原图作对照；在第 1 页修改标签。需要新增第三个网络时，复制一条界面网络分支，替换为 ShockNet，并单独修改它的损失框。",
+      "textPreview": "替换方法：保留第 2 页原图作对照；在第 1 页修改标签。需要新增第三个网络时，复制一条界面网络分支，替换为 ShockNet，并单独修改它的损失框。",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "替换方法：保留第 2 页原图作对照；在第 1 页修改标签。需要新增第三个网络时，复制一条界面网络分支，替换为 ShockNet，并单独修改它的损失框。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "替换方法：保留第 2 页原图作对照；在第 1 页修改标签。需要新增第三个网络时，复制一条界面网络分支，替换为 ShockNet，并单独修改它的损失框。",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "替换方法：保留第 2 页原图作对照；在第 1 页修改标签。需要新增第三个网络时，复制一条界面网络分支，替换为 ShockNet，并单独修改它的损失框。",
+              "fontSize": 18,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 44,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/21o7ilgn",
+      "id": "44",
+      "name": "library-source-note",
+      "bbox": [
+        56,
+        892,
+        1936,
+        38
+      ],
+      "geometry": "rect",
+      "text": "原图：F. Xing et al., Figure 4。拆解页中所有圆、框、线、箭头和文字均为 PowerPoint 原生对象。",
+      "textPreview": "原图：F. Xing et al., Figure 4。拆解页中所有圆、框、线、箭头和文字均为 PowerPoint 原生对象。",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 14,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "原图：F. Xing et al., Figure 4。拆解页中所有圆、框、线、箭头和文字均为 PowerPoint 原生对象。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "原图：F. Xing et al., Figure 4。拆解页中所有圆、框、线、箭头和文字均为 PowerPoint 原生对象。",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "原图：F. Xing et al., Figure 4。拆解页中所有圆、框、线、箭头和文字均为 PowerPoint 原生对象。",
+              "fontSize": 14,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "center"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

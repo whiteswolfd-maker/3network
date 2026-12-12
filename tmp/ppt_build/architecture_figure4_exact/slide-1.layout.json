@@ -1,0 +1,5199 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/bzkx8h",
+    "id": "bzkx8h",
+    "slide": 1,
+    "layoutId": "700e9aa8-864c-4452-8b07-c570f8c5f82a",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "9a830bbe-7ffe-4ec4-90da-bb00de60dba5",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1800,
+      "height": 1100
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Microsoft YaHei"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "700e9aa8-864c-4452-8b07-c570f8c5f82a",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "9a830bbe-7ffe-4ec4-90da-bb00de60dba5",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "9a830bbe-7ffe-4ec4-90da-bb00de60dba5",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7upkj25c",
+      "id": "1",
+      "name": "panel-(a)",
+      "bbox": [
+        28,
+        22,
+        60,
+        28
+      ],
+      "geometry": "rect",
+      "text": "(a)",
+      "textPreview": "(a)",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 19,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "(a)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "(a)",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "(a)",
+              "fontSize": 19,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8vi1c7mx",
+      "id": "2",
+      "name": "air-heading",
+      "bbox": [
+        82,
+        22,
+        720,
+        30
+      ],
+      "geometry": "rect",
+      "text": "AirNet：空气流场网络",
+      "textPreview": "AirNet：空气流场网络",
+      "resolvedFontSize": 22,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 22,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "AirNet：空气流场网络"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "AirNet：空气流场网络",
+          "resolvedTextStyle": {
+            "fontSize": 22,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "AirNet：空气流场网络",
+              "fontSize": 22,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9wr2lcni",
+      "id": "3",
+      "name": "air-input",
+      "bbox": [
+        48,
+        104,
+        190,
+        230
+      ],
+      "geometry": "roundRect",
+      "text": "输入\n\nζ\nτ(t)",
+      "textPreview": "输入 |  | ζ | τ(t)",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 4,
+        "lines": [
+          {
+            "index": 1,
+            "text": "输入"
+          },
+          {
+            "index": 2,
+            "text": ""
+          },
+          {
+            "index": 3,
+            "text": "ζ"
+          },
+          {
+            "index": 4,
+            "text": "τ(t)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "输入",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "输入",
+              "fontSize": 18,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "ζ",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ζ",
+              "fontSize": 18,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "τ(t)",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "τ(t)",
+              "fontSize": 18,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#E4F1DD",
+      "lineColor": "#6AA84F",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/uh0jeh4n",
+      "id": "4",
+      "name": "air-input-rule",
+      "bbox": [
+        54,
+        340,
+        185,
+        42
+      ],
+      "geometry": "rect",
+      "text": "ζ=(r−Rc)/(Rs−Rc)",
+      "textPreview": "ζ=(r−Rc)/(Rs−Rc)",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ζ=(r−Rc)/(Rs−Rc)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ζ=(r−Rc)/(Rs−Rc)",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ζ=(r−Rc)/(Rs−Rc)",
+              "fontSize": 12,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vi9knm58",
+      "id": "5",
+      "name": "air-layer-label",
+      "bbox": [
+        270,
+        70,
+        500,
+        30
+      ],
+      "geometry": "rect",
+      "text": "10 个隐藏层，每层 64 神经元（tanh）",
+      "textPreview": "10 个隐藏层，每层 64 神经元（tanh）",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "bold": true,
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "10 个隐藏层，每层 64 神经元（tanh）"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "10 个隐藏层，每层 64 神经元（tanh）",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "10 个隐藏层，每层 64 神经元（tanh）",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wji1grmt",
+      "id": "6",
+      "name": "air-l1-n0",
+      "bbox": [
+        295,
+        122,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/hkr2pwne",
+      "id": "7",
+      "name": "air-l1-n1",
+      "bbox": [
+        295,
+        152,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/alwj2doj",
+      "id": "8",
+      "name": "air-l1-n2",
+      "bbox": [
+        295,
+        182,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bm50bi54",
+      "id": "9",
+      "name": "air-l1-n3",
+      "bbox": [
+        295,
+        212,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rq5w7yx0",
+      "id": "10",
+      "name": "air-l1-n4",
+      "bbox": [
+        295,
+        242,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qpwvytwf",
+      "id": "11",
+      "name": "air-l1-n5",
+      "bbox": [
+        295,
+        272,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ds7e98f6",
+      "id": "12",
+      "name": "air-l2-n0",
+      "bbox": [
+        605,
+        122,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/cred03el",
+      "id": "13",
+      "name": "air-l2-n1",
+      "bbox": [
+        605,
+        152,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/325c3yx4",
+      "id": "14",
+      "name": "air-l2-n2",
+      "bbox": [
+        605,
+        182,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/i1wvutgj",
+      "id": "15",
+      "name": "air-l2-n3",
+      "bbox": [
+        605,
+        212,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ponu58fu",
+      "id": "16",
+      "name": "air-l2-n4",
+      "bbox": [
+        605,
+        242,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/43edw3yp",
+      "id": "17",
+      "name": "air-l2-n5",
+      "bbox": [
+        605,
+        272,
+        20,
+        20
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vylczexs",
+      "id": "18",
+      "bbox": [
+        315,
+        132,
+        290,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/uxcvq9g7",
+      "id": "19",
+      "bbox": [
+        315,
+        132,
+        290,
+        30
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ytsvi90f",
+      "id": "20",
+      "bbox": [
+        315,
+        132,
+        290,
+        60
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 21,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/julwbeh0",
+      "id": "21",
+      "bbox": [
+        315,
+        132,
+        290,
+        90
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 22,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kvudkji5",
+      "id": "22",
+      "bbox": [
+        315,
+        132,
+        290,
+        120
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 23,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lw3edozq",
+      "id": "23",
+      "bbox": [
+        315,
+        132,
+        290,
+        150
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 24,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6xcfmt0b",
+      "id": "24",
+      "bbox": [
+        315,
+        132,
+        290,
+        30
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 25,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7ylwfyhw",
+      "id": "25",
+      "bbox": [
+        315,
+        162,
+        290,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 26,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8zuxo3ih",
+      "id": "26",
+      "bbox": [
+        315,
+        162,
+        290,
+        30
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 27,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t03ehoz2",
+      "id": "27",
+      "bbox": [
+        315,
+        162,
+        290,
+        60
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 28,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/u1wfqt0n",
+      "id": "28",
+      "bbox": [
+        315,
+        162,
+        290,
+        90
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 29,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/v25wjyhs",
+      "id": "29",
+      "bbox": [
+        315,
+        162,
+        290,
+        120
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 30,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/psrq5wn6",
+      "id": "30",
+      "bbox": [
+        315,
+        132,
+        290,
+        60
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 31,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/o7ipwr61",
+      "id": "31",
+      "bbox": [
+        315,
+        162,
+        290,
+        30
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 32,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/36983m5g",
+      "id": "32",
+      "bbox": [
+        315,
+        192,
+        290,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 33,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/25g7uhov",
+      "id": "33",
+      "bbox": [
+        315,
+        192,
+        290,
+        30
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 34,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dwrq9wni",
+      "id": "34",
+      "bbox": [
+        315,
+        192,
+        290,
+        60
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 35,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/cvip0r6x",
+      "id": "35",
+      "bbox": [
+        315,
+        192,
+        290,
+        90
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 36,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bu98765c",
+      "id": "36",
+      "bbox": [
+        315,
+        132,
+        290,
+        90
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 37,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qt07y1or",
+      "id": "37",
+      "bbox": [
+        315,
+        162,
+        290,
+        60
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 38,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/l0bqdgne",
+      "id": "38",
+      "bbox": [
+        315,
+        192,
+        290,
+        30
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 39,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0z294b69",
+      "id": "39",
+      "bbox": [
+        315,
+        222,
+        290,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 40,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wvmtwfqh",
+      "id": "40",
+      "bbox": [
+        315,
+        222,
+        290,
+        30
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 41,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xwva5k7m",
+      "id": "41",
+      "bbox": [
+        315,
+        222,
+        290,
+        60
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 42,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/at4bu58b",
+      "id": "42",
+      "bbox": [
+        315,
+        132,
+        290,
+        120
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 43,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vuds3apw",
+      "id": "43",
+      "bbox": [
+        315,
+        162,
+        290,
+        90
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 44,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8rmtsvq5",
+      "id": "44",
+      "bbox": [
+        315,
+        192,
+        290,
+        60
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 45,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9sva107q",
+      "id": "45",
+      "bbox": [
+        315,
+        222,
+        290,
+        30
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 46,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mp4bq58z",
+      "id": "46",
+      "bbox": [
+        315,
+        252,
+        290,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 47,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nqdszapk",
+      "id": "47",
+      "bbox": [
+        315,
+        252,
+        290,
+        30
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 48,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sn6t4zq9",
+      "id": "48",
+      "bbox": [
+        315,
+        132,
+        290,
+        150
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 49,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tozud47u",
+      "id": "49",
+      "bbox": [
+        315,
+        162,
+        290,
+        120
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 50,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3i1w3y9c",
+      "id": "50",
+      "bbox": [
+        315,
+        192,
+        290,
+        90
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 51,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2hsvutsr",
+      "id": "51",
+      "bbox": [
+        315,
+        222,
+        290,
+        60
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 52,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pkje58r2",
+      "id": "52",
+      "bbox": [
+        315,
+        252,
+        290,
+        30
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 53,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ojadw3ah",
+      "id": "53",
+      "bbox": [
+        315,
+        282,
+        290,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 54,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bm1w7y98",
+      "id": "54",
+      "name": "air-layer-dots",
+      "bbox": [
+        455,
+        200,
+        40,
+        30
+      ],
+      "geometry": "rect",
+      "text": "⋯",
+      "textPreview": "⋯",
+      "resolvedFontSize": 22,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 22,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "⋯"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "⋯",
+          "resolvedTextStyle": {
+            "fontSize": 22,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "⋯",
+              "fontSize": 22,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 55,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qlsvydsn",
+      "id": "55",
+      "bbox": [
+        240,
+        205,
+        55,
+        20
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 56,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/d83e98re",
+      "id": "56",
+      "bbox": [
+        660,
+        205,
+        55,
+        20
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 57,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/c7ux03at",
+      "id": "57",
+      "name": "air-output",
+      "bbox": [
+        745,
+        123,
+        220,
+        190
+      ],
+      "geometry": "roundRect",
+      "text": "预测场\n\nρ\n\nu\n\np",
+      "textPreview": "预测场 |  | ρ |  | u |  | p",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "bold": true,
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 7,
+        "lines": [
+          {
+            "index": 1,
+            "text": "预测场"
+          },
+          {
+            "index": 2,
+            "text": ""
+          },
+          {
+            "index": 3,
+            "text": "ρ"
+          },
+          {
+            "index": 4,
+            "text": ""
+          },
+          {
+            "index": 5,
+            "text": "u"
+          },
+          {
+            "index": 6,
+            "text": ""
+          },
+          {
+            "index": 7,
+            "text": "p"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "预测场",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "预测场",
+              "fontSize": 18,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "ρ",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ρ",
+              "fontSize": 18,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 5,
+          "text": "u",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "u",
+              "fontSize": 18,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 7,
+          "text": "p",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "p",
+              "fontSize": 18,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#DCEAF8",
+      "lineColor": "#6FA8DC",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 58,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7qhwve94",
+      "id": "58",
+      "name": "air-dt",
+      "bbox": [
+        1020,
+        123,
+        140,
+        88
+      ],
+      "geometry": "roundRect",
+      "text": "自动微分\n∂/∂t",
+      "textPreview": "自动微分 | ∂/∂t",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "自动微分"
+          },
+          {
+            "index": 2,
+            "text": "∂/∂t"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "自动微分",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "自动微分",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "∂/∂t",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "∂/∂t",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#F8DDD7",
+      "lineColor": "#E58E81",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 59,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6p8v29sj",
+      "id": "59",
+      "name": "air-dzeta",
+      "bbox": [
+        1020,
+        226,
+        140,
+        88
+      ],
+      "geometry": "roundRect",
+      "text": "自动微分\n∂/∂ζ",
+      "textPreview": "自动微分 | ∂/∂ζ",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "自动微分"
+          },
+          {
+            "index": 2,
+            "text": "∂/∂ζ"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "自动微分",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "自动微分",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "∂/∂ζ",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "∂/∂ζ",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#F8DDD7",
+      "lineColor": "#E58E81",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 60,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/a5wzahc7",
+      "id": "60",
+      "bbox": [
+        970,
+        208,
+        42,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 61,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/v65g3mtc",
+      "id": "61",
+      "name": "air-physics",
+      "bbox": [
+        1205,
+        115,
+        225,
+        215
+      ],
+      "geometry": "roundRect",
+      "text": "Euler 方程\n质量 / 动量 / 能量\n\n界面条件\n激波 RH 边界",
+      "textPreview": "Euler 方程 | 质量 / 动量 / 能量 |  | 界面条件 | 激波 RH 边界",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Euler 方程"
+          },
+          {
+            "index": 2,
+            "text": "质量 / 动量 / 能量"
+          },
+          {
+            "index": 3,
+            "text": ""
+          },
+          {
+            "index": 4,
+            "text": "界面条件"
+          },
+          {
+            "index": 5,
+            "text": "激波 RH 边界"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Euler 方程",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Euler 方程",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "质量 / 动量 / 能量",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "质量 / 动量 / 能量",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "界面条件",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "界面条件",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 5,
+          "text": "激波 RH 边界",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "激波 RH 边界",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#E8E2F1",
+      "lineColor": "#A38AC4",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 62,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/w7yhcrux",
+      "id": "62",
+      "bbox": [
+        1165,
+        208,
+        42,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 63,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/x87y5wbi",
+      "id": "63",
+      "name": "air-loss",
+      "bbox": [
+        1480,
+        115,
+        260,
+        215
+      ],
+      "geometry": "roundRect",
+      "text": "L_air\n\nλd L_data + λp L_PDE\n+ L_interface + L_RH",
+      "textPreview": "L_air |  | λd L_data + λp L_PDE | + L_interface + L_RH",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 4,
+        "lines": [
+          {
+            "index": 1,
+            "text": "L_air"
+          },
+          {
+            "index": 2,
+            "text": ""
+          },
+          {
+            "index": 3,
+            "text": "λd L_data + λp L_PDE"
+          },
+          {
+            "index": 4,
+            "text": "+ L_interface + L_RH"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "L_air",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "L_air",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "λd L_data + λp L_PDE",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "λd L_data + λp L_PDE",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "+ L_interface + L_RH",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "+ L_interface + L_RH",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#FFFFFF",
+      "lineColor": "#2F3439",
+      "lineWidth": 1.8
+    },
+    {
+      "order": 64,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/m1wz6hcv",
+      "id": "64",
+      "bbox": [
+        1435,
+        208,
+        42,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 65,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/n25gz2tg",
+      "id": "65",
+      "name": "air-data",
+      "bbox": [
+        1480,
+        52,
+        260,
+        48
+      ],
+      "geometry": "roundRect",
+      "text": "ALE 数据  ρ, u, p",
+      "textPreview": "ALE 数据  ρ, u, p",
+      "resolvedFontSize": 13,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 13,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ALE 数据  ρ, u, p"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ALE 数据  ρ, u, p",
+          "resolvedTextStyle": {
+            "fontSize": 13,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ALE 数据  ρ, u, p",
+              "fontSize": 13,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#F4F4F4",
+      "lineColor": "#777777",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 66,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/83eh87u1",
+      "id": "66",
+      "bbox": [
+        1601,
+        100,
+        18,
+        15
+      ],
+      "geometry": "downArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 67,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/94ny1cbm",
+      "id": "67",
+      "bbox": [
+        30,
+        485,
+        1740,
+        1
+      ],
+      "geometry": "line",
+      "lineColor": "#D9D9D9",
+      "lineWidth": 1
+    },
+    {
+      "order": 68,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ydcz2xcz",
+      "id": "68",
+      "name": "panel-(b)",
+      "bbox": [
+        28,
+        512,
+        60,
+        28
+      ],
+      "geometry": "rect",
+      "text": "(b)",
+      "textPreview": "(b)",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 19,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "(b)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "(b)",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "(b)",
+              "fontSize": 19,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 69,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zelgv2tk",
+      "id": "69",
+      "name": "boundary-heading",
+      "bbox": [
+        82,
+        512,
+        1260,
+        30
+      ],
+      "geometry": "rect",
+      "text": "ContactNet 与 ShockNet：同构 MLP，独立参数和独立损失",
+      "textPreview": "ContactNet 与 ShockNet：同构 MLP，独立参数和独立损失",
+      "resolvedFontSize": 21,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 21,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ContactNet 与 ShockNet：同构 MLP，独立参数和独立损失"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ContactNet 与 ShockNet：同构 MLP，独立参数和独立损失",
+          "resolvedTextStyle": {
+            "fontSize": 21,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ContactNet 与 ShockNet：同构 MLP，独立参数和独立损失",
+              "fontSize": 21,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 70,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/14vax4zy",
+      "id": "70",
+      "name": "tau-input",
+      "bbox": [
+        55,
+        700,
+        145,
+        95
+      ],
+      "geometry": "roundRect",
+      "text": "共享输入\nτ(t)",
+      "textPreview": "共享输入 | τ(t)",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 16,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "共享输入"
+          },
+          {
+            "index": 2,
+            "text": "τ(t)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "共享输入",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "共享输入",
+              "fontSize": 16,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "τ(t)",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "τ(t)",
+              "fontSize": 16,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#E4F1DD",
+      "lineColor": "#6AA84F",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 71,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/g3mtozit",
+      "id": "71",
+      "bbox": [
+        200,
+        635,
+        1.8,
+        235
+      ],
+      "geometry": "line",
+      "lineColor": "#555D66",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 72,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/f2tsvuh8",
+      "id": "72",
+      "bbox": [
+        200,
+        747,
+        38,
+        1.8
+      ],
+      "geometry": "line",
+      "lineColor": "#555D66",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 73,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ehkbmp0n",
+      "id": "73",
+      "bbox": [
+        238,
+        567,
+        45,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 74,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tgbatkz2",
+      "id": "74",
+      "bbox": [
+        238,
+        727,
+        45,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 75,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sf2tkfih",
+      "id": "75",
+      "name": "contact-title",
+      "bbox": [
+        292,
+        545,
+        400,
+        26
+      ],
+      "geometry": "rect",
+      "text": "ContactNet",
+      "textPreview": "ContactNet",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 16,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ContactNet"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ContactNet",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ContactNet",
+              "fontSize": 16,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 76,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/retsrahw",
+      "id": "76",
+      "name": "contact-l1-n0",
+      "bbox": [
+        313,
+        585,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 77,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6dkbi50b",
+      "id": "77",
+      "name": "contact-l1-n1",
+      "bbox": [
+        313,
+        622.5,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 78,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5cbapkz6",
+      "id": "78",
+      "name": "contact-l1-n2",
+      "bbox": [
+        313,
+        660,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 79,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4bitgfil",
+      "id": "79",
+      "name": "contact-l1-n3",
+      "bbox": [
+        313,
+        697.5,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 80,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wfapcrqh",
+      "id": "80",
+      "name": "contact-l1-n4",
+      "bbox": [
+        313,
+        735,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 81,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/hgj6lw72",
+      "id": "81",
+      "name": "contact-l2-n0",
+      "bbox": [
+        556,
+        585,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 82,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/uds7ah8b",
+      "id": "82",
+      "name": "contact-l2-n1",
+      "bbox": [
+        556,
+        622.5,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 83,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ve1ojmpw",
+      "id": "83",
+      "name": "contact-l2-n2",
+      "bbox": [
+        556,
+        660,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 84,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/43upgr6d",
+      "id": "84",
+      "name": "contact-l2-n3",
+      "bbox": [
+        556,
+        697.5,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 85,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5436pw7y",
+      "id": "85",
+      "name": "contact-l2-n4",
+      "bbox": [
+        556,
+        735,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 86,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ihc7e18n",
+      "id": "86",
+      "bbox": [
+        331,
+        594,
+        225,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 87,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/j2lon6p8",
+      "id": "87",
+      "bbox": [
+        331,
+        594,
+        225,
+        37.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 88,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/s7upkb6p",
+      "id": "88",
+      "bbox": [
+        331,
+        594,
+        225,
+        75
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 89,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t8nqtg7a",
+      "id": "89",
+      "bbox": [
+        331,
+        594,
+        225,
+        112.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 90,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ne90zudo",
+      "id": "90",
+      "bbox": [
+        331,
+        594,
+        225,
+        150
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 91,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2d0j69w3",
+      "id": "91",
+      "bbox": [
+        331,
+        594,
+        225,
+        37.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 92,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pgri14ve",
+      "id": "92",
+      "bbox": [
+        331,
+        631.5,
+        225,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 93,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ofi18ze9",
+      "id": "93",
+      "bbox": [
+        331,
+        631.5,
+        225,
+        37.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 94,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/fap0vudc",
+      "id": "94",
+      "bbox": [
+        331,
+        631.5,
+        225,
+        75
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 95,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/e9gj2pwr",
+      "id": "95",
+      "bbox": [
+        331,
+        631.5,
+        225,
+        112.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 96,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1c7ix4vi",
+      "id": "96",
+      "bbox": [
+        331,
+        594,
+        225,
+        75
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 97,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0by14zex",
+      "id": "97",
+      "bbox": [
+        331,
+        631.5,
+        225,
+        37.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 98,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z6t07edw",
+      "id": "98",
+      "bbox": [
+        331,
+        669,
+        225,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 99,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y5kjetcb",
+      "id": "99",
+      "bbox": [
+        331,
+        669,
+        225,
+        37.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 100,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/f6lofmlo",
+      "id": "100",
+      "bbox": [
+        331,
+        669,
+        225,
+        75
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 101,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/e5snmhk3",
+      "id": "101",
+      "bbox": [
+        331,
+        594,
+        225,
+        112.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 102,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1836hw3u",
+      "id": "102",
+      "bbox": [
+        331,
+        631.5,
+        225,
+        75
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 103,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/07u5or29",
+      "id": "103",
+      "bbox": [
+        331,
+        669,
+        225,
+        37.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 104,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nuloj6lk",
+      "id": "104",
+      "bbox": [
+        331,
+        706.5,
+        225,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 105,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2tc7q1kz",
+      "id": "105",
+      "bbox": [
+        331,
+        706.5,
+        225,
+        37.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 106,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pw36lg3q",
+      "id": "106",
+      "bbox": [
+        331,
+        594,
+        225,
+        150
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 107,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ovupsb25",
+      "id": "107",
+      "bbox": [
+        331,
+        631.5,
+        225,
+        112.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 108,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3y1o72lg",
+      "id": "108",
+      "bbox": [
+        331,
+        669,
+        225,
+        75
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 109,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ix8nexkv",
+      "id": "109",
+      "bbox": [
+        331,
+        706.5,
+        225,
+        37.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 110,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/836l83it",
+      "id": "110",
+      "bbox": [
+        331,
+        744,
+        225,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 111,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t4fmh8je",
+      "id": "111",
+      "name": "contact-dots",
+      "bbox": [
+        430,
+        645,
+        38,
+        25
+      ],
+      "geometry": "rect",
+      "text": "⋯",
+      "textPreview": "⋯",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 19,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "⋯"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "⋯",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "⋯",
+              "fontSize": 19,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 112,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6ho36t0n",
+      "id": "112",
+      "name": "contact-arch",
+      "bbox": [
+        292,
+        680,
+        360,
+        24
+      ],
+      "geometry": "rect",
+      "text": "5 个隐藏层 × 50 + 线性残差",
+      "textPreview": "5 个隐藏层 × 50 + 线性残差",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "5 个隐藏层 × 50 + 线性残差"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "5 个隐藏层 × 50 + 线性残差",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "5 个隐藏层 × 50 + 线性残差",
+              "fontSize": 12,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 113,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7ixkfy18",
+      "id": "113",
+      "bbox": [
+        610,
+        575,
+        40,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 114,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kf6l43ih",
+      "id": "114",
+      "name": "contact-output",
+      "bbox": [
+        664,
+        567,
+        205,
+        88
+      ],
+      "geometry": "roundRect",
+      "text": "Rc = R0 · f_c(τ)",
+      "textPreview": "Rc = R0 · f_c(τ)",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "bold": true,
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Rc = R0 · f_c(τ)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Rc = R0 · f_c(τ)",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Rc = R0 · f_c(τ)",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#DCEAF8",
+      "lineColor": "#6FA8DC",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 115,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lgf2d8j2",
+      "id": "115",
+      "bbox": [
+        872,
+        575,
+        40,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 116,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yd432t0r",
+      "id": "116",
+      "name": "contact-derivative",
+      "bbox": [
+        925,
+        567,
+        135,
+        88
+      ],
+      "geometry": "roundRect",
+      "text": "自动微分\nRc_dot = dRc/dt",
+      "textPreview": "自动微分 | Rc_dot = dRc/dt",
+      "resolvedFontSize": 13,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 13,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "自动微分"
+          },
+          {
+            "index": 2,
+            "text": "Rc_dot = dRc/dt"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "自动微分",
+          "resolvedTextStyle": {
+            "fontSize": 13,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "自动微分",
+              "fontSize": 13,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Rc_dot = dRc/dt",
+          "resolvedTextStyle": {
+            "fontSize": 13,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Rc_dot = dRc/dt",
+              "fontSize": 13,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#F8DDD7",
+      "lineColor": "#E58E81",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 117,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jedkby1w",
+      "id": "117",
+      "bbox": [
+        1062,
+        575,
+        40,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 118,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4bqlgni1",
+      "id": "118",
+      "name": "contact-physics",
+      "bbox": [
+        1115,
+        555,
+        180,
+        118
+      ],
+      "geometry": "roundRect",
+      "text": "界面连续\nEuler / 初始条件",
+      "textPreview": "界面连续 | Euler / 初始条件",
+      "resolvedFontSize": 13,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 13,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "界面连续"
+          },
+          {
+            "index": 2,
+            "text": "Euler / 初始条件"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "界面连续",
+          "resolvedTextStyle": {
+            "fontSize": 13,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "界面连续",
+              "fontSize": 13,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Euler / 初始条件",
+          "resolvedTextStyle": {
+            "fontSize": 13,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Euler / 初始条件",
+              "fontSize": 13,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#E8E2F1",
+      "lineColor": "#A38AC4",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 119,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5czmpsjm",
+      "id": "119",
+      "bbox": [
+        1298,
+        575,
+        40,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 120,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dsv29sbq",
+      "id": "120",
+      "name": "contact-loss",
+      "bbox": [
+        1360,
+        555,
+        250,
+        118
+      ],
+      "geometry": "roundRect",
+      "text": "L_contact\nλp L_PDE + L_if + L_interval\n+ L_IC + ws L_PCHIP",
+      "textPreview": "L_contact | λp L_PDE + L_if + L_interval | + L_IC + ws L_PCHIP",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "L_contact"
+          },
+          {
+            "index": 2,
+            "text": "λp L_PDE + L_if + L_interval"
+          },
+          {
+            "index": 3,
+            "text": "+ L_IC + ws L_PCHIP"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "L_contact",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "L_contact",
+              "fontSize": 12,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "λp L_PDE + L_if + L_interval",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "λp L_PDE + L_if + L_interval",
+              "fontSize": 12,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "+ L_IC + ws L_PCHIP",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "+ L_IC + ws L_PCHIP",
+              "fontSize": 12,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#FFFFFF",
+      "lineColor": "#2F3439",
+      "lineWidth": 1.7
+    },
+    {
+      "order": 121,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/crml0na5",
+      "id": "121",
+      "name": "contact-data",
+      "bbox": [
+        1115,
+        506,
+        495,
+        34
+      ],
+      "geometry": "roundRect",
+      "text": "ALE 接触区间 [Rc_low, Rc_up]",
+      "textPreview": "ALE 接触区间 [Rc_low, Rc_up]",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ALE 接触区间 [Rc_low, Rc_up]"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ALE 接触区间 [Rc_low, Rc_up]",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ALE 接触区间 [Rc_low, Rc_up]",
+              "fontSize": 12,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#F4F4F4",
+      "lineColor": "#777777",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 122,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rqdk7itk",
+      "id": "122",
+      "bbox": [
+        1614,
+        540,
+        18,
+        15
+      ],
+      "geometry": "downArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 123,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qp43ydsz",
+      "id": "123",
+      "name": "shock-title",
+      "bbox": [
+        292,
+        775,
+        400,
+        26
+      ],
+      "geometry": "rect",
+      "text": "ShockNet",
+      "textPreview": "ShockNet",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 16,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ShockNet"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ShockNet",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ShockNet",
+              "fontSize": 16,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 124,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pov258be",
+      "id": "124",
+      "name": "shock-l1-n0",
+      "bbox": [
+        313,
+        815,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 125,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/43mlwnat",
+      "id": "125",
+      "name": "shock-l1-n1",
+      "bbox": [
+        313,
+        852.5,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 126,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/32dk3it8",
+      "id": "126",
+      "name": "shock-l1-n2",
+      "bbox": [
+        313,
+        890,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 127,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/21k3uds3",
+      "id": "127",
+      "name": "shock-l1-n3",
+      "bbox": [
+        313,
+        927.5,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 128,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/h0b218bi",
+      "id": "128",
+      "name": "shock-l1-n4",
+      "bbox": [
+        313,
+        965,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 129,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gz2ls3ax",
+      "id": "129",
+      "name": "shock-l2-n0",
+      "bbox": [
+        556,
+        815,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 130,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6tgrm54j",
+      "id": "130",
+      "name": "shock-l2-n1",
+      "bbox": [
+        556,
+        852.5,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 131,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7up8fa54",
+      "id": "131",
+      "name": "shock-l2-n2",
+      "bbox": [
+        556,
+        890,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 132,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8vy9ofmp",
+      "id": "132",
+      "name": "shock-l2-n3",
+      "bbox": [
+        556,
+        927.5,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 133,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tw7ahknu",
+      "id": "133",
+      "name": "shock-l2-n4",
+      "bbox": [
+        556,
+        965,
+        18,
+        18
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#737A82",
+      "lineWidth": 1
+    },
+    {
+      "order": 134,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ypgri547",
+      "id": "134",
+      "bbox": [
+        331,
+        824,
+        225,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 135,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jqp8ba5s",
+      "id": "135",
+      "bbox": [
+        331,
+        824,
+        225,
+        37.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 136,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kry9kfmd",
+      "id": "136",
+      "bbox": [
+        331,
+        824,
+        225,
+        75
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 137,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ls7qd0ny",
+      "id": "137",
+      "bbox": [
+        331,
+        824,
+        225,
+        112.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 138,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/a1wrel4b",
+      "id": "138",
+      "bbox": [
+        331,
+        824,
+        225,
+        150
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 139,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/b2587q5w",
+      "id": "139",
+      "bbox": [
+        331,
+        824,
+        225,
+        37.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 140,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3epoj69c",
+      "id": "140",
+      "bbox": [
+        331,
+        861.5,
+        225,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 141,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2dgnq187",
+      "id": "141",
+      "bbox": [
+        331,
+        861.5,
+        225,
+        37.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 142,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pg76lw7i",
+      "id": "142",
+      "bbox": [
+        331,
+        861.5,
+        225,
+        75
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 143,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ofy5sbqx",
+      "id": "143",
+      "bbox": [
+        331,
+        861.5,
+        225,
+        112.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 144,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/fa54fm9g",
+      "id": "144",
+      "bbox": [
+        331,
+        824,
+        225,
+        75
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 145,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/epwnmh8v",
+      "id": "145",
+      "bbox": [
+        331,
+        861.5,
+        225,
+        37.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 146,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1c76hwrm",
+      "id": "146",
+      "bbox": [
+        331,
+        899,
+        225,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 147,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gby5orq1",
+      "id": "147",
+      "bbox": [
+        331,
+        899,
+        225,
+        37.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 148,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rm54bm9k",
+      "id": "148",
+      "bbox": [
+        331,
+        899,
+        225,
+        75
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 149,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6lwnih8z",
+      "id": "149",
+      "bbox": [
+        331,
+        824,
+        225,
+        112.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 150,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wrulcn6h",
+      "id": "150",
+      "bbox": [
+        331,
+        861.5,
+        225,
+        75
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 151,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/hs32l872",
+      "id": "151",
+      "bbox": [
+        331,
+        899,
+        225,
+        37.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 152,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ups3ador",
+      "id": "152",
+      "bbox": [
+        331,
+        936.5,
+        225,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 153,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vq1kjipc",
+      "id": "153",
+      "bbox": [
+        331,
+        936.5,
+        225,
+        37.5
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 154,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4vulgn6t",
+      "id": "154",
+      "bbox": [
+        331,
+        824,
+        225,
+        150
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 155,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5g32ps7e",
+      "id": "155",
+      "bbox": [
+        331,
+        861.5,
+        225,
+        112.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 156,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/itc3edon",
+      "id": "156",
+      "bbox": [
+        331,
+        899,
+        225,
+        75
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 157,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/julknip8",
+      "id": "157",
+      "bbox": [
+        331,
+        936.5,
+        225,
+        37.5
+      ],
+      "verticalFlip": true,
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 158,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kzq1436p",
+      "id": "158",
+      "bbox": [
+        331,
+        974,
+        225,
+        0
+      ],
+      "geometry": "straightConnector1",
+      "lineColor": "#AEB4BA",
+      "lineWidth": 0.6
+    },
+    {
+      "order": 159,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lkj2do7u",
+      "id": "159",
+      "name": "shock-dots",
+      "bbox": [
+        430,
+        875,
+        38,
+        25
+      ],
+      "geometry": "rect",
+      "text": "⋯",
+      "textPreview": "⋯",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 19,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "⋯"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "⋯",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "⋯",
+              "fontSize": 19,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 160,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1gbihkzy",
+      "id": "160",
+      "name": "shock-arch",
+      "bbox": [
+        292,
+        910,
+        360,
+        24
+      ],
+      "geometry": "rect",
+      "text": "5 个隐藏层 × 50 + 线性残差",
+      "textPreview": "5 个隐藏层 × 50 + 线性残差",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "5 个隐藏层 × 50 + 线性残差"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "5 个隐藏层 × 50 + 线性残差",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "5 个隐藏层 × 50 + 线性残差",
+              "fontSize": 12,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 161,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0fih8fyd",
+      "id": "161",
+      "bbox": [
+        610,
+        805,
+        40,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 162,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/fe90fahs",
+      "id": "162",
+      "name": "shock-output",
+      "bbox": [
+        664,
+        797,
+        205,
+        88
+      ],
+      "geometry": "roundRect",
+      "text": "Rs = R0 · f_s(τ)",
+      "textPreview": "Rs = R0 · f_s(τ)",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "bold": true,
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Rs = R0 · f_s(τ)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Rs = R0 · f_s(τ)",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Rs = R0 · f_s(τ)",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#DCEAF8",
+      "lineColor": "#6FA8DC",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 163,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/et0z6pg7",
+      "id": "163",
+      "bbox": [
+        872,
+        805,
+        40,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 164,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9kbil4zu",
+      "id": "164",
+      "name": "shock-derivative",
+      "bbox": [
+        925,
+        797,
+        135,
+        88
+      ],
+      "geometry": "roundRect",
+      "text": "自动微分\nDs = dRs/dt",
+      "textPreview": "自动微分 | Ds = dRs/dt",
+      "resolvedFontSize": 13,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 13,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "自动微分"
+          },
+          {
+            "index": 2,
+            "text": "Ds = dRs/dt"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "自动微分",
+          "resolvedTextStyle": {
+            "fontSize": 13,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "自动微分",
+              "fontSize": 13,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Ds = dRs/dt",
+          "resolvedTextStyle": {
+            "fontSize": 13,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Ds = dRs/dt",
+              "fontSize": 13,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#F8DDD7",
+      "lineColor": "#E58E81",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 165,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/oj21czy9",
+      "id": "165",
+      "bbox": [
+        1062,
+        805,
+        40,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 166,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nit0juho",
+      "id": "166",
+      "name": "shock-physics",
+      "bbox": [
+        1115,
+        785,
+        180,
+        118
+      ],
+      "geometry": "roundRect",
+      "text": "激波 RH\nEuler-PDE",
+      "textPreview": "激波 RH | Euler-PDE",
+      "resolvedFontSize": 13,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 13,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "激波 RH"
+          },
+          {
+            "index": 2,
+            "text": "Euler-PDE"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "激波 RH",
+          "resolvedTextStyle": {
+            "fontSize": 13,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "激波 RH",
+              "fontSize": 13,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Euler-PDE",
+          "resolvedTextStyle": {
+            "fontSize": 13,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Euler-PDE",
+              "fontSize": 13,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#E8E2F1",
+      "lineColor": "#A38AC4",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 167,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mhkjapgj",
+      "id": "167",
+      "bbox": [
+        1298,
+        805,
+        40,
+        18
+      ],
+      "geometry": "rightArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 168,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xovip4z6",
+      "id": "168",
+      "name": "shock-loss",
+      "bbox": [
+        1360,
+        785,
+        250,
+        118
+      ],
+      "geometry": "roundRect",
+      "text": "L_shock\nwdλd L_data + L_IC + L_RH\n+ λp L_PDE\n+ wv L_speed + wm L_mono",
+      "textPreview": "L_shock | wdλd L_data + L_IC + L_RH | + λp L_PDE | + wv L_speed + wm L_mono",
+      "resolvedFontSize": 11,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 11,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 4,
+        "lines": [
+          {
+            "index": 1,
+            "text": "L_shock"
+          },
+          {
+            "index": 2,
+            "text": "wdλd L_data + L_IC + L_RH"
+          },
+          {
+            "index": 3,
+            "text": "+ λp L_PDE"
+          },
+          {
+            "index": 4,
+            "text": "+ wv L_speed + wm L_mono"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "L_shock",
+          "resolvedTextStyle": {
+            "fontSize": 11,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "L_shock",
+              "fontSize": 11,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "wdλd L_data + L_IC + L_RH",
+          "resolvedTextStyle": {
+            "fontSize": 11,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "wdλd L_data + L_IC + L_RH",
+              "fontSize": 11,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "+ λp L_PDE",
+          "resolvedTextStyle": {
+            "fontSize": 11,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "+ λp L_PDE",
+              "fontSize": 11,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "+ wv L_speed + wm L_mono",
+          "resolvedTextStyle": {
+            "fontSize": 11,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "+ wv L_speed + wm L_mono",
+              "fontSize": 11,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#FFFFFF",
+      "lineColor": "#2F3439",
+      "lineWidth": 1.7
+    },
+    {
+      "order": 169,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wnm1gzyl",
+      "id": "169",
+      "name": "shock-data",
+      "bbox": [
+        1115,
+        736,
+        495,
+        34
+      ],
+      "geometry": "roundRect",
+      "text": "ALE 激波轨迹 Rs(t)",
+      "textPreview": "ALE 激波轨迹 Rs(t)",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 12,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ALE 激波轨迹 Rs(t)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ALE 激波轨迹 Rs(t)",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ALE 激波轨迹 Rs(t)",
+              "fontSize": 12,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#F4F4F4",
+      "lineColor": "#777777",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 170,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/uhcnuhsr",
+      "id": "170",
+      "bbox": [
+        1614,
+        770,
+        18,
+        15
+      ],
+      "geometry": "downArrow",
+      "fillColor": "#555D66",
+      "lineColor": "#555D66",
+      "lineWidth": 0.4
+    },
+    {
+      "order": 171,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vilon2tc",
+      "id": "171",
+      "name": "shared-geometry",
+      "bbox": [
+        1120,
+        403,
+        640,
+        52
+      ],
+      "geometry": "roundRect",
+      "text": "ζ ← Rc, Rs, Ds（跨网络 detach）    r = Rc + ζ(Rs − Rc)",
+      "textPreview": "ζ ← Rc, Rs, Ds（跨网络 detach）    r = Rc + ζ(Rs − Rc)",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 14,
+        "typeface": "Microsoft YaHei",
+        "color": "#20242A",
+        "alignment": "center",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ζ ← Rc, Rs, Ds（跨网络 detach）    r = Rc + ζ(Rs − Rc)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ζ ← Rc, Rs, Ds（跨网络 detach）    r = Rc + ζ(Rs − Rc)",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Microsoft YaHei",
+            "color": "#20242A",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ζ ← Rc, Rs, Ds（跨网络 detach）    r = Rc + ζ(Rs − Rc)",
+              "fontSize": 14,
+              "typeface": "Microsoft YaHei",
+              "color": "#20242A",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "fillColor": "#E8E2F1",
+      "lineColor": "#A38AC4",
+      "lineWidth": 1.4
+    },
+    {
+      "order": 172,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wjepw7ax",
+      "id": "172",
+      "name": "optimizer-ownership",
+      "bbox": [
+        30,
+        1048,
+        1740,
+        22
+      ],
+      "geometry": "rect",
+      "text": "θ_air ← L_air      θ_contact ← L_contact      θ_shock ← L_shock       R0 不属于任何网络输入",
+      "textPreview": "θ_air ← L_air      θ_contact ← L_contact      θ_shock ← L_shock       R0 不属于任何网络输入",
+      "resolvedFontSize": 13,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 13,
+        "typeface": "Microsoft YaHei",
+        "color": "#626A73",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "θ_air ← L_air      θ_contact ← L_contact      θ_shock ← L_shock       R0 不属于任何网络输入"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "θ_air ← L_air      θ_contact ← L_contact      θ_shock ← L_shock       R0 不属于任何网络输入",
+          "resolvedTextStyle": {
+            "fontSize": 13,
+            "typeface": "Microsoft YaHei",
+            "color": "#626A73",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "θ_air ← L_air      θ_contact ← L_contact      θ_shock ← L_shock       R0 不属于任何网络输入",
+              "fontSize": 13,
+              "typeface": "Microsoft YaHei",
+              "color": "#626A73",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}
